@@ -81,7 +81,20 @@ function freshports_WatchListFeedsPage($db, $visitor, $User) {
 		exit;
 	}
 
-	$WatchListID = freshports_WatchListVerifyToken($db, pg_escape_string($db, $Token));
+	# Every watch list token is 64 lowercase hex characters (the database default makes
+	# them that way; checked on prod 2026-11-29). Anything else cannot match, so answer
+	# 410 without asking the database, and do not copy the value into syslog: these are
+	# almost always SQL injection scanners, and their payloads only clutter the log.
+	if (!preg_match('/^[0-9a-f]{64}$/', $Token)) {
+		syslog(LOG_NOTICE, __FILE__ . '::' . __LINE__ .
+			' malformed watch list token requested by ' . $_SERVER['REMOTE_ADDR'] .
+			' (' . strlen($Token) . ' bytes)');
+		header('HTTP/1.1 410 Gone');
+		exit;
+	}
+
+	# pg_query_params() in freshports_WatchListVerifyToken() handles quoting; do not escape here.
+	$WatchListID = freshports_WatchListVerifyToken($db, $Token);
 	if ($WatchListID == '') {
 		# Unknown token: usually a feed reader still polling a watch list that was deleted
 		# or whose token was regenerated. 410 Gone (not 404) tells feed readers to drop the

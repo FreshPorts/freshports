@@ -285,7 +285,7 @@
 	        default:
 	          # bad value.
 	          # ERROR
-	          syslog(LOG_ERR, 'bad search string: ' . $stype);
+	          syslog(LOG_ERR, 'bad search string from ' . $_SERVER['REMOTE_ADDR'] . ': ' . $stype);
 	          $stype = SEARCH_FIELD_NAME;
 	}
 

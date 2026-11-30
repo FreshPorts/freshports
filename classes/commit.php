@@ -188,9 +188,12 @@ SELECT CL.id as commit_log_id,
        GMT_Format(CL.commit_date) as last_commit_date,
        STF.message as stf_message,
        SB.branch_name AS branch
+  -- LEFT OUTER on the branch tables: many Subversion-era src commits have no
+  -- commit_log_branches row.  An inner join made them not found, so
+  -- commit.php sent a 404 and commit.php?revision= found nothing.
   FROM commit_log CL LEFT OUTER JOIN sanity_test_failures STF ON CL.id         = STF.commit_log_id
-                                JOIN commit_log_branches  CLB ON CL.id         = CLB.commit_log_id
-                                JOIN system_branch        SB  ON CLB.branch_id = SB.id
+                     LEFT OUTER JOIN commit_log_branches  CLB ON CL.id         = CLB.commit_log_id
+                     LEFT OUTER JOIN system_branch        SB  ON CLB.branch_id = SB.id
     LEFT OUTER JOIN repo R ON CL.repo_id = R.id
  WHERE " . $Where;
 

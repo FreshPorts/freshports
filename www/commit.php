@@ -145,7 +145,10 @@
 		# we need to know the branch of this commit
 		#
 		$EndOfFirstLine = strpos($HTML, "\n");
-		if ($EndOfFirstLine == false) {
+		# === not ==: a commit with no branch (many Subversion-era src commits)
+		# is cached with an empty first line, so the newline is at position 0,
+		# and 0 == false is true in PHP.
+		if ($EndOfFirstLine === false) {
 			die('Internal error: I was expecting a Commit Branch and found nothing');
 		}
 		# extract the Commit Branch from the cache

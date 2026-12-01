@@ -233,8 +233,6 @@ class Port {
         $this->use_rc_subr          = $myrow['use_rc_subr']        ?? null;
 
         $this->last_commit_date     = isset($myrow['last_commit_date']) ? $myrow['last_commit_date'] : null;
-
-		$this->ConflictMatches();
 	}
 
 	function GetBranchPath($Branch) {
@@ -1287,27 +1285,41 @@ LEFT OUTER JOIN
 	}
 
 	function ConflictMatches() {
-		$sql = "-- " . __FILE__ . '::' . __FUNCTION__ . "\n" . 'SELECT DISTINCT PackageName(PCM.port_id) as package_name, f.*
-  FROM ports_conflicts_matches PCM
-  JOIN ports_conflicts PC ON PCM.ports_conflicts_id = PC.id
-  JOIN GetPortFromPackageName(PackageName(PCM.port_id)) AS f ON true
- WHERE PC.port_id = $1';
+		#
+		# Which ports each CONFLICTS, CONFLICTS_BUILD and CONFLICTS_INSTALL
+		# entry of this port matches, for linking to them.  The database
+		# works it out on each call, against live ports on head, matching
+		# each entry against package names, as pkg does.  See
+		# PortConflictMatches() in database-schema and
+		# https://github.com/FreshPorts/freshports/issues/103
+		#
+		# Sets $this->conflicts_matches to
+		#   [conflicts_type][entry] => list of ['category' => ..., 'port' => ...]
+		# where conflicts_type is conflicts, conflicts_build or conflicts_install
+		# and entry is exactly as written in the Makefile.  An entry which
+		# matches nothing (often: the port it names was deleted) is absent.
+		# On a query error it stays null, logs why, and the page shows the
+		# entries without links.
+		#
+		$this->conflicts_matches = null;
+
+		$sql = "-- " . __FILE__ . '::' . __FUNCTION__ . "\n" . 'SELECT conflicts_type, item, category, port FROM PortConflictMatches($1)';
 
 		if ($this->Debug) {
 			echo "<pre>$sql</pre>";
 		}
 
 		$result = pg_query_params($this->dbh, $sql, array($this->id));
-		if ($result) {
-			$numrows = pg_num_rows($result);
-			if ($this->Debug) {
-				echo __FUNCTION__ . " succeeded<br>";
-			}
-			$this->conflicts_matches = pg_fetch_all($result);
-		} else {
-			echo freshports_QueryFailed($this->dbh, $sql);
+		if (!$result) {
+			syslog(LOG_ERR, __FILE__ . '::' . __FUNCTION__ . ' failed for port id ' . $this->id . ': ' . pg_last_error($this->dbh));
+			return;
 		}
 
+		$matches = array();
+		while ($myrow = pg_fetch_assoc($result)) {
+			$matches[$myrow['conflicts_type']][$myrow['item']][] = array('category' => $myrow['category'], 'port' => $myrow['port']);
+		}
+		$this->conflicts_matches = $matches;
 	}
 
 

@@ -290,6 +290,14 @@ if (!defined('PORT_SUGGESTIONS_ON_404')) define('PORT_SUGGESTIONS_ON_404', true)
 # see https://github.com/FreshPorts/freshports/issues/661
 if (!defined('SVN_COMMITS_LINK_TO_GIT')) define('SVN_COMMITS_LINK_TO_GIT', true);
 
+# On a port page, link each CONFLICTS, CONFLICTS_BUILD and CONFLICTS_INSTALL
+# entry to the ports it matches, using the database function
+# PortConflictMatches().  Set to false in constants.local.php to show the
+# entries without links, as before; the function is then not called, so
+# this release can go out before the database has the function.
+# see https://github.com/FreshPorts/freshports/issues/103
+if (!defined('CONFLICTS_LINK_TO_PORTS')) define('CONFLICTS_LINK_TO_PORTS', true);
+
 define('HTML_DOCTYPE', '<!DOCTYPE html>');
 
 define('ICON_SEPARATOR', ' &#166; ');

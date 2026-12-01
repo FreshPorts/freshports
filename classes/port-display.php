@@ -251,13 +251,30 @@ class port_display {
 		return $HTML;
 	}
 
-	function htmlConflicts($conflicts) {
+	function htmlConflicts($conflicts, $matches = null) {
+		#
+		# $conflicts: a CONFLICTS* value, entries separated by white space
+		# $matches:   for this value, entry => list of matching ports, from
+		#             Port::ConflictMatches(); null shows no links.
+		#
+		# Each entry is followed by links to the head ports it matches.  An
+		# entry can match several (php[0-9][0-9]-exif), or none, which is
+		# normal when the port it names has been deleted.
+		#
 		$HTML = '';
 
 		$HTML .= "<ul>\n";
-		$data = preg_split('/\s+/', $conflicts);
+		$data = preg_split('/\s+/', trim($conflicts));
 		foreach($data as $item) {
-			$HTML .= '<li class="conflicts">' . $item . "</li>\n";
+			$HTML .= '<li class="conflicts">' . htmlspecialchars($item);
+			if (!empty($matches[$item])) {
+				$links = array();
+				foreach ($matches[$item] as $match) {
+					$links[] = freshports_link_to_port($match['category'], $match['port']);
+				}
+				$HTML .= ': ' . implode(', ', $links);
+			}
+			$HTML .= "</li>\n";
 		}
 		$HTML .= "</ul>\n";
 
@@ -1476,43 +1493,32 @@ class port_display {
 		if (($this->ShowEverything || $this->ShowConflicts) && ($port->conflicts || $port->conflicts_build || $port->conflicts_install)) {
 			$HTML .= '<dt id="conflicts"><b>' . _('Conflicts:') . '</b>' . freshports_AnchorLink('conflicts') . '</dt>';
 
+			# links to the ports each entry matches; see CONFLICTS_LINK_TO_PORTS
+			$matches = null;
+			if (CONFLICTS_LINK_TO_PORTS) {
+				$port->ConflictMatches();
+				$matches = $port->conflicts_matches;
+			}
+
 			if ($port->conflicts) {
 				$HTML .= "<dd>CONFLICTS:";
-				$HTML .= $this->htmlConflicts($port->conflicts);
+				$HTML .= $this->htmlConflicts($port->conflicts, $matches['conflicts'] ?? null);
 				$HTML .= "\n</dd>\n";
 			}
 
 			if ($port->conflicts_build) {
 				$HTML .= "<dd>CONFLICTS_BUILD:";
-				$HTML .= $this->htmlConflicts($port->conflicts_build);
+				$HTML .= $this->htmlConflicts($port->conflicts_build, $matches['conflicts_build'] ?? null);
 				$HTML .= "\n</dd>\n";
 			}
 
 			if ($port->conflicts_install) {
 				$HTML .= "<dd>CONFLICTS_INSTALL:";
-				$HTML .= $this->htmlConflicts($port->conflicts_install);
+				$HTML .= $this->htmlConflicts($port->conflicts_install, $matches['conflicts_install'] ?? null);
 				$HTML .= "\n</dd>\n";
 			}
 
 			$HTML .= "\n";
-
-			if (defined('SHOW_CONFLICTS_MATCHES')) {
-				# see https://github.com/FreshPorts/freshports/issues/566
-				# this field is defined, but not populated.
-				$HTML .= '<dt><b>' . _('Conflicts Matches:') . "</b>\n</dt>";
-				$HTML .= "<dd>\n";
-				if (!empty($port->conflicts_matches)) {
-					$HTML .= "<ul>\n";
-					foreach($port->conflicts_matches as $match) {
-						$HTML .= '<li>' . sprintf(_('conflicts with %s'), freshports_link_to_port($match['category'], $match['port'], $this->Branch)) . '</li>';
-					}
-					$HTML .= "</ul>\n";
-				} else {
-					$HTML .= _('There are no Conflicts Matches for this port.  This is usually an error.');
-					syslog(LOG_ERR, 'There are no Conflicts Matches for this port. This is usually an error. ' . $port->element_pathname);
-				}
-				$HTML .= '</dd>';
-			}
 		}
 
 

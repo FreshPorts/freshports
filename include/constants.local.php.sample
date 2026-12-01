@@ -87,3 +87,10 @@ define('LOGIN_TO_VIEW_VUXML',  true);
 # The database still needs commit_log.commit_hash either way.
 # See https://github.com/FreshPorts/freshports/issues/661
 #define('SVN_COMMITS_LINK_TO_GIT', false);
+
+# Link each CONFLICTS* entry on a port page to the ports it matches.
+# Defaults to true. false shows the entries without links, as before.
+# true needs the database function PortConflictMatches(), from
+# database-schema updates-2026-12-01-conflicts-matches-1-function.ddl.
+# See https://github.com/FreshPorts/freshports/issues/103
+#define('CONFLICTS_LINK_TO_PORTS', false);

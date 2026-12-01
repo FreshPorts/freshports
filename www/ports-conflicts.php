@@ -21,15 +21,13 @@
 
 <?php
 
+# PortConflictMatches() works the matches out on each call, so this page is
+# always current.  See https://github.com/FreshPorts/freshports/issues/103
 $sql = "
-SELECT distinct P.maintainer, C.name || '/' || E.name AS port_name, f.*
-  FROM ports_conflicts_matches PCM 
-  JOIN ports_conflicts PC ON PCM.ports_conflicts_id = PC.id
-  JOIN GetPortFromPackageName(PackageName(PCM.port_id)) AS f ON true
-  JOIN ports           P  ON PC.port_id    = P.id
-  JOIN element         E  ON P.element_id  = E.id
-  JOIN categories      C  ON P.category_id = C.id
- WHERE coalesce(P.conflicts, P.conflicts_build, P.conflicts_install) IS NOT NULL order by 1, 2";
+SELECT DISTINCT P.maintainer, P.category || '/' || P.name AS port_name, f.category, f.port
+  FROM ports_active P, LATERAL PortConflictMatches(P.id) AS f
+ WHERE coalesce(P.conflicts, P.conflicts_build, P.conflicts_install) IS NOT NULL
+ ORDER BY 1, 2, 3, 4";
 
 $result = pg_query_params($db, $sql, array());
 if (!$result) {

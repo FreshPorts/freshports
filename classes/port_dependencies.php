@@ -80,4 +80,48 @@ ORDER BY status, category, port ';
 		$myrow = pg_fetch_array($this->LocalResult, $N);
 		$this->_PopulateValues($myrow);
 	}
+
+	function FetchOptions( $PortID ) {
+		#
+		# The ports which require $PortID only when one of their options is
+		# changed from the default (#15).  Deleted ports are left out.
+		#
+		# Returns an array, indexed by dependency type, of arrays of ports.
+		# Each port has category, port, and options, an array of option name
+		# => true if the option has to be enabled, false if disabled.
+		#
+		# If the query fails, that is logged, and the page goes without this
+		# list, because the rest of the page does not depend on it.
+		#
+		$Found = array();
+
+		$sql = "
+  SELECT PDO.dependency_type,
+         PDO.option_name,
+         PDO.when_enabled,
+         categories.name AS category,
+         element.name    AS port
+    FROM port_dependencies_options PDO
+         JOIN ports      ON ports.id      = PDO.port_id
+         JOIN categories ON categories.id = ports.category_id
+         JOIN element    ON element.id    = ports.element_id
+   WHERE PDO.port_id_dependent_upon = $1
+     AND element.status             = 'A'
+ORDER BY category, port, option_name";
+
+		$result = @pg_query_params($this->dbh, $sql, array($PortID));
+		if (!$result) {
+			syslog(LOG_ERR, __FILE__ . '::' . __FUNCTION__ . ' failed: ' . pg_last_error($this->dbh));
+			return $Found;
+		}
+
+		while ($myrow = pg_fetch_assoc($result)) {
+			$origin = $myrow['category'] . '/' . $myrow['port'];
+			$Found[$myrow['dependency_type']][$origin]['category'] = $myrow['category'];
+			$Found[$myrow['dependency_type']][$origin]['port']     = $myrow['port'];
+			$Found[$myrow['dependency_type']][$origin]['options'][$myrow['option_name']] = $myrow['when_enabled'] == 't';
+		}
+
+		return $Found;
+	}
 }

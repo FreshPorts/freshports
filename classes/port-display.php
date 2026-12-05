@@ -2042,10 +2042,55 @@ class port_display {
 		return $HTML;
 	}
 
+	#
+	# The ports which require this port, for one type of dependency, only when
+	# one of their options is changed from the default (#15).  $Ports comes
+	# from PortDependencies::FetchOptions().  $title is the name of the type,
+	# as used in HTML ids.
+	#
+	function ShowOptionDependencies( $Ports, $title ) {
+		$count = count( $Ports );
+		if ( $count == 0 ) return '';
+
+		$id    = 'RequiredBy' . $title . 'Options';
+		$HTML  = '<dd id="' . $id . '" class="depends">' . "\n";
+		$HTML .= '<p>' . _('Only with non-default options:') . '</p>' . "\n";
+
+		# a long list starts out hidden
+		$hide = $count > DEPENDS_SUMMARY;
+		if ( $hide ) {
+			$HTML .= '<a href="#" id="' . $id . 'Extra-show" class="showLink" onclick="showHide(\'' . $id . 'Extra\');return false;">' .
+			         sprintf(ngettext('Expand this list of %d port', 'Expand this list of %d ports', $count), $count) . '</a>';
+			$HTML .= '<ol class="depends more" id="' . $id . 'Extra" style="padding-left: 20px;">' . "\n";
+		} else {
+			$HTML .= '<ol class="depends">' . "\n";
+		}
+
+		foreach ( $Ports as $Port ) {
+			$options = array();
+			foreach ( $Port['options'] as $name => $enabled ) {
+				# this is the option to change: LDAP is to be enabled, DOCS disabled
+				$options[] = sprintf( $enabled ? _('%s on') : _('%s off'), htmlentities( $name ) );
+			}
+
+			$HTML .= '<li>' . freshports_link_to_port_single( $Port['category'], $Port['port'], $this->Branch ) .
+			         ' (' . implode( ', ', $options ) . ")</li>\n";
+		}
+
+		if ( $hide ) {
+			$HTML .= '<li class="nostyle"><a href="#" id="' . $id . 'Extra-hide" class="hideLink" onclick="showHide(\'' . $id . 'Extra\');return false;">' . _('Collapse this list.') . '</a></li>';
+		}
+
+		return $HTML . "</ol></dd>\n";
+	}
+
 	function ShowDependencies( $port ) {
 		$HTML = '';
 
 		$PortDependencies = new PortDependencies( $this->db );
+		$OptionDependencies = $PortDependencies->FetchOptions( $port->id );
+		# a port required only by way of options never sets this in the loop
+		$deletedPortFound = false;
 		$Types = array( 'A' => 'BuildAndRun', 'B' => 'Build', 'E' => 'Extract', 'F' => 'Fetch', 'L' => 'Libraries', 'P' => 'Patch', 'R' => 'Run', 'T' => 'Test' );
 
 		# $title is used both as display text and as an HTML id fragment, so it
@@ -2058,12 +2103,16 @@ class port_display {
 			$label = isset( $Labels[$title] ) ? $Labels[$title] : $title;
 			$div  = ''; # we use this empty bit when the first port in the list is a deleted port.  It tells us to open the list via <dl>
 			$NumRows = $PortDependencies->FetchInitialise( $port->id, $type );
-			if ( $NumRows > 0 ) {
+			$OptionsHTML = $this->ShowOptionDependencies( $OptionDependencies[$type] ?? array(), $title );
+			if ( $NumRows > 0 || $OptionsHTML !== '' ) {
 				# everything "required for" XXX goes under this section.
 				# Each one of Build, Extract, etc, gets this.
 				# the id is on this <dt>, not on the list below, because that list is not output when its first port is deleted
 				$HTML .= '<dd class="required"><dl><dt id="requiredfor' . $title . '">' . sprintf(_('for %s'), $label) . freshports_AnchorLink('requiredfor' . $title) . "</dt>\n";
 
+			}
+
+			if ( $NumRows > 0 ) {
 				# Let's fetch the first port, and see if it's deleted.  If it is, we don't need this first loop
 				$PortDependencies->FetchNth(0);
 				if ($PortDependencies->status != 'D' ) {
@@ -2149,6 +2198,10 @@ class port_display {
 				}
 
 				$HTML .= $div;
+			}
+
+			if ( $NumRows > 0 || $OptionsHTML !== '' ) {
+				$HTML .= $OptionsHTML;
 
 				$HTML .= '</dl></dd>'; # required class, with text 'for Build' (for example)
 			}

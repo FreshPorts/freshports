@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-11-28 00:40+0000\n"
+"POT-Creation-Date: 2026-12-05 20:49+0000\n"
 "PO-Revision-Date: 2026-10-24 00:37+0300\n"
 "Last-Translator: Vladlen Popolitov <vladlen@freebsd.org>\n"
 "Language-Team: Russian <vladlen@FreeBSD.org>\n"
@@ -20,13 +20,13 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Poedit 3.7\n"
 
-#: classes/display_commit.php:227 classes/port-display.php:1229
+#: classes/display_commit.php:227 classes/port-display.php:1246
 #: include/freshports.php:2208
 msgid "Author:"
 msgstr "Автор:"
 
 #: classes/display_commit.php:459 classes/files-display.php:40
-#: www/commit.php:289
+#: www/commit.php:292
 msgid "Sorry, nothing found in the database...."
 msgstr "Извините, в базе данных ничего не найдено...."
 
@@ -106,37 +106,37 @@ msgstr "При обновлении"
 msgid "If removing:"
 msgstr "При удалении:"
 
-#: classes/port-display.php:350
+#: classes/port-display.php:367
 msgid "SVNWeb - no subversion history for this port"
 msgstr "SVNWeb — история subversion для этого порта отсутствует"
 
-#: classes/port-display.php:912
+#: classes/port-display.php:929
 msgid "last time FreshPorts imported a new release of this repo"
 msgstr ""
 "последний раз, когда FreshPorts импортировал новый выпуск этого репозитория"
 
-#: classes/port-display.php:913
+#: classes/port-display.php:930
 msgid "last checked by FreshPorts"
 msgstr "последняя проверка FreshPorts"
 
-#: classes/port-display.php:916
+#: classes/port-display.php:933
 msgid "repo not found - no repo build date"
 msgstr "репозиторий не найден — дата сборки репозитория отсутствует"
 
-#: classes/port-display.php:918 www/backend/status.php:46
+#: classes/port-display.php:935 www/backend/status.php:46
 #: www/backend/status.php:70
 msgid "repo build date"
 msgstr "дата сборки репозитория"
 
-#: classes/port-display.php:922 www/report-subscriptions.php:234
+#: classes/port-display.php:939 www/report-subscriptions.php:234
 msgid "nil"
 msgstr "нет"
 
-#: classes/port-display.php:928
+#: classes/port-display.php:945
 msgid "never"
 msgstr "никогда"
 
-#: classes/port-display.php:1017
+#: classes/port-display.php:1034
 msgid ""
 "The package version for this port includes the version of FreeBSD it is "
 "built for, so packages for other releases are named differently."
@@ -144,20 +144,20 @@ msgstr ""
 "Версия пакета для этого порта включает версию FreeBSD, для которой он "
 "собран, поэтому пакеты для других выпусков называются иначе."
 
-#: classes/port-display.php:1018
+#: classes/port-display.php:1035
 #, php-format
 msgid "(package %s)"
 msgstr "(пакет %s)"
 
-#: classes/port-display.php:1035
+#: classes/port-display.php:1052
 msgid "The category for this port"
 msgstr "Категория этого порта"
 
-#: classes/port-display.php:1082
+#: classes/port-display.php:1099
 msgid "Package not present on quarterly."
 msgstr "Пакет отсутствует в quarterly."
 
-#: classes/port-display.php:1084
+#: classes/port-display.php:1101
 msgid ""
 "This port was created during this quarter. It will be in the next quarterly "
 "branch but not the current one."
@@ -165,7 +165,7 @@ msgstr ""
 "Этот порт был создан в течение текущего квартала. Он будет в следующей ветке "
 "quarterly, но не в текущей."
 
-#: classes/port-display.php:1086
+#: classes/port-display.php:1103
 msgid ""
 "This is expected early in the quarter (because the new package repo has not "
 "been built yet.). Otherwise, this missing version is most likely a "
@@ -175,43 +175,43 @@ msgstr ""
 "собран). В противном случае отсутствие этой версии, скорее всего, является "
 "ошибкой FreshPorts."
 
-#: classes/port-display.php:1090
+#: classes/port-display.php:1107
 msgid "Version of this port present on the latest quarterly branch."
 msgstr "Версия этого порта, присутствующая в последней ветке quarterly."
 
-#: classes/port-display.php:1091
+#: classes/port-display.php:1108
 msgid "NOTE: Slave port - quarterly revision is most likely wrong."
 msgstr ""
 "ПРИМЕЧАНИЕ: подчинённый порт — ревизия quarterly, скорее всего, неверна."
 
-#: classes/port-display.php:1115
+#: classes/port-display.php:1132
 #, php-format
 msgid "A newer version was found upstream by portscout, first on %s."
 msgstr "portscout впервые обнаружил более новую версию у разработчиков %s."
 
-#: classes/port-display.php:1118
+#: classes/port-display.php:1135
 msgid "A newer version was found upstream by portscout."
 msgstr "portscout обнаружил более новую версию у разработчиков."
 
-#: classes/port-display.php:1121
+#: classes/port-display.php:1138
 #, php-format
 msgid "upstream: %s"
 msgstr "Версия у разработчиков: %s"
 
-#: classes/port-display.php:1153
+#: classes/port-display.php:1170
 #, php-format
 msgid "This port expired on: %s"
 msgstr "Срок действия этого порта истёк: %s"
 
-#: classes/port-display.php:1181
+#: classes/port-display.php:1198
 msgid "There is no maintainer for this port."
 msgstr "У этого порта нет мейнтейнера."
 
-#: classes/port-display.php:1183
+#: classes/port-display.php:1200
 msgid "email the FreeBSD Ports mailing list"
 msgstr "напишите в рассылку FreeBSD Ports"
 
-#: classes/port-display.php:1185
+#: classes/port-display.php:1202
 #, php-format
 msgid ""
 "Any concerns regarding this port should be directed to the FreeBSD Ports "
@@ -220,126 +220,112 @@ msgstr ""
 "Все вопросы, касающиеся этого порта, следует направлять в рассылку FreeBSD "
 "Ports через %s"
 
-#: classes/port-display.php:1189
+#: classes/port-display.php:1206
 msgid "Maintainer:"
 msgstr "Сопровождающий:"
 
-#: classes/port-display.php:1190
+#: classes/port-display.php:1207
 msgid "email the maintainer"
 msgstr "напишите сопровождающему"
 
-#: classes/port-display.php:1203
+#: classes/port-display.php:1220
 msgid "last change committed by"
 msgstr "последнее изменение закоммитил(а)"
 
-#: classes/port-display.php:1234
+#: classes/port-display.php:1251
 #, php-format
 msgid "on %s"
 msgstr "дата: %s"
 
-#: classes/port-display.php:1252
+#: classes/port-display.php:1269
 msgid "no changes recorded in FreshPorts"
 msgstr "в FreshPorts изменения не зафиксированы"
 
-#: classes/port-display.php:1260
+#: classes/port-display.php:1277
 msgid "Port Added:"
 msgstr "Порт добавлен:"
 
-#: classes/port-display.php:1264 classes/port-display.php:1276
+#: classes/port-display.php:1281 classes/port-display.php:1293
 msgid "unknown"
 msgstr "неизвестно"
 
-#: classes/port-display.php:1272
+#: classes/port-display.php:1289
 msgid "Last Update:"
 msgstr "Последнее обновление:"
 
-#: classes/port-display.php:1293
+#: classes/port-display.php:1310
 msgid "Commit Hash:"
 msgstr "Хеш коммита:"
 
-#: classes/port-display.php:1296
+#: classes/port-display.php:1313
 msgid "SVN Revision:"
 msgstr "Ревизия SVN:"
 
-#: classes/port-display.php:1303
+#: classes/port-display.php:1320
 msgid "UNKNOWN"
 msgstr "НЕИЗВЕСТНО"
 
-#: classes/port-display.php:1329
+#: classes/port-display.php:1346
 msgid "Also Listed In:"
 msgstr "Также указан в:"
 
-#: classes/port-display.php:1347
+#: classes/port-display.php:1364
 msgid "License:"
 msgstr "Лицензия:"
 
-#: classes/port-display.php:1351
+#: classes/port-display.php:1368
 msgid "not specified in port"
 msgstr "не указана в порте"
 
-#: classes/port-display.php:1364 classes/port-display.php:1378
+#: classes/port-display.php:1381 classes/port-display.php:1395
 msgid "Homepage for this port"
 msgstr "Домашняя страница этого порта"
 
-#: classes/port-display.php:1368
+#: classes/port-display.php:1385
 msgid "Description:"
 msgstr "Описание:"
 
-#: classes/port-display.php:1405
+#: classes/port-display.php:1422
 msgid "Package"
 msgstr "Пакет"
 
-#: classes/port-display.php:1432
+#: classes/port-display.php:1449
 msgid "Service Scripts"
 msgstr "Скрипты сервисов"
 
-#: classes/port-display.php:1433
+#: classes/port-display.php:1450
 msgid "no SUBR information found for this port"
 msgstr "информация SUBR для этого порта не найдена"
 
-#: classes/port-display.php:1443
+#: classes/port-display.php:1460
 msgid "Dependency lines"
 msgstr "Строки зависимостей"
 
-#: classes/port-display.php:1447 classes/port-display.php:1458
+#: classes/port-display.php:1464 classes/port-display.php:1475
 #, php-format
 msgid "For %s depends:"
 msgstr "Для %s зависит от:"
 
-#: classes/port-display.php:1477
+#: classes/port-display.php:1494
 msgid "Conflicts:"
 msgstr "Конфликты:"
 
-#: classes/port-display.php:1502
-msgid "Conflicts Matches:"
-msgstr "Совпадения конфликтов:"
-
-#: classes/port-display.php:1507
-#, php-format
-msgid "conflicts with %s"
-msgstr "конфликтует с %s"
-
-#: classes/port-display.php:1511
-msgid ""
-"There are no Conflicts Matches for this port.  This is usually an error."
-msgstr "Для этого порта нет совпадений конфликтов. Обычно это ошибка."
-
-#: classes/port-display.php:1525
+#: classes/port-display.php:1531
 msgid "No installation instructions:"
 msgstr "Нет инструкций по установке:"
 
-#: classes/port-display.php:1525
+#: classes/port-display.php:1531
 msgid "This port has been deleted."
 msgstr "Этот порт был удалён."
 
-#: classes/port-display.php:1527
+#: classes/port-display.php:1533
 msgid ""
 "To install <a href=\"/faq.php#port\" title=\"what is a port?\">the port</a>:"
 msgstr ""
 "Чтобы установить <a href=\"/faq.php#port\" title=\"what is a port?\">порт</"
 "a>:"
 
-#: classes/port-display.php:1534
+#: classes/port-display.php:1540
 #, php-format
 msgid ""
 "Building this port needs the FreeBSD kernel source in %1$s, or in the "
@@ -348,7 +334,7 @@ msgstr ""
 "Для сборки этого порта нужны исходные тексты ядра FreeBSD в %1$s или в "
 "каталоге, указанном в %2$s."
 
-#: classes/port-display.php:1537
+#: classes/port-display.php:1543
 msgid ""
 "No <a href=\"/faq.php#package\" title=\"what is a package?\">package</a> is "
 "available:"
@@ -356,7 +342,7 @@ msgstr ""
 "<a href=\"/faq.php#package\" title=\"what is a package?\">Пакет</a> "
 "недоступен:"
 
-#: classes/port-display.php:1540
+#: classes/port-display.php:1546
 msgid ""
 "We doubt a <b><a href=\"/faq.php#package\" title=\"what is a package?"
 "\">package</a></b> is available for this port because we see it marked as:"
@@ -364,33 +350,33 @@ msgstr ""
 "Мы сомневаемся, что <b><a href=\"/faq.php#package\" title=\"what is a "
 "package?\">пакет</a></b> доступен для этого порта, поскольку он помечен как:"
 
-#: classes/port-display.php:1543 include/freshports.php:729
+#: classes/port-display.php:1549 include/freshports.php:729
 msgid "Forbidden"
 msgstr "Запрещён"
 
-#: classes/port-display.php:1544 include/freshports.php:740
+#: classes/port-display.php:1550 include/freshports.php:740
 msgid "Broken"
 msgstr "Сломан"
 
-#: classes/port-display.php:1545 include/freshports.php:817
+#: classes/port-display.php:1551 include/freshports.php:817
 msgid "Ignore"
 msgstr "Игнорируется"
 
-#: classes/port-display.php:1546 include/freshports.php:784
+#: classes/port-display.php:1552 include/freshports.php:784
 msgid "Restricted"
 msgstr "Ограничен"
 
-#: classes/port-display.php:1547
+#: classes/port-display.php:1553
 msgid "Package not available"
 msgstr "Пакет недоступен"
 
-#: classes/port-display.php:1550
+#: classes/port-display.php:1556
 msgid "Packages are normally not provided for ports that are marked as above."
 msgstr ""
 "Пакеты обычно не предоставляются для портов, помеченных указанным выше "
 "образом."
 
-#: classes/port-display.php:1552
+#: classes/port-display.php:1558
 msgid ""
 "To add the <a href=\"/faq.php#package\" title=\"what is a package?"
 "\">package</a>, run one of these commands:"
@@ -398,7 +384,7 @@ msgstr ""
 "Чтобы добавить <a href=\"/faq.php#package\" title=\"what is a package?"
 "\">пакет</a>, выполните одну из этих команд:"
 
-#: classes/port-display.php:1555
+#: classes/port-display.php:1561
 msgid ""
 "NOTE: If this package has multiple flavors (see below), then use one of them "
 "instead of the name specified above."
@@ -406,7 +392,7 @@ msgstr ""
 "ПРИМЕЧАНИЕ: если у этого пакета есть несколько флейворов (см. ниже), "
 "используйте один из них вместо указанного выше имени."
 
-#: classes/port-display.php:1558
+#: classes/port-display.php:1564
 #, php-format
 msgid ""
 "NOTE: This is a Python port. Instead of %s listed in the above command, you "
@@ -415,86 +401,87 @@ msgstr ""
 "ПРИМЕЧАНИЕ: это Python-порт. Вместо %s, указанного в команде выше, вы можете "
 "выбрать одно из имён в разделе <a href=\"#packages\">Пакеты</a>."
 
-#: classes/port-display.php:1568
+#: classes/port-display.php:1574
 #, php-format
 msgid "there is no package for this port: %s"
 msgstr "для этого порта нет пакета: %s"
 
-#: classes/port-display.php:1601 classes/port-display.php:1972
-#: classes/port-display.php:2209 classes/port-display.php:2243
+#: classes/port-display.php:1607 classes/port-display.php:1978
+#: classes/port-display.php:2268 classes/port-display.php:2302
 #: include/freshports.php:1907
 #, php-format
 msgid "Expand this list (%d items)"
 msgstr "Развернуть этот список (элементов: %d)"
 
-#: classes/port-display.php:1605 classes/port-display.php:1608
-#: classes/port-display.php:1974 classes/port-display.php:1982
-#: classes/port-display.php:2093 classes/port-display.php:2108
-#: classes/port-display.php:2216 classes/port-display.php:2246
-#: classes/port-display.php:2256 include/freshports.php:1917
+#: classes/port-display.php:1611 classes/port-display.php:1614
+#: classes/port-display.php:1980 classes/port-display.php:1988
+#: classes/port-display.php:2081 classes/port-display.php:2148
+#: classes/port-display.php:2163 classes/port-display.php:2275
+#: classes/port-display.php:2305 classes/port-display.php:2315
+#: include/freshports.php:1917
 msgid "Collapse this list."
 msgstr "Свернуть этот список."
 
-#: classes/port-display.php:1612
+#: classes/port-display.php:1618
 msgid "There is no distinfo for this port."
 msgstr "Для этого порта нет distinfo."
 
-#: classes/port-display.php:1665 classes/port-display.php:1767
+#: classes/port-display.php:1671 classes/port-display.php:1773
 msgid "(timestamps in pop-ups are UTC):"
 msgstr "(время во всплывающих окнах — UTC):"
 
-#: classes/port-display.php:1665 classes/port-display.php:1767
+#: classes/port-display.php:1671 classes/port-display.php:1773
 msgid "Packages"
 msgstr "Пакеты"
 
-#: classes/port-display.php:1723
+#: classes/port-display.php:1729
 #, php-format
 msgid "FreeBSD %s is -CURRENT, the development branch"
 msgstr "FreeBSD %s относится к ветке разработки -CURRENT"
 
-#: classes/port-display.php:1724
+#: classes/port-display.php:1730
 msgid "CURRENT"
 msgstr "CURRENT"
 
-#: classes/port-display.php:1730
+#: classes/port-display.php:1736
 #, php-format
 msgid "FreeBSD %s is no longer supported (end of life)"
 msgstr "Поддержка FreeBSD %s прекращена (EOL)"
 
-#: classes/port-display.php:1731
+#: classes/port-display.php:1737
 msgid "EOL"
 msgstr "EOL"
 
-#: classes/port-display.php:1813
+#: classes/port-display.php:1819
 msgid "No package information for this port in our database"
 msgstr "В нашей базе данных нет информации о пакете для этого порта"
 
-#: classes/port-display.php:1814
+#: classes/port-display.php:1820
 msgid "Sometimes this happens. Not all ports have packages."
 msgstr "Иногда так бывает. Не у всех портов есть пакеты."
 
-#: classes/port-display.php:1816
+#: classes/port-display.php:1822
 msgid "This is doubly so for new ports, like this one."
 msgstr "Особенно это касается новых портов, как этот."
 
-#: classes/port-display.php:1818
+#: classes/port-display.php:1824
 #, php-format
 msgid "Perhaps there is a build error. Check the fallout link: %s"
 msgstr "Возможно, произошла ошибка сборки. Проверьте ссылку fallout: %s"
 
-#: classes/port-display.php:1837
+#: classes/port-display.php:1843
 msgid "Master port"
 msgstr "Ведущий порт"
 
-#: classes/port-display.php:1848
+#: classes/port-display.php:1854
 msgid "Slave ports:"
 msgstr "Подчинённые порты:"
 
-#: classes/port-display.php:1860
+#: classes/port-display.php:1866
 msgid "Dependencies"
 msgstr "Зависимости"
 
-#: classes/port-display.php:1861
+#: classes/port-display.php:1867
 msgid ""
 "NOTE: FreshPorts displays only information on required and default "
 "dependencies.  Optional dependencies are not covered."
@@ -502,108 +489,130 @@ msgstr ""
 "ПРИМЕЧАНИЕ: FreshPorts отображает информацию только об обязательных и "
 "зависимостях по умолчанию. Необязательные зависимости не охватываются."
 
-#: classes/port-display.php:1872
+#: classes/port-display.php:1878
 msgid "Build dependencies:"
 msgstr "Зависимости для сборки:"
 
-#: classes/port-display.php:1878
+#: classes/port-display.php:1884
 msgid "Test dependencies:"
 msgstr "Зависимости для тестирования:"
 
-#: classes/port-display.php:1884
+#: classes/port-display.php:1890
 msgid "Runtime dependencies:"
 msgstr "Зависимости времени выполнения:"
 
-#: classes/port-display.php:1890
+#: classes/port-display.php:1896
 msgid "Library dependencies:"
 msgstr "Зависимости библиотек:"
 
-#: classes/port-display.php:1896
+#: classes/port-display.php:1902
 msgid "Fetch dependencies:"
 msgstr "Зависимости для загрузки:"
 
-#: classes/port-display.php:1902
+#: classes/port-display.php:1908
 msgid "Patch dependencies:"
 msgstr "Зависимости для патчей:"
 
-#: classes/port-display.php:1908
+#: classes/port-display.php:1914
 msgid "Extract dependencies:"
 msgstr "Зависимости для распаковки:"
 
-#: classes/port-display.php:1914
+#: classes/port-display.php:1920
 msgid "Build and run dependencies:"
 msgstr "Зависимости для сборки и выполнения:"
 
-#: classes/port-display.php:1920
+#: classes/port-display.php:1926
 msgid "This port has no dependencies."
 msgstr "У этого порта нет зависимостей."
 
-#: classes/port-display.php:1931
+#: classes/port-display.php:1937
 msgid "Configuration Options"
 msgstr "Параметры конфигурации"
 
-#: classes/port-display.php:1935
+#: classes/port-display.php:1941
 msgid "No options to configure"
 msgstr "Нет параметров для настройки"
 
-#: classes/port-display.php:1939
+#: classes/port-display.php:1945
 msgid "Options name"
 msgstr "Имя параметра"
 
-#: classes/port-display.php:1943
+#: classes/port-display.php:1949
 msgid "N/A"
 msgstr "Н/Д"
 
-#: classes/port-display.php:1960
+#: classes/port-display.php:1966
 msgid "FreshPorts was unable to extract/find any pkg message"
 msgstr "FreshPorts не удалось извлечь/найти сообщение pkg"
 
-#: classes/port-display.php:1965
+#: classes/port-display.php:1971
 msgid "Master Sites:"
 msgstr "Основные сайты:"
 
-#: classes/port-display.php:1985
+#: classes/port-display.php:1991
 msgid "There is no master site for this port."
 msgstr "У этого порта нет основного сайта."
 
-#: classes/port-display.php:2048
+#: classes/port-display.php:2057
+msgid "Only with non-default options:"
+msgstr ""
+
+#: classes/port-display.php:2063
+#, fuzzy, php-format
+msgid "Expand this list of %d port"
+msgid_plural "Expand this list of %d ports"
+msgstr[0] "Развернуть этот список из %d удалённого порта"
+msgstr[1] "Развернуть этот список из %d удалённых портов"
+msgstr[2] "Развернуть этот список из %d удалённых портов"
+
+#: classes/port-display.php:2073
+#, php-format
+msgid "%s off"
+msgstr ""
+
+#: classes/port-display.php:2073
+#, php-format
+msgid "%s on"
+msgstr ""
+
+#: classes/port-display.php:2099
 msgid "Build"
 msgstr "Сборка"
 
-#: classes/port-display.php:2048
+#: classes/port-display.php:2099
 msgid "Build and run"
 msgstr "Сборка и выполнение"
 
-#: classes/port-display.php:2048
+#: classes/port-display.php:2099
 msgid "Extract"
 msgstr "Распаковка"
 
-#: classes/port-display.php:2048
+#: classes/port-display.php:2099
 msgid "Fetch"
 msgstr "Загрузка"
 
-#: classes/port-display.php:2049
+#: classes/port-display.php:2100
 msgid "Libraries"
 msgstr "Библиотеки"
 
-#: classes/port-display.php:2049
+#: classes/port-display.php:2100
 msgid "Patch"
 msgstr "Патч"
 
-#: classes/port-display.php:2049
+#: classes/port-display.php:2100
 msgid "Run"
 msgstr "Выполнение"
 
-#: classes/port-display.php:2049
+#: classes/port-display.php:2100
 msgid "Test"
 msgstr "Тестирование"
 
-#: classes/port-display.php:2059
+#: classes/port-display.php:2111
 #, php-format
 msgid "for %s"
 msgstr "для %s"
 
-#: classes/port-display.php:2091
+#: classes/port-display.php:2146
 #, php-format
 msgid ""
 "Expand this list (%1$d items / %2$d hidden - sorry, this count includes any "
@@ -612,11 +621,11 @@ msgstr ""
 "Развернуть этот список (элементов: %1$d / скрыто: %2$d — извините, этот "
 "счётчик включает удалённые порты)"
 
-#: classes/port-display.php:2127
+#: classes/port-display.php:2182
 msgid "Deleted ports which required this port:"
 msgstr "Удалённые порты, которые требовали этот порт:"
 
-#: classes/port-display.php:2129
+#: classes/port-display.php:2184
 #, php-format
 msgid "Expand this list of %d deleted port"
 msgid_plural "Expand this list of %d deleted ports"
@@ -624,24 +633,24 @@ msgstr[0] "Развернуть этот список из %d удалённог
 msgstr[1] "Развернуть этот список из %d удалённых портов"
 msgstr[2] "Развернуть этот список из %d удалённых портов"
 
-#: classes/port-display.php:2140
+#: classes/port-display.php:2195
 msgid "Collapse this list of deleted ports."
 msgstr "Свернуть этот список удалённых портов."
 
-#: classes/port-display.php:2152
+#: classes/port-display.php:2211
 msgid "There are no ports dependent upon this port"
 msgstr "Нет портов, зависящих от этого порта"
 
-#: classes/port-display.php:2154
+#: classes/port-display.php:2213
 msgid "This port is required by:"
 msgstr "Этот порт требуется для:"
 
-#: classes/port-display.php:2158
+#: classes/port-display.php:2217
 msgid "NOTE: dependencies for deleted ports are notoriously suspect"
 msgstr ""
 "ПРИМЕЧАНИЕ: зависимости для удалённых портов, как известно, сомнительны"
 
-#: classes/port-display.php:2162
+#: classes/port-display.php:2221
 msgid ""
 "deleted ports are only shown under the <em>This port is required by</em> "
 "section.  It was harder to do for the <em>Required</em> section.  Perhaps "
@@ -651,40 +660,40 @@ msgstr ""
 "em>. Для раздела <em>Требуется</em> это было сложнее сделать. Возможно, "
 "позже..."
 
-#: classes/port-display.php:2171
+#: classes/port-display.php:2230
 msgid "Manual pages:"
 msgstr "Справочные страницы:"
 
-#: classes/port-display.php:2229
+#: classes/port-display.php:2288
 msgid "FreshPorts has no man page information for this port."
 msgstr "У FreshPorts нет информации о справочных страницах для этого порта."
 
-#: classes/port-display.php:2241 classes/port-display.php:2264
+#: classes/port-display.php:2300 classes/port-display.php:2323
 #, php-format
 msgid "as obtained via: %s"
 msgstr "получено с помощью: %s"
 
-#: classes/port-display.php:2265
+#: classes/port-display.php:2324
 msgid "There is no configure plist information for this port."
 msgstr "Для этого порта нет информации о plist конфигурации."
 
-#: classes/port-display.php:2277
+#: classes/port-display.php:2336
 msgid "Package flavors"
 msgstr "Флейворы пакета"
 
-#: classes/port-display.php:2277
+#: classes/port-display.php:2336
 msgid "flavor"
 msgstr "флейвор"
 
-#: classes/port-display.php:2277 www/vuxml.php:171
+#: classes/port-display.php:2336 www/vuxml.php:171
 msgid "package"
 msgstr "пакет"
 
-#: classes/port-display.php:2289
+#: classes/port-display.php:2348
 msgid "Flavors:"
 msgstr "Флейворы:"
 
-#: classes/port-display.php:2289
+#: classes/port-display.php:2348
 msgid "there is no flavor information for this port."
 msgstr "для этого порта нет информации о флейворах."
 
@@ -1620,7 +1629,7 @@ msgstr "категории"
 #: include/freshports_page_expiration_ports.php:64
 #: include/freshports_page_expiration_ports.php:76
 #: include/freshports_page_list_ports.php:414
-#: include/freshports_page_list_ports.php:426 www/ports-conflicts.php:39
+#: include/freshports_page_list_ports.php:426 www/ports-conflicts.php:37
 #: www/vuxml.php:136 www/watch.php:154 www/watch.php:161
 msgid "port"
 msgstr "порту"
@@ -1996,8 +2005,8 @@ msgid ""
 "The above feeds are created using <a href=\"https://github.com/laminas/"
 "laminas-feed\">laminas-feed</a>."
 msgstr ""
-"Эти ленты создаются с помощью библиотеки <a "
-"href=\"https://github.com/laminas/laminas-feed\">laminas-feed</a>."
+"Эти ленты создаются с помощью библиотеки <a href=\"https://github.com/"
+"laminas/laminas-feed\">laminas-feed</a>."
 
 #: www/--/feeds/index.php:48
 msgid "Optional parameters for the above formats"
@@ -2694,8 +2703,7 @@ msgid ""
 "The number of physical and virtual categories in the FreeBSD ports tree over "
 "time"
 msgstr ""
-"Как менялось число физических и виртуальных категорий в дереве портов "
-"FreeBSD"
+"Как менялось число физических и виртуальных категорий в дереве портов FreeBSD"
 
 #: www/category-history.php:103
 #, php-format
@@ -2706,8 +2714,8 @@ msgid ""
 msgstr ""
 "В дереве портов FreeBSD есть два типа категорий: %s и %s. Категория первого "
 "типа соответствует каталогу: каждый порт находится в одном таком каталоге. "
-"Категория второго типа указывается только в строке CATEGORIES порта. "
-"Примеры таких категорий: %s и %s."
+"Категория второго типа указывается только в строке CATEGORIES порта. Примеры "
+"таких категорий: %s и %s."
 
 #: www/category-history.php:104 www/category-history.php:177
 msgid "physical"
@@ -2724,8 +2732,8 @@ msgid ""
 "categories are %s in %s, less the physical ones; that list first appeared in "
 "August 1999. Both are read from the ports git history and updated daily."
 msgstr ""
-"Физические категории перечислены в %s в корневом файле %s. Виртуальные — "
-"это категории из %s в %s, за исключением физических. Этот список впервые "
+"Физические категории перечислены в %s в корневом файле %s. Виртуальные — это "
+"категории из %s в %s, за исключением физических. Этот список впервые "
 "появился в августе 1999 года. Данные берутся из истории Git дерева портов и "
 "обновляются ежедневно."
 
@@ -2743,8 +2751,8 @@ msgid ""
 "A chart of the number of categories from %s to today. Now: %d physical, %d "
 "virtual."
 msgstr ""
-"График изменения числа категорий с %s по сегодняшний день. Сейчас "
-"физических категорий: %d, виртуальных: %d."
+"График изменения числа категорий с %s по сегодняшний день. Сейчас физических "
+"категорий: %d, виртуальных: %d."
 
 #: www/category-history.php:187
 msgid "Every change"
@@ -2757,8 +2765,8 @@ msgid ""
 "for a moment."
 msgstr ""
 "Сначала новые изменения. Новую физическую категорию нередко добавляют в "
-"VALID_CATEGORIES на один-два коммита раньше, чем создают её каталог. "
-"Поэтому она может ненадолго отображаться как виртуальная."
+"VALID_CATEGORIES на один-два коммита раньше, чем создают её каталог. Поэтому "
+"она может ненадолго отображаться как виртуальная."
 
 #: www/category-history.php:194
 msgid "Added"
@@ -2788,7 +2796,7 @@ msgstr "первый Makefile дерева портов"
 msgid "Category maintenance"
 msgstr "Обслуживание категорий"
 
-#: www/category-maintenance.php:22 www/commit.php:311
+#: www/category-maintenance.php:22 www/commit.php:314
 #, php-format
 msgid "I don't know that category: %s"
 msgstr "Я не знаю такой категории: %s"
@@ -2848,50 +2856,50 @@ msgid ""
 msgstr ""
 "Что ж, мне жаль сообщать вам, что эта страница намеренно оставлена пустой."
 
-#: www/commit.php:173
+#: www/commit.php:176
 #, php-format
 msgid "Commit found by commit id on branch %s"
 msgstr "Коммит найден по id коммита в ветке %s"
 
-#: www/commit.php:175
+#: www/commit.php:178
 msgid "Commit found by commit id"
 msgstr "Коммит найден по id коммита"
 
-#: www/commit.php:212
+#: www/commit.php:215
 msgid "We have multiple emails for that revision:"
 msgstr "У нас есть несколько писем для этой ревизии:"
 
-#: www/commit.php:287
+#: www/commit.php:290
 #, php-format
 msgid "Number of items [ports &amp; non-ports] in this commit: %d"
 msgstr "Количество элементов [порты &amp; не-порты] в этом коммите: %d"
 
-#: www/commit.php:300
+#: www/commit.php:303
 msgid "show all files"
 msgstr "показать все файлы"
 
-#: www/commit.php:302
+#: www/commit.php:305
 msgid "hide all files"
 msgstr "скрыть все файлы"
 
-#: www/commit.php:322
+#: www/commit.php:325
 msgid "I don't know that port."
 msgstr "Я не знаю такого порта."
 
-#: www/commit.php:326
+#: www/commit.php:329
 msgid "That is not a port."
 msgstr "Это не порт."
 
-#: www/commit.php:331
+#: www/commit.php:334
 #, php-format
 msgid "Showing files for just one port: %s"
 msgstr "Показаны файлы только для одного порта: %s"
 
-#: www/commit.php:383
+#: www/commit.php:386
 msgid "Database connection could not be established!"
 msgstr "Не удалось установить соединение с базой данных!"
 
-#: www/commit.php:386
+#: www/commit.php:389
 msgid "nothing supplied, nothing found!"
 msgstr "ничего не передано, ничего не найдено!"
 
@@ -2986,8 +2994,8 @@ msgstr "пожалуйста, введите только ваш логин, а 
 msgid ""
 "That is not a FreeBSD login: use lower case letters, digits, - and _ only."
 msgstr ""
-"Недопустимое имя пользователя FreeBSD. Используйте только строчные "
-"латинские буквы, цифры, дефис и знак подчёркивания."
+"Недопустимое имя пользователя FreeBSD. Используйте только строчные латинские "
+"буквы, цифры, дефис и знак подчёркивания."
 
 #: www/committer-opt-in.php:86
 msgid ""
@@ -3025,8 +3033,8 @@ msgid ""
 "report ends with a link which stops them."
 msgstr ""
 "При подписке или смене имени пользователя FreshPorts отправляет ссылку на "
-"<login>@FreeBSD.org. Подписка начнёт действовать после перехода по ссылке. "
-"В конце каждого уведомления есть ссылка для отписки."
+"<login>@FreeBSD.org. Подписка начнёт действовать после перехода по ссылке. В "
+"конце каждого уведомления есть ссылка для отписки."
 
 #: www/committer-opt-in.php:110
 msgid "Your opt-in status"
@@ -3445,8 +3453,8 @@ msgid ""
 "If you use %1$s (the base OS, packaged), you should have an additional repo "
 "named %2$s."
 msgstr ""
-"Если вы используете %1$s (базовую систему в виде пакетов), у вас должен "
-"быть дополнительный репозиторий %2$s."
+"Если вы используете %1$s (базовую систему в виде пакетов), у вас должен быть "
+"дополнительный репозиторий %2$s."
 
 #. TRANSLATORS: %s is the name 'pkgbase'.
 #: www/faq.php:108
@@ -3907,10 +3915,9 @@ msgid ""
 msgstr ""
 "Ошибки кодировки (некоторые символы в этом коммите удалены): FreshPorts не "
 "смог сохранить часть символов и удалил их. Сообщение коммита, имя или имя "
-"файла на этой странице могут немного отличаться от оригинала. В коммитах "
-"Git это управляющие символы, например Ctrl-Z из вставленного вывода "
-"терминала. В старых коммитах CVS символы терялись при преобразовании писем "
-"о коммитах."
+"файла на этой странице могут немного отличаться от оригинала. В коммитах Git "
+"это управляющие символы, например Ctrl-Z из вставленного вывода терминала. В "
+"старых коммитах CVS символы терялись при преобразовании писем о коммитах."
 
 #: www/faq.php:296
 msgid ""
@@ -4495,7 +4502,7 @@ msgstr "Имя пакета"
 msgid "Latest Link"
 msgstr "Ссылка «latest»"
 
-#: www/faq.php:576 www/ports-conflicts.php:39 www/search.php:1230
+#: www/faq.php:576 www/ports-conflicts.php:37 www/search.php:1230
 msgid "Maintainer"
 msgstr "Сопровождающий"
 
@@ -6176,11 +6183,11 @@ msgstr ""
 msgid "Please report any issues to %s"
 msgstr "Пожалуйста, сообщайте о любых проблемах на %s"
 
-#: www/ports-conflicts.php:39
+#: www/ports-conflicts.php:37
 msgid "conflicts with"
 msgstr "конфликтует с"
 
-#: www/ports-conflicts.php:43
+#: www/ports-conflicts.php:41
 msgid "conflicts with:"
 msgstr "конфликтует с:"
 
@@ -7206,6 +7213,17 @@ msgid ""
 msgstr ""
 "Если вы не получите это письмо, пожалуйста, попробуйте войти, и у вас будет "
 "возможность повторно отправить уведомление."
+
+#~ msgid "Conflicts Matches:"
+#~ msgstr "Совпадения конфликтов:"
+
+#, php-format
+#~ msgid "conflicts with %s"
+#~ msgstr "конфликтует с %s"
+
+#~ msgid ""
+#~ "There are no Conflicts Matches for this port.  This is usually an error."
+#~ msgstr "Для этого порта нет совпадений конфликтов. Обычно это ошибка."
 
 #~ msgid "Various RSS formats"
 #~ msgstr "Различные форматы RSS"

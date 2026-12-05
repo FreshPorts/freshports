@@ -14,7 +14,15 @@
 
 	# The @ stops PHP writing its own warning for a failed connection; the
 	# reason from that warning goes into our single syslog line below instead.
-	$db = @pg_connect("dbname=$dbname host=$dbhost user=$dbuser password=SecretPW sslmode=require");
+	# sslmode=verify-full checks that the server certificate chains to a CA in
+	# sslrootcert and that its name matches $dbhost; sslmode=require encrypts
+	# but would accept any certificate. sslrootcert is needed because the web
+	# server user (www) has no ~/.postgresql/root.crt. Use a bundle holding
+	# the CA that signed the certificate of whatever $dbhost is: PostgreSQL
+	# itself or a pooler such as pgbouncer in front of it. Our certificates
+	# chain to the system bundle, /usr/local/etc/ssl/cert.pem (ca_root_nss).
+	# If verification fails, the page is a 503 and the reason is in syslog.
+	$db = @pg_connect("dbname=$dbname host=$dbhost user=$dbuser password=SecretPW sslmode=verify-full sslrootcert=/usr/local/etc/ssl/cert.pem");
 	if ($db) {
 #		echo 'database connected';
 	} else {

@@ -1365,9 +1365,32 @@ table.packages {
     overflow-x: auto;
   }
 
-  .graph-sidebar, .graph-sidebar select, .graphs #holder, .graphs #overview {
+  .graph-sidebar, .graph-sidebar select {
     width: auto;
     max-width: 100%;
+  }
+
+  /*
+   * graphs2.php: flot draws into #holder and #overview at their current size,
+   * and both sit in an otherwise empty table cell, so width: auto gave them 0 px
+   * and the graph could not be seen. Stack the list above the graph and give
+   * the graph the full width.
+   */
+  .graphs table {
+    width: 100%;
+  }
+
+  .graphs table td {
+    display: block;
+  }
+
+  .graphs #holder {
+    width: 100%;
+  }
+
+  .graphs #overview {
+    width: 100%;
+    max-width: 400px;
   }
 
   .footer table,

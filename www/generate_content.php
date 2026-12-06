@@ -88,7 +88,7 @@ ORDER BY count(*) DESC
 		echo json_encode($data);
 		break;
 	case ('commitsOverTime()'):
-		$result = pg_query($db, "select extract(epoch from date_trunc('day', commit_date)) * 1000 as date, count(commit_date) from commit_log group by date") or die("Query error. (2)");
+		$result = pg_query($db, "select extract(epoch from date_trunc('day', commit_date)) * 1000 as date, count(commit_date) from commit_log group by date order by date") or die("Query error. (2)");
 		$data = array();
 		while ($row = pg_fetch_row($result)) {
 			$data[] = [intval($row[0]), intval($row[1])];
@@ -96,7 +96,7 @@ ORDER BY count(*) DESC
 		echo json_encode(array($data));
 		break;
 	case ('commitsOverTimeByCommitter()'):
-		$result = pg_query($db, "select extract(epoch from date_trunc('month', commit_date)) * 1000 as date, committer, count(committer) as num from commit_log group by date, committer order by committer") or die ("Query error. (3)");
+		$result = pg_query($db, "select extract(epoch from date_trunc('month', commit_date)) * 1000 as date, committer, count(committer) as num from commit_log group by date, committer order by committer, date") or die ("Query error. (3)");
 		$data = array();
 		$committer = array();
 		$old = "";

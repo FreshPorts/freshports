@@ -74,7 +74,8 @@
 				});
 
 				// show the data for the selected committers
-				$("input").bind("click", function updateGraph() {
+				// only the Draw Graph! button in #list, not every input on the page
+				$("#list input").bind("click", function updateGraph() {
 					var committerData = [];
 
 					$("#committers :selected").each(function () {
@@ -194,7 +195,9 @@
 	};
 
 	function changeGraph() {
-		var fn = $("select").val();
+		// #graph-choice, not "select": the page header has other dropdowns
+		// (language, text size), and $("select").val() returns the first one's value
+		var fn = $("#graph-choice").val();
 		var report = graphs[fn];
 		if (!report) return;
 
@@ -217,7 +220,7 @@
 	}
 
 	$(document).ready(function(){
-		$("select").change(changeGraph);
+		$("#graph-choice").change(changeGraph);
 		// Render the first graph.
 		changeGraph();
 	});

@@ -17,7 +17,11 @@
 ?>
 	<script src="/javascript/jquery-3.6.0.min.js" defer></script>
 	<script src="/javascript/jquery.flot.min.js" defer></script>
-	<script src="/javascript/graphs.js" defer></script>
+<?php
+	# version the URL so browsers fetch graphs.js again when it changes
+	$graphs_js_version = substr(hash_file('sha1', $_SERVER['DOCUMENT_ROOT'] . '/javascript/graphs.js'), 0, 8);
+?>
+	<script src="/javascript/graphs.js?v=<?php echo $graphs_js_version; ?>" defer></script>
 
 	<?php echo freshports_MainTable(); ?>
 
@@ -78,7 +82,7 @@
     if ($result) {
     	$numrows = pg_num_rows($result);
 		if ($numrows) { 
-			echo '<select>';
+			echo '<select id="graph-choice">';
 			for ($i = 0; $i < $numrows; $i++) {
 				$myrow = pg_fetch_array ($result, $i);
 				echo '<option value="' . $myrow["label"] . '">' . $myrow["title"] . '</option>' . "\n";

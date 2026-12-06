@@ -48,30 +48,6 @@
 </td></tr>
 
 <tr><td>
-<h2><?php echo _('HEADS UP!'); ?></h2>
-
-<p>
-<?php echo _('These graphs are broken. Help is needed to get them working again.'); ?>
-<p>
-
-<?php echo _('Some starting points:'); ?>
-
-<ul>
-<li><?php echo _('<a href="https://github.com/FreshPorts/freshports/blob/master/www/graphs2.php">This is the source code</a> for this page.'); ?></li>
-<li><?php echo _('<a href="https://github.com/FreshPorts/freshports/blob/1.40/www/graphs2.php">This is the last working version</a> of this page.'); ?></li>
-<li><?php printf(_('%s used by the above.'), '<a href="https://github.com/FreshPorts/freshports/blob/1.40/www/jquery-1.2.6.min.js">jquery-1.2.6.min.js</a>'); ?></li>
-<li><?php printf(_('%s used by the above.'), '<a href="https://github.com/FreshPorts/freshports/blob/1.40/www/jquery.flot.pack.js">jquery.flot.pack.js</a>'); ?></li>
-<li><?php printf(_('%s as relocated to /javascript/'), '<a href="https://github.com/FreshPorts/freshports/blob/master/www/javascript/graphs.js">graphs.js</a>'); ?></li>
-<li><?php echo _('<a href="https://github.com/FreshPorts/freshports/tree/master/www/javascript">the javascript</a> I thought would appropriately replace jquery.flot.pack.js & jquery-1.2.6.min.js'); ?></li>
-</ul>
-
-<?php echo _('Thank you for your help.'); ?>
-
-
-<p>
-</td></tr>
-
-<tr><td>
 
 <table class="graphs fullwidth borderless">
 <tr>

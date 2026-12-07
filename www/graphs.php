@@ -33,7 +33,7 @@
 <?php echo _('If you have suggestions for graphs, please raise an issue.'); ?>
 </P>
 <P>
-<?php printf(_('See also: %s.'), '<a href="/category-history.php">' . _('categories over time') . '</a>'); ?>
+<?php printf(_('See also: %s.'), '<a href="/category-history.php">' . _('categories over time') . '</a>, <a href="/graphs2.php">' . _('interactive graphs') . '</a>'); ?>
 </P>
 
 <h2><?php echo _('NOTE that many graphs are clickable and will take you to the category, port, etc.'); ?></h2>
@@ -53,7 +53,16 @@
 <?php
 	$id = $_REQUEST["id"] ?? '';
 	$id = intval($id);
-	$sql = "select id, title, is_clickable from graphs order by title";
+	# These graphs are in the graphs table but graph.php cannot draw
+	# them: it returns a short text error instead of a PNG, so the page
+	# showed a broken image, so leave them out of this list. The check is
+	# at the top of www/graphs/graph.php; remove an id here once that
+	# graph is fixed there.
+	#    8 Largest commits (number of files): not drawn anywhere else
+	#   31 Port Count: graphs2.php draws it (linked under "See also")
+	#   32 Commits Over Time By Committer: graphs2.php draws it
+	$hidden_graphs = '8, 31, 32';
+	$sql = "select id, title, is_clickable from graphs where id not in ($hidden_graphs) order by title";
 	$title = htmlentities(_('graph goes here!'));
 	$result = pg_query($db, $sql);
 	if ($result) {

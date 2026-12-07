@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-05 20:49+0000\n"
+"POT-Creation-Date: 2026-12-07 22:18+0000\n"
 "PO-Revision-Date: 2026-10-24 00:37+0300\n"
 "Last-Translator: Vladlen Popolitov <vladlen@freebsd.org>\n"
 "Language-Team: Russian <vladlen@FreeBSD.org>\n"
@@ -5063,7 +5063,7 @@ msgstr ""
 msgid "email address:"
 msgstr "адрес электронной почты:"
 
-#: www/graphs.php:13 www/graphs.php:25 www/graphs2.php:29
+#: www/graphs.php:13 www/graphs.php:25 www/graphs2.php:33
 msgid "Statistics - everyone loves a graph"
 msgstr "Статистика — все любят графики"
 
@@ -5088,6 +5088,11 @@ msgstr "Если у вас есть предложения по графикам
 msgid "See also: %s."
 msgstr "См. также: %s."
 
+#: www/graphs.php:36
+#, fuzzy
+msgid "interactive graphs"
+msgstr "Интерактивные порты"
+
 #: www/graphs.php:39
 msgid ""
 "NOTE that many graphs are clickable and will take you to the category, port, "
@@ -5096,11 +5101,11 @@ msgstr ""
 "ОБРАТИТЕ ВНИМАНИЕ, что многие графики кликабельны и приведут вас к "
 "категории, порту и т. д."
 
-#: www/graphs.php:57
+#: www/graphs.php:66
 msgid "graph goes here!"
 msgstr "здесь будет график!"
 
-#: www/graphs.php:74 www/graphs2.php:88
+#: www/graphs.php:83 www/graphs2.php:68
 msgid ""
 "Oh. This is rather embarrassing.  I have no idea how this could have "
 "happened. I do hope you will understand.  Please don't tell anyone.  But I "
@@ -5111,14 +5116,14 @@ msgstr ""
 "Надеюсь, вы поймёте. Пожалуйста, никому не говорите. Но мне нечего вам "
 "показать. Видите ли, никто не удосужился заполнить таблицу графиков."
 
-#: www/graphs.php:77
+#: www/graphs.php:86
 msgid ""
 "There was unfortunately an error while fetching the list of graphs from the "
 "database."
 msgstr ""
 "К сожалению, произошла ошибка при извлечении списка графиков из базы данных."
 
-#: www/graphs.php:98
+#: www/graphs.php:107
 msgid ""
 "Oh. This is rather embarrassing.  I have no idea how this could have "
 "happened. I do hope you will understand.  Please don't tell anyone.  But I "
@@ -5133,7 +5138,7 @@ msgstr ""
 msgid "Statistics 2 - everyone loves a graph"
 msgstr "Статистика 2 — все любят графики"
 
-#: www/graphs2.php:34
+#: www/graphs2.php:38
 msgid ""
 "All of these graphs require javascript.  Please select the graph you would "
 "like to view from the dropdown."
@@ -5141,67 +5146,15 @@ msgstr ""
 "Все эти графики требуют javascript. Пожалуйста, выберите график, который "
 "хотите просмотреть, из раскрывающегося списка."
 
-#: www/graphs2.php:37
+#: www/graphs2.php:41
 #, php-format
 msgid "If you have suggestions for graphs, please submit them via the %s."
 msgstr ""
 "Если у вас есть предложения по графикам, пожалуйста, отправьте их через %s."
 
-#: www/graphs2.php:37
+#: www/graphs2.php:41
 msgid "issues link"
 msgstr "ссылку задач"
-
-#: www/graphs2.php:47
-msgid "HEADS UP!"
-msgstr "ВНИМАНИЕ!"
-
-#: www/graphs2.php:50
-msgid "These graphs are broken. Help is needed to get them working again."
-msgstr "Эти графики сломаны. Нужна помощь, чтобы заставить их снова работать."
-
-#: www/graphs2.php:53
-msgid "Some starting points:"
-msgstr "Несколько отправных точек:"
-
-#: www/graphs2.php:56
-msgid ""
-"<a href=\"https://github.com/FreshPorts/freshports/blob/master/www/"
-"graphs2.php\">This is the source code</a> for this page."
-msgstr ""
-"<a href=\"https://github.com/FreshPorts/freshports/blob/master/www/"
-"graphs2.php\">Это исходный код</a> этой страницы."
-
-#: www/graphs2.php:57
-msgid ""
-"<a href=\"https://github.com/FreshPorts/freshports/blob/1.40/www/"
-"graphs2.php\">This is the last working version</a> of this page."
-msgstr ""
-"<a href=\"https://github.com/FreshPorts/freshports/blob/1.40/www/"
-"graphs2.php\">Это последняя работающая версия</a> этой страницы."
-
-#: www/graphs2.php:58 www/graphs2.php:59
-#, php-format
-msgid "%s used by the above."
-msgstr "%s, используемый вышеуказанным."
-
-#: www/graphs2.php:60
-#, php-format
-msgid "%s as relocated to /javascript/"
-msgstr "%s, перемещённый в /javascript/"
-
-#: www/graphs2.php:61
-msgid ""
-"<a href=\"https://github.com/FreshPorts/freshports/tree/master/www/"
-"javascript\">the javascript</a> I thought would appropriately replace "
-"jquery.flot.pack.js & jquery-1.2.6.min.js"
-msgstr ""
-"<a href=\"https://github.com/FreshPorts/freshports/tree/master/www/"
-"javascript\">javascript</a>, который, как я думал, должен соответствующим "
-"образом заменить jquery.flot.pack.js и jquery-1.2.6.min.js"
-
-#: www/graphs2.php:64
-msgid "Thank you for your help."
-msgstr "Спасибо за вашу помощь."
 
 #: www/help.php:11
 msgid "pkg_info >> watch list"
@@ -7213,6 +7166,50 @@ msgid ""
 msgstr ""
 "Если вы не получите это письмо, пожалуйста, попробуйте войти, и у вас будет "
 "возможность повторно отправить уведомление."
+
+#~ msgid "HEADS UP!"
+#~ msgstr "ВНИМАНИЕ!"
+
+#~ msgid "These graphs are broken. Help is needed to get them working again."
+#~ msgstr ""
+#~ "Эти графики сломаны. Нужна помощь, чтобы заставить их снова работать."
+
+#~ msgid "Some starting points:"
+#~ msgstr "Несколько отправных точек:"
+
+#~ msgid ""
+#~ "<a href=\"https://github.com/FreshPorts/freshports/blob/master/www/"
+#~ "graphs2.php\">This is the source code</a> for this page."
+#~ msgstr ""
+#~ "<a href=\"https://github.com/FreshPorts/freshports/blob/master/www/"
+#~ "graphs2.php\">Это исходный код</a> этой страницы."
+
+#~ msgid ""
+#~ "<a href=\"https://github.com/FreshPorts/freshports/blob/1.40/www/"
+#~ "graphs2.php\">This is the last working version</a> of this page."
+#~ msgstr ""
+#~ "<a href=\"https://github.com/FreshPorts/freshports/blob/1.40/www/"
+#~ "graphs2.php\">Это последняя работающая версия</a> этой страницы."
+
+#, php-format
+#~ msgid "%s used by the above."
+#~ msgstr "%s, используемый вышеуказанным."
+
+#, php-format
+#~ msgid "%s as relocated to /javascript/"
+#~ msgstr "%s, перемещённый в /javascript/"
+
+#~ msgid ""
+#~ "<a href=\"https://github.com/FreshPorts/freshports/tree/master/www/"
+#~ "javascript\">the javascript</a> I thought would appropriately replace "
+#~ "jquery.flot.pack.js & jquery-1.2.6.min.js"
+#~ msgstr ""
+#~ "<a href=\"https://github.com/FreshPorts/freshports/tree/master/www/"
+#~ "javascript\">javascript</a>, который, как я думал, должен соответствующим "
+#~ "образом заменить jquery.flot.pack.js и jquery-1.2.6.min.js"
+
+#~ msgid "Thank you for your help."
+#~ msgstr "Спасибо за вашу помощь."
 
 #~ msgid "Conflicts Matches:"
 #~ msgstr "Совпадения конфликтов:"

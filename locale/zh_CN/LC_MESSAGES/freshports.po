@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: freshports\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-05 20:49+0000\n"
+"POT-Creation-Date: 2026-12-07 22:18+0000\n"
 "PO-Revision-Date: 2026-11-19 22:47+0800\n"
 "Last-Translator: ykla <yklaxds@gmail.com>\n"
 "Language-Team: ykla <yklaxds@gmail.com>\n"
@@ -4707,7 +4707,7 @@ msgstr ""
 msgid "email address:"
 msgstr "邮箱地址："
 
-#: www/graphs.php:13 www/graphs.php:25 www/graphs2.php:29
+#: www/graphs.php:13 www/graphs.php:25 www/graphs2.php:33
 msgid "Statistics - everyone loves a graph"
 msgstr "统计——人人都爱图表"
 
@@ -4730,17 +4730,22 @@ msgstr "如果您对这些图表有建议，请提交 issue。"
 msgid "See also: %s."
 msgstr "参见：%s。"
 
+#: www/graphs.php:36
+#, fuzzy
+msgid "interactive graphs"
+msgstr "需要交互的 Port"
+
 #: www/graphs.php:39
 msgid ""
 "NOTE that many graphs are clickable and will take you to the category, port, "
 "etc."
 msgstr "注意：许多图表都可以点击，会带您前往相应的分类、Port 等页面。"
 
-#: www/graphs.php:57
+#: www/graphs.php:66
 msgid "graph goes here!"
 msgstr "图表就放这里！"
 
-#: www/graphs.php:74 www/graphs2.php:88
+#: www/graphs.php:83 www/graphs2.php:68
 msgid ""
 "Oh. This is rather embarrassing.  I have no idea how this could have "
 "happened. I do hope you will understand.  Please don't tell anyone.  But I "
@@ -4750,13 +4755,13 @@ msgstr ""
 "哦，这可真让人尴尬。我也不知道怎么会变成这样，真心希望您能理解，请千万别告诉"
 "别人。不过我没有任何数据可以给您看——您看，根本没人费心去填充 graphs 数据表。"
 
-#: www/graphs.php:77
+#: www/graphs.php:86
 msgid ""
 "There was unfortunately an error while fetching the list of graphs from the "
 "database."
 msgstr "不巧的是，从数据库获取图表列表时出了错。"
 
-#: www/graphs.php:98
+#: www/graphs.php:107
 msgid ""
 "Oh. This is rather embarrassing.  I have no idea how this could have "
 "happened. I do hope you will understand.  Please don't tell anyone.  But I "
@@ -4770,72 +4775,20 @@ msgstr ""
 msgid "Statistics 2 - everyone loves a graph"
 msgstr "统计 2——人人都爱图表"
 
-#: www/graphs2.php:34
+#: www/graphs2.php:38
 msgid ""
 "All of these graphs require javascript.  Please select the graph you would "
 "like to view from the dropdown."
 msgstr "所有这些图表都需要 JavaScript。请从下拉列表中选择您想查看的图表。"
 
-#: www/graphs2.php:37
+#: www/graphs2.php:41
 #, php-format
 msgid "If you have suggestions for graphs, please submit them via the %s."
 msgstr "如果您对这些图表有建议，请通过 %s 提交。"
 
-#: www/graphs2.php:37
+#: www/graphs2.php:41
 msgid "issues link"
 msgstr "issue 链接"
-
-#: www/graphs2.php:47
-msgid "HEADS UP!"
-msgstr "注意！"
-
-#: www/graphs2.php:50
-msgid "These graphs are broken. Help is needed to get them working again."
-msgstr "这些图表坏了，需要有人帮忙让它们恢复工作。"
-
-#: www/graphs2.php:53
-msgid "Some starting points:"
-msgstr "一些切入点："
-
-#: www/graphs2.php:56
-msgid ""
-"<a href=\"https://github.com/FreshPorts/freshports/blob/master/www/"
-"graphs2.php\">This is the source code</a> for this page."
-msgstr ""
-"<a href=\"https://github.com/FreshPorts/freshports/blob/master/www/"
-"graphs2.php\">这是本页面的源代码</a>。"
-
-#: www/graphs2.php:57
-msgid ""
-"<a href=\"https://github.com/FreshPorts/freshports/blob/1.40/www/"
-"graphs2.php\">This is the last working version</a> of this page."
-msgstr ""
-"<a href=\"https://github.com/FreshPorts/freshports/blob/1.40/www/"
-"graphs2.php\">这是本页面最后一个正常工作的版本</a>。"
-
-#: www/graphs2.php:58 www/graphs2.php:59
-#, php-format
-msgid "%s used by the above."
-msgstr "上述版本所使用的 %s。"
-
-#: www/graphs2.php:60
-#, php-format
-msgid "%s as relocated to /javascript/"
-msgstr "迁移到 /javascript/ 后的 %s"
-
-#: www/graphs2.php:61
-msgid ""
-"<a href=\"https://github.com/FreshPorts/freshports/tree/master/www/"
-"javascript\">the javascript</a> I thought would appropriately replace "
-"jquery.flot.pack.js & jquery-1.2.6.min.js"
-msgstr ""
-"我认为能够恰当取代 jquery.flot.pack.js 与 jquery-1.2.6.min.js 的<a "
-"href=\"https://github.com/FreshPorts/freshports/tree/master/www/javascript\">"
-"那套 JavaScript</a>"
-
-#: www/graphs2.php:64
-msgid "Thank you for your help."
-msgstr "感谢您的帮助。"
 
 #: www/help.php:11
 msgid "pkg_info >> watch list"
@@ -6672,6 +6625,49 @@ msgid ""
 "If you do not receive that email, please attempt to login and you will have "
 "an opportunity to resend the notification."
 msgstr "如果您未收到那封邮件，请尝试登录，届时您可以重新发送通知。"
+
+#~ msgid "HEADS UP!"
+#~ msgstr "注意！"
+
+#~ msgid "These graphs are broken. Help is needed to get them working again."
+#~ msgstr "这些图表坏了，需要有人帮忙让它们恢复工作。"
+
+#~ msgid "Some starting points:"
+#~ msgstr "一些切入点："
+
+#~ msgid ""
+#~ "<a href=\"https://github.com/FreshPorts/freshports/blob/master/www/"
+#~ "graphs2.php\">This is the source code</a> for this page."
+#~ msgstr ""
+#~ "<a href=\"https://github.com/FreshPorts/freshports/blob/master/www/"
+#~ "graphs2.php\">这是本页面的源代码</a>。"
+
+#~ msgid ""
+#~ "<a href=\"https://github.com/FreshPorts/freshports/blob/1.40/www/"
+#~ "graphs2.php\">This is the last working version</a> of this page."
+#~ msgstr ""
+#~ "<a href=\"https://github.com/FreshPorts/freshports/blob/1.40/www/"
+#~ "graphs2.php\">这是本页面最后一个正常工作的版本</a>。"
+
+#, php-format
+#~ msgid "%s used by the above."
+#~ msgstr "上述版本所使用的 %s。"
+
+#, php-format
+#~ msgid "%s as relocated to /javascript/"
+#~ msgstr "迁移到 /javascript/ 后的 %s"
+
+#~ msgid ""
+#~ "<a href=\"https://github.com/FreshPorts/freshports/tree/master/www/"
+#~ "javascript\">the javascript</a> I thought would appropriately replace "
+#~ "jquery.flot.pack.js & jquery-1.2.6.min.js"
+#~ msgstr ""
+#~ "我认为能够恰当取代 jquery.flot.pack.js 与 jquery-1.2.6.min.js 的<a "
+#~ "href=\"https://github.com/FreshPorts/freshports/tree/master/www/"
+#~ "javascript\">那套 JavaScript</a>"
+
+#~ msgid "Thank you for your help."
+#~ msgstr "感谢您的帮助。"
 
 #~ msgid "Conflicts Matches:"
 #~ msgstr "冲突匹配："

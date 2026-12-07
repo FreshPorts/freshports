@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-05 20:49+0000\n"
+"POT-Creation-Date: 2026-12-07 22:18+0000\n"
 "PO-Revision-Date: 2026-11-18 14:15+0100\n"
 "Last-Translator: Pedro Flores\n"
 "Language-Team: Spanish\n"
@@ -5043,7 +5043,7 @@ msgstr ""
 msgid "email address:"
 msgstr "dirección de correo:"
 
-#: www/graphs.php:13 www/graphs.php:25 www/graphs2.php:29
+#: www/graphs.php:13 www/graphs.php:25 www/graphs2.php:33
 msgid "Statistics - everyone loves a graph"
 msgstr "Estadísticas: a todo el mundo le encanta una gráfica"
 
@@ -5068,6 +5068,11 @@ msgstr "Si tienes sugerencias de gráficas, abre una incidencia."
 msgid "See also: %s."
 msgstr "Ver también: %s."
 
+#: www/graphs.php:36
+#, fuzzy
+msgid "interactive graphs"
+msgstr "Ports interactivos"
+
 #: www/graphs.php:39
 msgid ""
 "NOTE that many graphs are clickable and will take you to the category, port, "
@@ -5076,11 +5081,11 @@ msgstr ""
 "TEN EN CUENTA que en muchas gráficas se puede hacer clic y te llevan a la "
 "categoría, el port, etc."
 
-#: www/graphs.php:57
+#: www/graphs.php:66
 msgid "graph goes here!"
 msgstr "¡aquí va la gráfica!"
 
-#: www/graphs.php:74 www/graphs2.php:88
+#: www/graphs.php:83 www/graphs2.php:68
 msgid ""
 "Oh. This is rather embarrassing.  I have no idea how this could have "
 "happened. I do hope you will understand.  Please don't tell anyone.  But I "
@@ -5092,7 +5097,7 @@ msgstr ""
 "tengo datos que enseñarte.  Verás, nadie se ha molestado en rellenar la "
 "tabla de gráficas."
 
-#: www/graphs.php:77
+#: www/graphs.php:86
 msgid ""
 "There was unfortunately an error while fetching the list of graphs from the "
 "database."
@@ -5100,7 +5105,7 @@ msgstr ""
 "Por desgracia, se ha producido un error al obtener la lista de gráficas de "
 "la base de datos."
 
-#: www/graphs.php:98
+#: www/graphs.php:107
 msgid ""
 "Oh. This is rather embarrassing.  I have no idea how this could have "
 "happened. I do hope you will understand.  Please don't tell anyone.  But I "
@@ -5115,7 +5120,7 @@ msgstr ""
 msgid "Statistics 2 - everyone loves a graph"
 msgstr "Estadísticas 2: a todo el mundo le encanta una gráfica"
 
-#: www/graphs2.php:34
+#: www/graphs2.php:38
 msgid ""
 "All of these graphs require javascript.  Please select the graph you would "
 "like to view from the dropdown."
@@ -5123,67 +5128,14 @@ msgstr ""
 "Todas estas gráficas necesitan JavaScript.  Selecciona en el desplegable la "
 "gráfica que quieres ver."
 
-#: www/graphs2.php:37
+#: www/graphs2.php:41
 #, php-format
 msgid "If you have suggestions for graphs, please submit them via the %s."
 msgstr "Si tienes sugerencias de gráficas, envíalas mediante el %s."
 
-#: www/graphs2.php:37
+#: www/graphs2.php:41
 msgid "issues link"
 msgstr "enlace de incidencias"
-
-#: www/graphs2.php:47
-msgid "HEADS UP!"
-msgstr "¡ATENCIÓN!"
-
-#: www/graphs2.php:50
-msgid "These graphs are broken. Help is needed to get them working again."
-msgstr ""
-"Estas gráficas están rotas. Hace falta ayuda para que vuelvan a funcionar."
-
-#: www/graphs2.php:53
-msgid "Some starting points:"
-msgstr "Algunos puntos de partida:"
-
-#: www/graphs2.php:56
-msgid ""
-"<a href=\"https://github.com/FreshPorts/freshports/blob/master/www/"
-"graphs2.php\">This is the source code</a> for this page."
-msgstr ""
-"<a href=\"https://github.com/FreshPorts/freshports/blob/master/www/"
-"graphs2.php\">Este es el código fuente</a> de esta página."
-
-#: www/graphs2.php:57
-msgid ""
-"<a href=\"https://github.com/FreshPorts/freshports/blob/1.40/www/"
-"graphs2.php\">This is the last working version</a> of this page."
-msgstr ""
-"<a href=\"https://github.com/FreshPorts/freshports/blob/1.40/www/"
-"graphs2.php\">Esta es la última versión que funcionaba</a> de esta página."
-
-#: www/graphs2.php:58 www/graphs2.php:59
-#, php-format
-msgid "%s used by the above."
-msgstr "%s que usa lo anterior."
-
-#: www/graphs2.php:60
-#, php-format
-msgid "%s as relocated to /javascript/"
-msgstr "%s, trasladado a /javascript/"
-
-#: www/graphs2.php:61
-msgid ""
-"<a href=\"https://github.com/FreshPorts/freshports/tree/master/www/"
-"javascript\">the javascript</a> I thought would appropriately replace "
-"jquery.flot.pack.js & jquery-1.2.6.min.js"
-msgstr ""
-"<a href=\"https://github.com/FreshPorts/freshports/tree/master/www/"
-"javascript\">el JavaScript</a> que pensé que sustituiría adecuadamente a "
-"jquery.flot.pack.js y jquery-1.2.6.min.js"
-
-#: www/graphs2.php:64
-msgid "Thank you for your help."
-msgstr "Gracias por tu ayuda."
 
 #: www/help.php:11
 msgid "pkg_info >> watch list"
@@ -7191,6 +7143,50 @@ msgid ""
 msgstr ""
 "Si no recibes ese correo, intenta iniciar sesión y tendrás la opción de "
 "volver a enviar la notificación."
+
+#~ msgid "HEADS UP!"
+#~ msgstr "¡ATENCIÓN!"
+
+#~ msgid "These graphs are broken. Help is needed to get them working again."
+#~ msgstr ""
+#~ "Estas gráficas están rotas. Hace falta ayuda para que vuelvan a funcionar."
+
+#~ msgid "Some starting points:"
+#~ msgstr "Algunos puntos de partida:"
+
+#~ msgid ""
+#~ "<a href=\"https://github.com/FreshPorts/freshports/blob/master/www/"
+#~ "graphs2.php\">This is the source code</a> for this page."
+#~ msgstr ""
+#~ "<a href=\"https://github.com/FreshPorts/freshports/blob/master/www/"
+#~ "graphs2.php\">Este es el código fuente</a> de esta página."
+
+#~ msgid ""
+#~ "<a href=\"https://github.com/FreshPorts/freshports/blob/1.40/www/"
+#~ "graphs2.php\">This is the last working version</a> of this page."
+#~ msgstr ""
+#~ "<a href=\"https://github.com/FreshPorts/freshports/blob/1.40/www/"
+#~ "graphs2.php\">Esta es la última versión que funcionaba</a> de esta página."
+
+#, php-format
+#~ msgid "%s used by the above."
+#~ msgstr "%s que usa lo anterior."
+
+#, php-format
+#~ msgid "%s as relocated to /javascript/"
+#~ msgstr "%s, trasladado a /javascript/"
+
+#~ msgid ""
+#~ "<a href=\"https://github.com/FreshPorts/freshports/tree/master/www/"
+#~ "javascript\">the javascript</a> I thought would appropriately replace "
+#~ "jquery.flot.pack.js & jquery-1.2.6.min.js"
+#~ msgstr ""
+#~ "<a href=\"https://github.com/FreshPorts/freshports/tree/master/www/"
+#~ "javascript\">el JavaScript</a> que pensé que sustituiría adecuadamente a "
+#~ "jquery.flot.pack.js y jquery-1.2.6.min.js"
+
+#~ msgid "Thank you for your help."
+#~ msgstr "Gracias por tu ayuda."
 
 #~ msgid "Conflicts Matches:"
 #~ msgstr "Coincidencias de conflictos:"

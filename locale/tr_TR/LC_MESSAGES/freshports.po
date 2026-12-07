@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
 "POT-Creation-Date: 2026-12-05 20:49+0000\n"
-"PO-Revision-Date: 2026-11-29 01:20+0300\n"
+"PO-Revision-Date: 2026-12-07 17:02+0300\n"
 "Last-Translator: Yusuf Yaman <nxjoseph@FreeBSD.org>\n"
 "Language-Team: Turkish\n"
 "Language: tr\n"
@@ -558,24 +558,24 @@ msgstr "Bu port için herhangi bir ana dağıtım sitesi bulunmamaktadır."
 
 #: classes/port-display.php:2057
 msgid "Only with non-default options:"
-msgstr ""
+msgstr "Yalnızca varsayılan olmayan seçeneklerle:"
 
 #: classes/port-display.php:2063
-#, fuzzy, php-format
+#, php-format
 msgid "Expand this list of %d port"
 msgid_plural "Expand this list of %d ports"
-msgstr[0] "%d silinmiş porttan oluşan bu listeyi genişlet"
-msgstr[1] "%d silinmiş portlardan oluşan bu listeyi genişlet"
+msgstr[0] "Bu %d port listesini genişlet"
+msgstr[1] "Bu %d portların listesini genişlet"
 
 #: classes/port-display.php:2073
 #, php-format
 msgid "%s off"
-msgstr ""
+msgstr "%s kapalı"
 
 #: classes/port-display.php:2073
 #, php-format
 msgid "%s on"
-msgstr ""
+msgstr "%s açık"
 
 #: classes/port-display.php:2099
 msgid "Build"

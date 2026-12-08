@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
 "POT-Creation-Date: 2026-12-07 22:18+0000\n"
-"PO-Revision-Date: 2026-12-07 17:02+0300\n"
+"PO-Revision-Date: 2026-12-08 16:07+0300\n"
 "Last-Translator: Yusuf Yaman <nxjoseph@FreeBSD.org>\n"
 "Language-Team: Turkish\n"
 "Language: tr\n"
@@ -5127,9 +5127,8 @@ msgid "See also: %s."
 msgstr "Ayrıca bakınız: %s."
 
 #: www/graphs.php:36
-#, fuzzy
 msgid "interactive graphs"
-msgstr "İnteraktif portlar"
+msgstr "etkileşimli grafikler"
 
 #: www/graphs.php:39
 msgid ""

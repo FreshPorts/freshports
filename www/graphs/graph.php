@@ -10,7 +10,7 @@
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/getvalues.php');
 
 	// parameters: graph id
-	require_once('bar-graphs.php');
+	require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/bar-graphs.php');
 
 if (!function_exists('imagettfbbox'))
 	die("Fatal error: this version of PHP does not support GD.\n");

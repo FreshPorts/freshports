@@ -278,6 +278,7 @@ class dg_BarGraph {
 #		echo '<pre>'; var_dump($this->values); echo '</pre>';
 		$max = max($this->values);
 		$t = 1000000000;
+		$rmax = 0; // stays 0 when every value is below 0.5; handled just below
 		while ($t>0.5) {
 			if ($max >= $t) {
 				$rmax = ceil($max/$t)*$t; // take first point above max

@@ -40,9 +40,10 @@ function FreshPortsChart($title, $axislabel, $values, $labels, $urls, $file = "-
 
 $id = intval(pg_escape_string($db, $_REQUEST["id"]));
 
-if ($id == 31) die('Sorry, graph 31 is broken');
-if ($id == 32) die('Sorry, graph 32 is broken');
-if ($id == 8)  die('Sorry, graph 8 is broken');
+// 31 and 32 are drawn only by graphs2.php, in the browser; their
+// queries do not return the label, value, URL columns drawn here.
+if ($id == 31) die('Sorry, graph 31 is drawn only on graphs2.php');
+if ($id == 32) die('Sorry, graph 32 is drawn only on graphs2.php');
 
 // assume that we always have graph of id=0
 if (!isset($id)) $id=0;

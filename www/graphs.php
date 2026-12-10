@@ -53,15 +53,13 @@
 <?php
 	$id = $_REQUEST["id"] ?? '';
 	$id = intval($id);
-	# These graphs are in the graphs table but graph.php cannot draw
-	# them: it returns a short text error instead of a PNG, so the page
-	# showed a broken image, so leave them out of this list. The check is
-	# at the top of www/graphs/graph.php; remove an id here once that
-	# graph is fixed there.
-	#    8 Largest commits (number of files): not drawn anywhere else
-	#   31 Port Count: graphs2.php draws it (linked under "See also")
-	#   32 Commits Over Time By Committer: graphs2.php draws it
-	$hidden_graphs = '8, 31, 32';
+	# Graphs 31 and 32 are drawn only by graphs2.php, in the browser
+	# (their rows have json = true and graphs2.php uses their label).
+	# graph.php cannot draw them as a PNG, so leave them out of this
+	# list; graph.php refuses them too.
+	#   31 Port Count
+	#   32 Commits Over Time By Committer
+	$hidden_graphs = '31, 32';
 	$sql = "select id, title, is_clickable from graphs where id not in ($hidden_graphs) order by title";
 	$title = htmlentities(_('graph goes here!'));
 	$result = pg_query($db, $sql);

@@ -67,6 +67,7 @@ function freshports_i18n_native_name($locale) {
 		'es_ES' => 'Español',
 		'fr'    => 'Français',
 		'fr_CA' => 'Français (Canada)',
+		'it_IT' => 'Italiano',
 		'ja'    => '日本語',
 		'pt_BR' => 'Português (Brasil)',
 		'ru_RU' => 'Русский',

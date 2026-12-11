@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
 "POT-Creation-Date: 2026-12-07 22:18+0000\n"
-"PO-Revision-Date: 2026-12-11 00:31+0100\n"
+"PO-Revision-Date: 2026-12-11 17:12+0100\n"
 "Last-Translator: Max <maxnix.bsd@gmail.com>\n"
 "Language-Team: Italian <tp@lists.linux.it>\n"
 "Language: it\n"
@@ -556,7 +556,7 @@ msgstr "Non c'è alcun sito principale per questo port."
 
 #: classes/port-display.php:2057
 msgid "Only with non-default options:"
-msgstr "Solo con le opzioni non predefinite"
+msgstr "Solo con le opzioni non predefinite:"
 
 #: classes/port-display.php:2063
 #, php-format
@@ -1352,7 +1352,7 @@ msgstr "la tua email viene <a href=\"/bouncing.php\">respinta</a>"
 
 #: include/freshports.php:2578
 msgid "Your Account"
-msgstr "La tua Utenza"
+msgstr "Il tuo Account"
 
 #: include/freshports.php:2578
 msgid "Your account"
@@ -1365,7 +1365,7 @@ msgstr "Iscrizione per i committer"
 #: include/freshports.php:2581
 msgid "Committers can receive reports of Sanity Test Failures"
 msgstr ""
-"I committer possono ricevere i resoconti degli errori dei test di coerenza"
+"I committer possono ricevere i resoconti degli errori nei test di coerenza"
 
 #: include/freshports.php:2585
 msgid "Logout"
@@ -1518,7 +1518,7 @@ msgstr "Ports eliminati"
 #: include/freshports.php:2656 www/sanity_test_failures.php:37
 #: www/sanity_test_failures.php:85
 msgid "Sanity Test Failures"
-msgstr "Errori dei test di coerenza"
+msgstr "Errori nei test di coerenza"
 
 #: include/freshports.php:2656
 msgid "Things that didn't go quite right..."
@@ -3203,7 +3203,7 @@ msgid ""
 "If you wish to change your password, first type your existing password, then "
 "your new password twice.  Otherwise, leave them all blank."
 msgstr ""
-"Se desideri cambiare la tua password, per prima cosa scrivi la tua password "
+"Se desideri cambiare la tua password, per prima cosa fornisci la tua password "
 "attuale, poi quella nuova per due volte. Altrimenti, lascia tutto vuoto."
 
 #: www/date.php:89
@@ -3599,7 +3599,7 @@ msgstr "Come viene aggiornato il sito?"
 
 #: www/faq.php:178
 msgid "FreeBSD repository"
-msgstr "Il repository FreeBSD"
+msgstr "repository di FreeBSD"
 
 #. TRANSLATORS: %s is a link whose text is 'FreeBSD repository'.
 #: www/faq.php:178
@@ -3719,8 +3719,8 @@ msgid ""
 "Find Bugs: a link to search for open Problem Reports (issues/bugs) for this "
 "port."
 msgstr ""
-"Cerca Bugs: un link per cercare le segnalazioni di problemi (issue/bug) "
-"aperte per questo port."
+"Cerca Bug: un link per cercare le segnalazioni di problemi (issue/bug) aperte "
+"per questo port."
 
 #: www/faq.php:234
 msgid "New Bug: a link to open a new Problem Report (issue/bug) for this port."
@@ -5150,7 +5150,7 @@ msgstr ""
 #: www/graphs2.php:41
 #, php-format
 msgid "If you have suggestions for graphs, please submit them via the %s."
-msgstr "Se hai suggerimenti per i grafici, inviali tramite %s."
+msgstr "Se hai suggerimenti per i grafici, inviali tramite il %s."
 
 #: www/graphs2.php:41
 msgid "issues link"
@@ -6495,7 +6495,7 @@ msgstr "Makefile (solo per i port)"
 
 #: www/search.php:1239
 msgid "Under a pathname"
-msgstr "Nel percorso"
+msgstr "Percorso"
 
 #: www/search.php:1244
 msgid "equal to"
@@ -6606,7 +6606,7 @@ msgid ""
 "like /ports/, /doc/, or /src/. All commits under that point will be returned. "
 "The selected match type is ignored and defaults to 'Starts with'."
 msgstr ""
-"Quando si cerca con \"Nel percorso\", il percorso deve iniziare con qualcosa "
+"Quando si cerca con \"Percorso\", il percorso deve iniziare con qualcosa "
 "come /ports/, /doc/ o /src/. Verranno restituiti tutti i commit inclusi in "
 "quel percorso. Il tipo di corrispondenza selezionato viene ignorato e "
 "l'impostazione predefinita è \"Inizia con\"."
@@ -6617,9 +6617,9 @@ msgid ""
 "Committer Email, Committer Name, Maintainer, Package Name, and Port Name - "
 "but I'm not sure it is indexed properly. Ask Dan about that."
 msgstr ""
-"La ricerca «suona come» è valida solo per Email dell'autore, Nome "
-"dell'autore, Email del committer, Nome del committer, Maintainer, Nome del "
-"pacchetto e Nome del port, ma non sono sicuro che l'indicizzazione funzioni "
+"La ricerca «simile a» è valida solo per Email dell'autore, Nome dell'autore, "
+"Email del committer, Nome del committer, Maintainer, Nome del pacchetto e "
+"Nome del port, ma non sono sicuro che l'indicizzazione funzioni "
 "correttamente. Chiedi a Dan."
 
 #: www/search.php:1361

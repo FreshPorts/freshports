@@ -78,6 +78,21 @@ define('LOGIN_TO_VIEW_VUXML',  true);
 # Changing it invalidates every token; forms already open must be reloaded.
 #define('CSRF_SECRET', '');
 
+# Offer two-factor authentication (TOTP, an authenticator app) on
+# customize.php - see include/totp.php and
+# https://github.com/FreshPorts/freshports/issues/749
+# Defaults to false.  This controls only whether users can turn it on: a user
+# who already has it on is always asked for a code at login, and can still
+# turn it off.  Needs the tables from updates-2026-12-12-user-totp.ddl.
+# The QR code needs the www/php-bacon-qr-code package; without it, users
+# type the key into their app instead.
+#define('TOTP_ENABLED', true);
+# the name authenticator apps show for this site; defaults to FreshPorts
+#define('TOTP_ISSUER', 'FreshPorts (dev)');
+# only if the packages are installed somewhere else
+#define('TOTP_BACON_QR_CODE_DIR', '/usr/local/share/pear/BaconQrCode/');
+#define('TOTP_DASPRID_ENUM_DIR',  '/usr/local/share/pear/DASPRiD/Enum/');
+
 # On a 404 for category/port, suggest ports the user might have meant.
 # Defaults to true. See https://github.com/FreshPorts/freshports/issues/614
 #define('PORT_SUGGESTIONS_ON_404', false);

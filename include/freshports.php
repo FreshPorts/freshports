@@ -3226,6 +3226,27 @@ function freshports_UserSetCookie($Cookie, $Expires = null) {
 
 }
 
+#
+# Log the user in: store a new login cookie for them and send it.
+# www/login.php calls this once the password is right, and www/login-totp.php
+# once the TOTP code is right too (#749).
+#
+function freshports_UserLoginComplete($db, int $UserID) : void {
+	require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/user.php');
+
+	$user   = new User($db);
+	$Cookie = $user->createUserToken();
+
+	$expires    = time() + USER_COOKIE_EXPIRES;
+	$dt         = new DateTime("@$expires"); // convert UNIX timestamp to PHP DateTime
+	$expires_dt = $dt->format('Y-m-d H:i:s');  // output = 2012-08-15 00:00:00
+	$sql = 'SELECT * FROM user_set_cookie($1, $2, $3)';
+	# if we were doing this in a user object, we could retry when there was a cookie collision and we get a unique index error
+	pg_query_params($db, $sql, array($UserID, $Cookie, $expires_dt)) or die(freshports_QueryFailed($db));
+
+	freshports_UserSetCookie($Cookie, $expires);
+}
+
 //
 // From https://github.com/FreshPorts/freshports/issues/568
 // Written by https://github.com/rnelson

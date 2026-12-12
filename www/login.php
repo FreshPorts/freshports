@@ -13,6 +13,7 @@
    require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/constants.php');
 
    require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/user.php');
+   require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/totp.php');
 
 
 if (IN_MAINTENANCE_MODE) {
@@ -83,18 +84,17 @@ if (IsSet($_REQUEST['LOGIN']) && IsSet($_REQUEST['UserID']) && IsSet($_REQUEST['
 	         echo "well, debug was on, so I would have taken you to '/'<br>\n";
 	         echo "Cookie = $Cookie<br>\n";
 	      } else {
-	         $user = new User($db);
-	         $Cookie = $user->createUserToken();
-	         # we should use $user to save this...
+	         # A user with two-factor authentication on (#749) is not logged in
+	         # yet: the password was right, so they get a short-lived cookie
+	         # which lets them type their code at login-totp.php, and that page
+	         # logs them in.  See include/totp.php.
+	         if (freshports_TotpEnabled($db, intval($row['id']))) {
+	            freshports_TotpPendingCreate($db, intval($row['id']));
+	            header('Location: ' . TOTP_PENDING_PAGE);
+	            exit;
+	         }
 
-	         $expires = time() + USER_COOKIE_EXPIRES;
-	         $dt = new DateTime("@$expires"); // convert UNIX timestamp to PHP DateTime
-	         $expires_dt = $dt->format('Y-m-d H:i:s');  // output = 2012-08-15 00:00:00
-	         $sql = 'SELECT * FROM user_set_cookie($1, $2, $3)';
-	         # if we were doing this in a user object, we could retry when there was a cookie collision and we get a unique index error
-	         $result = pg_query_params($db, $sql, array($row['id'], $Cookie, $expires_dt)) or die(freshports_QueryFailed($db));
-
-	         freshports_UserSetCookie($Cookie, $expires);
+	         freshports_UserLoginComplete($db, intval($row['id']));
 
 	         header("Location: /");
 	         //    Make sure that code below does not get executed when we redirect.

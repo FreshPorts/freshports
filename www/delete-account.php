@@ -11,7 +11,8 @@
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/databaselogin.php');
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/getvalues.php');
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/htmlify.php');
-	
+	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/totp.php');
+
 	if (IN_MAINTENANCE_MODE) {
                 header('Location: /' . MAINTENANCE_PAGE, TRUE, 307);
                 exit;
@@ -41,6 +42,8 @@ if (empty($User->id)) {
 	exit;  /* Make sure that code below does not get executed when we redirect. */
 }
 
+$TotpEnabled = freshports_TotpEnabled($db, intval($User->id));
+
 if ($submit) {
     #phpinfo();
     $Debug = 0;
@@ -50,7 +53,17 @@ if ($submit) {
 
 	$confirmation = $_POST['confirmation'] ?? '';
 
-	if ($confirmation ==  $User->name) {
+	# with two-factor authentication on (#749), deleting also needs a current code
+	$TotpOK = true;
+	if ($TotpEnabled) {
+		$TotpCode   = trim((string) ($_POST['totp_code'] ?? ''));
+		$TotpResult = $TotpCode === '' ? TOTP_CHECK_WRONG : freshports_TotpCheck($db, intval($User->id), $TotpCode);
+		$TotpOK     = $TotpResult === TOTP_CHECK_OK || $TotpResult === TOTP_CHECK_RECOVERY;
+	}
+
+	if (!$TotpOK) {
+		$errors = htmlspecialchars(freshports_TotpCheckMessage($TotpResult));
+	} elseif ($confirmation ==  $User->name) {
 		$result = pg_exec($db, "BEGIN");
         
 		// Delete from the user table. The database will take care of the rest
@@ -153,6 +166,10 @@ require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/getvalues.php');
             <td class="vtop">
                <p><?php printf(_('The account name is: %s'), htmlentities($User->name)); ?><p>
                <?php echo _('User Name:'); ?> <INPUT SIZE="15" NAME="confirmation" VALUE="">
+<?php if ($TotpEnabled) { ?>
+               <br><br>
+               <label><?php echo _('Authenticator code:'); ?> <INPUT TYPE="text" NAME="totp_code" size="20" maxlength="24" autocomplete="one-time-code"></label>
+<?php } ?>
             </td>
         </tr>
         <tr>

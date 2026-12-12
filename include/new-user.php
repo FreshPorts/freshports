@@ -34,6 +34,11 @@
               <INPUT TYPE="PASSWORD" NAME="Password1" VALUE="<?php if (IsSet($Password1)) echo htmlentities($Password1) ?>" size="20"></label><br><br>
               <label><?php echo _('New password again:'); ?><br>
               <INPUT TYPE="PASSWORD" NAME="Password2" VALUE="<?php if (IsSet($Password2)) echo htmlentities($Password2) ?>" size="20"></label>
+<?php if (IsSet($Customize) && !empty($TotpEnabled)) { ?>
+<br><br>
+              <label><?php echo _('Authenticator code (needed to change your email address or password):'); ?><br>
+              <INPUT TYPE="text" NAME="totp_code" size="20" maxlength="24" autocomplete="one-time-code"></label>
+<?php } ?>
 <br>
 <br>
 <?php echo _('Number of Days to show in side-bar:'); ?>
@@ -69,6 +74,16 @@
             <td class="vtop">
               <label><?php echo _('Email Address (required):'); ?><br>
               <INPUT type="email" SIZE="35" NAME="email" required VALUE="<?php if (IsSet($email)) echo htmlentities($email) ?>"></label>
+<?php
+	# two-factor authentication (#749), beside the password fields: offered
+	# when the site allows it, and always shown to a user who has it on, so
+	# they can turn it off.  totp-setup.php is a separate page because it
+	# has forms of its own.
+	if (IsSet($Customize) && (!empty($TotpEnabled) || (function_exists('freshports_TotpAvailable') && freshports_TotpAvailable()))) {
+		echo '<br><br>' . _('Two-factor authentication:') . ' <b>' . (!empty($TotpEnabled) ? _('on') : _('off')) . '</b><br>';
+		echo '<a href="/totp-setup.php">' . (!empty($TotpEnabled) ? _('Manage two-factor authentication') : _('Turn on two-factor authentication')) . '</a>';
+	}
+?>
 
 
 <br><br><br>

@@ -12,6 +12,7 @@
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/getvalues.php');
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/htmlify.php');
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/page_options.php'); # needed to validate page_size
+	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/totp.php');
 	
 	if (IN_MAINTENANCE_MODE) {
                 header('Location: /' . MAINTENANCE_PAGE, TRUE, 307);
@@ -39,6 +40,9 @@ if (empty($visitor) || empty($User->id)) {
 	header('Location: /login.php');  /* Redirect browser to PHP web site */
 	exit;  /* Make sure that code below does not get executed when we redirect. */
 }
+
+# include/new-user.php shows a code field when this is true
+$TotpEnabled = freshports_TotpEnabled($db, intval($User->id));
 
 if (IsSet($submit)) {
 	$Debug = 0;
@@ -101,6 +105,20 @@ if (IsSet($submit)) {
 		# there must be only 1 row in there.
 		if (pg_num_rows($result) != 1) {
 			$errors .= _('That is NOT your current password.') . '<br>';
+			$OK = 0;
+		}
+	}
+
+	# With two-factor authentication on (#749), changing the email address or
+	# the password also needs a current code: someone with only the login
+	# cookie, or only the password, must not be able to take the account.
+	if ($OK && $TotpEnabled && ($User->email != $email || $Password1 != '')) {
+		$TotpCode = trim((string) ($_POST['totp_code'] ?? ''));
+		# an empty field is a forgotten field, not a wrong guess: don't count it
+		$TotpResult = $TotpCode === '' ? TOTP_CHECK_WRONG : freshports_TotpCheck($db, intval($User->id), $TotpCode);
+		if ($TotpResult !== TOTP_CHECK_OK && $TotpResult !== TOTP_CHECK_RECOVERY) {
+			$errors .= _('To change your email address or password, type a code from your authenticator app.') . ' '
+			         . htmlspecialchars(freshports_TotpCheckMessage($TotpResult)) . '<br>';
 			$OK = 0;
 		}
 	}

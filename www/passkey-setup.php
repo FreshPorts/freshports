@@ -137,10 +137,10 @@
 			break;
 
 		case 'regenerate':
-			$Result = freshports_SecondFactorCheckPost($db, $UserID);
+			# refuse before checking the second factor, so it is not spent for nothing
 			if (freshports_PasskeyCount($db, $UserID) === 0) {
 				$Error = _('You have no passkeys.');
-			} elseif (freshports_SecondFactorOK($Result)) {
+			} elseif (freshports_SecondFactorOK($Result = freshports_SecondFactorCheckPost($db, $UserID))) {
 				$NewCodes = freshports_TotpReplaceRecoveryCodes($db, $UserID);
 				$Notice   = _('Your old recovery codes no longer work. Here are your new ones.');
 			} else {

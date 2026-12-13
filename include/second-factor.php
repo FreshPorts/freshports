@@ -75,18 +75,27 @@ function freshports_SecondFactorCheckCode($db, int $UserID, string $Input) : str
 }
 
 #
-# Check the second factor sent with a form for a sensitive change: the
-# passkey filled in by www/javascript/passkey.js if there is one, otherwise
-# the code typed in $CodeField.  Returns a result for
+# Check the second factor sent with a form: the passkey filled in by
+# www/javascript/passkey.js, and/or the code typed in $CodeField.  If both
+# were sent and the passkey fails, the code still gets its chance: the user
+# may have tried the passkey, given up on it, and typed a code instead.
+# $Purpose is the challenge's purpose: 'confirm' for a sensitive change,
+# 'login' for login-totp.php.  Returns a result for
 # freshports_SecondFactorOK() and freshports_SecondFactorMessage().
 #
-function freshports_SecondFactorCheckPost($db, int $UserID, string $CodeField = 'totp_code') : string {
+function freshports_SecondFactorCheckPost($db, int $UserID, string $CodeField = 'totp_code', string $Purpose = 'confirm') : string {
 	$Passkey = trim((string) ($_POST[PASSKEY_RESPONSE_FIELD] ?? ''));
+	$Code    = trim((string) ($_POST[$CodeField] ?? ''));
+
 	if ($Passkey !== '') {
-		return freshports_PasskeyVerify($db, $UserID, $Passkey, 'confirm') ? TOTP_CHECK_OK : SECOND_FACTOR_PASSKEY_FAILED;
+		if (freshports_PasskeyVerify($db, $UserID, $Passkey, $Purpose)) {
+			return TOTP_CHECK_OK;
+		}
+		if ($Code === '') {
+			return SECOND_FACTOR_PASSKEY_FAILED;
+		}
 	}
 
-	$Code = trim((string) ($_POST[$CodeField] ?? ''));
 	# an empty field is a forgotten field, not a wrong guess: don't count it
 	if ($Code === '') {
 		return SECOND_FACTOR_MISSING;

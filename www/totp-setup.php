@@ -127,10 +127,11 @@
 		case 'move-start':
 		case 'regenerate':
 		case 'disable':
-			$Result = freshports_SecondFactorCheckPost($db, $UserID, 'code');
+			# refuse before checking the second factor, so a code or passkey
+			# use is not spent on an action which cannot happen
 			if (!freshports_TotpEnabled($db, $UserID)) {
 				$Error = freshports_TotpCheckMessage(TOTP_CHECK_NOT_ENABLED);
-			} elseif (freshports_SecondFactorOK($Result)) {
+			} elseif (freshports_SecondFactorOK($Result = freshports_SecondFactorCheckPost($db, $UserID, 'code'))) {
 				if ($Action === 'disable') {
 					freshports_TotpDisable($db, $UserID);
 					$Notice = freshports_PasskeyCount($db, $UserID) > 0

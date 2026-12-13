@@ -67,10 +67,8 @@ if ($UserID == 0 || IsSet($_POST['cancel'])) {
 $error  = '';
 $Result = null;
 
-if ($IsPost && trim((string) ($_POST[PASSKEY_RESPONSE_FIELD] ?? '')) !== '') {
-	$Result = freshports_PasskeyVerify($db, $UserID, (string) $_POST[PASSKEY_RESPONSE_FIELD], 'login') ? TOTP_CHECK_OK : SECOND_FACTOR_PASSKEY_FAILED;
-} elseif ($IsPost && IsSet($_POST['code'])) {
-	$Result = freshports_SecondFactorCheckCode($db, $UserID, (string) $_POST['code']);
+if ($IsPost && (IsSet($_POST['code']) || IsSet($_POST[PASSKEY_RESPONSE_FIELD]))) {
+	$Result = freshports_SecondFactorCheckPost($db, $UserID, 'code', 'login');
 }
 
 if ($Result !== null) {

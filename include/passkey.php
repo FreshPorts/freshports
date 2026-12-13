@@ -476,8 +476,22 @@ function freshports_PasskeyVerify($db, int $UserID, string $Json, string $Purpos
 		return false;
 	}
 
-	$sql = 'UPDATE user_passkey SET sign_count = CASE WHEN $2 > 0 THEN $2 ELSE sign_count END, last_used = now() WHERE id = $1';
-	pg_query_params($db, $sql, array($Row['id'], $Counter));
+	# Check the counter again as part of the update: two logins with the same
+	# key at once both read the old value above, and only one may win.  With
+	# a counter of 0 (many authenticators never count) both may.
+	$sql = 'UPDATE user_passkey
+	           SET sign_count = CASE WHEN $2 > 0 THEN $2 ELSE sign_count END,
+	               last_used  = now()
+	         WHERE id = $1
+	           AND ($2 = 0 OR $2 > sign_count)';
+	$result = pg_query_params($db, $sql, array($Row['id'], $Counter));
+	if (!$result) {
+		freshports_PasskeyQueryFailed($db, __LINE__);
+	}
+	if (pg_affected_rows($result) !== 1) {
+		syslog(LOG_WARNING, 'passkey: refused, signature counter ' . $Counter . ' already used (cloned key, or two logins at once?), passkey id ' . $Row['id'] . $From);
+		return false;
+	}
 
 	syslog(LOG_NOTICE, 'passkey: used (' . $Purpose . '), passkey id ' . $Row['id'] . $From);
 

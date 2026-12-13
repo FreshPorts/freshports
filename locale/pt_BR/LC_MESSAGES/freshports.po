@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-07 22:18+0000\n"
+"POT-Creation-Date: 2026-12-13 14:13+0000\n"
 "PO-Revision-Date: 2026-10-04 21:34-0700\n"
 "Last-Translator: Gustavo Nobrega <gustavofn@gmail.com>\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: classes/display_commit.php:227 classes/port-display.php:1246
+#: classes/display_commit.php:227 classes/port-display.php:1267
 #: include/freshports.php:2208
 msgid "Author:"
 msgstr "Autor:"
@@ -132,7 +132,7 @@ msgstr "nulo"
 msgid "never"
 msgstr "nunca"
 
-#: classes/port-display.php:1034
+#: classes/port-display.php:1055
 msgid ""
 "The package version for this port includes the version of FreeBSD it is "
 "built for, so packages for other releases are named differently."
@@ -140,20 +140,20 @@ msgstr ""
 "A versão do pacote deste port inclui a versão do FreeBSD para o qual foi "
 "compilado, então pacotes para outras versões têm nomes diferentes."
 
-#: classes/port-display.php:1035
+#: classes/port-display.php:1056
 #, php-format
 msgid "(package %s)"
 msgstr "(pacote %s)"
 
-#: classes/port-display.php:1052
+#: classes/port-display.php:1073
 msgid "The category for this port"
 msgstr "A categoria deste port"
 
-#: classes/port-display.php:1099
+#: classes/port-display.php:1120
 msgid "Package not present on quarterly."
 msgstr "Pacote não presente no trimestre."
 
-#: classes/port-display.php:1101
+#: classes/port-display.php:1122
 msgid ""
 "This port was created during this quarter. It will be in the next quarterly "
 "branch but not the current one."
@@ -161,7 +161,7 @@ msgstr ""
 "Este port foi criado durante este trimestre. Ele estará na próxima branch "
 "trimestral, mas não na atual."
 
-#: classes/port-display.php:1103
+#: classes/port-display.php:1124
 msgid ""
 "This is expected early in the quarter (because the new package repo has not "
 "been built yet.). Otherwise, this missing version is most likely a "
@@ -171,42 +171,42 @@ msgstr ""
 "ainda não foi compilado). Caso contrário, esta versão ausente é "
 "provavelmente um erro do FreshPorts."
 
-#: classes/port-display.php:1107
+#: classes/port-display.php:1128
 msgid "Version of this port present on the latest quarterly branch."
 msgstr "Versão deste port presente na última branch trimestral."
 
-#: classes/port-display.php:1108
+#: classes/port-display.php:1129
 msgid "NOTE: Slave port - quarterly revision is most likely wrong."
 msgstr "NOTA: Port escravo - a revisão trimestral provavelmente está errada."
 
-#: classes/port-display.php:1132
+#: classes/port-display.php:1153
 #, php-format
 msgid "A newer version was found upstream by portscout, first on %s."
 msgstr ""
 
-#: classes/port-display.php:1135
+#: classes/port-display.php:1156
 msgid "A newer version was found upstream by portscout."
 msgstr ""
 
-#: classes/port-display.php:1138
+#: classes/port-display.php:1159
 #, php-format
 msgid "upstream: %s"
 msgstr ""
 
-#: classes/port-display.php:1170
+#: classes/port-display.php:1191
 #, php-format
 msgid "This port expired on: %s"
 msgstr "Este port expirou em: %s"
 
-#: classes/port-display.php:1198
+#: classes/port-display.php:1219
 msgid "There is no maintainer for this port."
 msgstr "Não há mantenedor para este port."
 
-#: classes/port-display.php:1200
+#: classes/port-display.php:1221
 msgid "email the FreeBSD Ports mailing list"
 msgstr "enviar e-mail para a lista de discussão de Ports do FreeBSD"
 
-#: classes/port-display.php:1202
+#: classes/port-display.php:1223
 #, php-format
 msgid ""
 "Any concerns regarding this port should be directed to the FreeBSD Ports "
@@ -215,119 +215,119 @@ msgstr ""
 "Quaisquer dúvidas sobre este port devem ser direcionadas à lista de "
 "discussão de Ports do FreeBSD via %s"
 
-#: classes/port-display.php:1206
+#: classes/port-display.php:1227
 msgid "Maintainer:"
 msgstr "Mantenedor:"
 
-#: classes/port-display.php:1207
+#: classes/port-display.php:1228
 msgid "email the maintainer"
 msgstr "enviar e-mail ao mantenedor"
 
-#: classes/port-display.php:1220
+#: classes/port-display.php:1241
 msgid "last change committed by"
 msgstr "última alteração enviada por"
 
-#: classes/port-display.php:1251
+#: classes/port-display.php:1272
 #, php-format
 msgid "on %s"
 msgstr "em %s"
 
-#: classes/port-display.php:1269
+#: classes/port-display.php:1290
 msgid "no changes recorded in FreshPorts"
 msgstr "nenhuma alteração registrada no FreshPorts"
 
-#: classes/port-display.php:1277
+#: classes/port-display.php:1298
 msgid "Port Added:"
 msgstr "Port Adicionado:"
 
-#: classes/port-display.php:1281 classes/port-display.php:1293
+#: classes/port-display.php:1302 classes/port-display.php:1314
 msgid "unknown"
 msgstr "desconhecido"
 
-#: classes/port-display.php:1289
+#: classes/port-display.php:1310
 msgid "Last Update:"
 msgstr "Última Atualização:"
 
-#: classes/port-display.php:1310
+#: classes/port-display.php:1331
 msgid "Commit Hash:"
 msgstr "Hash do commit:"
 
-#: classes/port-display.php:1313
+#: classes/port-display.php:1334
 msgid "SVN Revision:"
 msgstr "Revisão SVN:"
 
-#: classes/port-display.php:1320
+#: classes/port-display.php:1341
 msgid "UNKNOWN"
 msgstr "DESCONHECIDO"
 
-#: classes/port-display.php:1346
+#: classes/port-display.php:1367
 msgid "Also Listed In:"
 msgstr "Também listado em:"
 
-#: classes/port-display.php:1364
+#: classes/port-display.php:1385
 msgid "License:"
 msgstr "Licença:"
 
-#: classes/port-display.php:1368
+#: classes/port-display.php:1389
 msgid "not specified in port"
 msgstr "não especificado no port"
 
-#: classes/port-display.php:1381 classes/port-display.php:1395
+#: classes/port-display.php:1402 classes/port-display.php:1416
 msgid "Homepage for this port"
 msgstr "Website deste port"
 
-#: classes/port-display.php:1385
+#: classes/port-display.php:1406
 msgid "Description:"
 msgstr "Descrição:"
 
-#: classes/port-display.php:1422
+#: classes/port-display.php:1443
 msgid "Package"
 msgstr "Pacote"
 
-#: classes/port-display.php:1449
+#: classes/port-display.php:1470
 msgid "Service Scripts"
 msgstr "Scripts de serviço"
 
-#: classes/port-display.php:1450
+#: classes/port-display.php:1471
 msgid "no SUBR information found for this port"
 msgstr "nenhuma informação de SUBR encontrada para este port"
 
-#: classes/port-display.php:1460
+#: classes/port-display.php:1481
 msgid "Dependency lines"
 msgstr "Linhas de dependência"
 
-#: classes/port-display.php:1464 classes/port-display.php:1475
+#: classes/port-display.php:1485 classes/port-display.php:1496
 #, php-format
 msgid "For %s depends:"
 msgstr "Para %s, dependências:"
 
-#: classes/port-display.php:1494
+#: classes/port-display.php:1515
 msgid "Conflicts:"
 msgstr "Conflitos:"
 
-#: classes/port-display.php:1531
+#: classes/port-display.php:1552
 msgid "No installation instructions:"
 msgstr "Nenhuma instrução de instalação:"
 
-#: classes/port-display.php:1531
+#: classes/port-display.php:1552
 msgid "This port has been deleted."
 msgstr "Este port foi removido."
 
-#: classes/port-display.php:1533
+#: classes/port-display.php:1554
 msgid ""
 "To install <a href=\"/faq.php#port\" title=\"what is a port?\">the port</a>:"
 msgstr ""
 "Para instalar <a href=\"/faq.php#port\" title=\"o que é um port?\">o port</"
 "a>:"
 
-#: classes/port-display.php:1540
+#: classes/port-display.php:1561
 #, php-format
 msgid ""
 "Building this port needs the FreeBSD kernel source in %1$s, or in the "
 "directory %2$s names."
 msgstr ""
 
-#: classes/port-display.php:1543
+#: classes/port-display.php:1564
 msgid ""
 "No <a href=\"/faq.php#package\" title=\"what is a package?\">package</a> is "
 "available:"
@@ -335,7 +335,7 @@ msgstr ""
 "Nenhum <a href=\"/faq.php#package\" title=\"o que é um pacote?\">pacote</a> "
 "disponível:"
 
-#: classes/port-display.php:1546
+#: classes/port-display.php:1567
 msgid ""
 "We doubt a <b><a href=\"/faq.php#package\" title=\"what is a package?"
 "\">package</a></b> is available for this port because we see it marked as:"
@@ -344,31 +344,31 @@ msgstr ""
 "pacote?\">pacote</a></b> disponível para este port, pois o vemos marcado "
 "como:"
 
-#: classes/port-display.php:1549 include/freshports.php:729
+#: classes/port-display.php:1570 include/freshports.php:729
 msgid "Forbidden"
 msgstr "Proibido"
 
-#: classes/port-display.php:1550 include/freshports.php:740
+#: classes/port-display.php:1571 include/freshports.php:740
 msgid "Broken"
 msgstr "Quebrado"
 
-#: classes/port-display.php:1551 include/freshports.php:817
+#: classes/port-display.php:1572 include/freshports.php:817
 msgid "Ignore"
 msgstr "Ignorar"
 
-#: classes/port-display.php:1552 include/freshports.php:784
+#: classes/port-display.php:1573 include/freshports.php:784
 msgid "Restricted"
 msgstr "Restrito"
 
-#: classes/port-display.php:1553
+#: classes/port-display.php:1574
 msgid "Package not available"
 msgstr "Pacote não disponível"
 
-#: classes/port-display.php:1556
+#: classes/port-display.php:1577
 msgid "Packages are normally not provided for ports that are marked as above."
 msgstr "Pacotes normalmente não são fornecidos para ports marcados como acima."
 
-#: classes/port-display.php:1558
+#: classes/port-display.php:1579
 msgid ""
 "To add the <a href=\"/faq.php#package\" title=\"what is a package?"
 "\">package</a>, run one of these commands:"
@@ -376,7 +376,7 @@ msgstr ""
 "Para adicionar o <a href=\"/faq.php#package\" title=\"o que é um pacote?"
 "\">pacote</a>, execute um destes comandos:"
 
-#: classes/port-display.php:1561
+#: classes/port-display.php:1582
 msgid ""
 "NOTE: If this package has multiple flavors (see below), then use one of them "
 "instead of the name specified above."
@@ -384,7 +384,7 @@ msgstr ""
 "NOTA: Se este pacote tiver múltiplos flavors (veja abaixo), use um deles em "
 "vez do nome especificado acima."
 
-#: classes/port-display.php:1564
+#: classes/port-display.php:1585
 #, php-format
 msgid ""
 "NOTE: This is a Python port. Instead of %s listed in the above command, you "
@@ -393,87 +393,97 @@ msgstr ""
 "NOTA: Este é um port Python. Em vez de %s listado no comando acima, você "
 "pode escolher entre os nomes na seção <a href=\"#packages\">Pacotes</a>."
 
-#: classes/port-display.php:1574
+#: classes/port-display.php:1595
 #, php-format
 msgid "there is no package for this port: %s"
 msgstr "não há pacote para este port: %s"
 
-#: classes/port-display.php:1607 classes/port-display.php:1978
-#: classes/port-display.php:2268 classes/port-display.php:2302
+#: classes/port-display.php:1628 classes/port-display.php:2032
+#: classes/port-display.php:2322 classes/port-display.php:2356
 #: include/freshports.php:1907
 #, php-format
 msgid "Expand this list (%d items)"
 msgstr "Expandir esta lista (%d itens)"
 
-#: classes/port-display.php:1611 classes/port-display.php:1614
-#: classes/port-display.php:1980 classes/port-display.php:1988
-#: classes/port-display.php:2081 classes/port-display.php:2148
-#: classes/port-display.php:2163 classes/port-display.php:2275
-#: classes/port-display.php:2305 classes/port-display.php:2315
+#: classes/port-display.php:1632 classes/port-display.php:1635
+#: classes/port-display.php:2034 classes/port-display.php:2042
+#: classes/port-display.php:2135 classes/port-display.php:2202
+#: classes/port-display.php:2217 classes/port-display.php:2329
+#: classes/port-display.php:2359 classes/port-display.php:2369
 #: include/freshports.php:1917
 msgid "Collapse this list."
 msgstr "Recolher esta lista."
 
-#: classes/port-display.php:1618
+#: classes/port-display.php:1639
 msgid "There is no distinfo for this port."
 msgstr "Não há distinfo para este port."
 
-#: classes/port-display.php:1671 classes/port-display.php:1773
+#: classes/port-display.php:1696 classes/port-display.php:1827
 msgid "(timestamps in pop-ups are UTC):"
 msgstr "(timestamps em pop-ups estão em UTC):"
 
-#: classes/port-display.php:1671 classes/port-display.php:1773
+#: classes/port-display.php:1696 classes/port-display.php:1827
 msgid "Packages"
 msgstr "Pacotes"
 
-#: classes/port-display.php:1729
+#: classes/port-display.php:1755
 #, php-format
 msgid "FreeBSD %s is -CURRENT, the development branch"
 msgstr ""
 
-#: classes/port-display.php:1730
+#: classes/port-display.php:1756
 msgid "CURRENT"
 msgstr ""
 
-#: classes/port-display.php:1736
+#: classes/port-display.php:1762
 #, php-format
 msgid "FreeBSD %s is no longer supported (end of life)"
 msgstr ""
 
-#: classes/port-display.php:1737
+#: classes/port-display.php:1763
 msgid "EOL"
 msgstr ""
 
-#: classes/port-display.php:1819
+#. TRANSLATORS: a short label after a package version, meaning its repo is no longer rebuilt
+#: classes/port-display.php:1797
+msgid "stale"
+msgstr ""
+
+#: classes/port-display.php:1800
+#, fuzzy, php-format
+msgid "This repo has not been rebuilt for %d days."
+msgstr "Este port foi removido."
+
+#: classes/port-display.php:1873
 msgid "No package information for this port in our database"
 msgstr "Nenhuma informação de pacote para este port em nosso banco de dados"
 
-#: classes/port-display.php:1820
+#: classes/port-display.php:1874
 msgid "Sometimes this happens. Not all ports have packages."
 msgstr "Às vezes isso acontece. Nem todos os ports têm pacotes."
 
-#: classes/port-display.php:1822
+#: classes/port-display.php:1876
 msgid "This is doubly so for new ports, like this one."
 msgstr "Isso é ainda mais comum para ports novos, como este."
 
-#: classes/port-display.php:1824
+#: classes/port-display.php:1878
 #, php-format
 msgid "Perhaps there is a build error. Check the fallout link: %s"
 msgstr "Talvez haja um erro de compilação. Verifique o link de fallout: %s"
 
-#: classes/port-display.php:1843
+#: classes/port-display.php:1897
 msgid "Master port"
 msgstr "Port mestre"
 
-#: classes/port-display.php:1854
+#: classes/port-display.php:1908
 msgid "Slave ports:"
 msgstr "Ports escravos:"
 
-#: classes/port-display.php:1866
+#: classes/port-display.php:1920
 msgid "Dependencies"
 msgstr "Dependências"
 
-#: classes/port-display.php:1867
+#: classes/port-display.php:1921
 msgid ""
 "NOTE: FreshPorts displays only information on required and default "
 "dependencies.  Optional dependencies are not covered."
@@ -481,131 +491,131 @@ msgstr ""
 "NOTA: O FreshPorts exibe apenas informações sobre dependências obrigatórias "
 "e padrão. Dependências opcionais não são cobertas."
 
-#: classes/port-display.php:1878
+#: classes/port-display.php:1932
 msgid "Build dependencies:"
 msgstr "Dependências de compilação:"
 
-#: classes/port-display.php:1884
+#: classes/port-display.php:1938
 msgid "Test dependencies:"
 msgstr "Dependências de teste:"
 
-#: classes/port-display.php:1890
+#: classes/port-display.php:1944
 msgid "Runtime dependencies:"
 msgstr "Dependências de execução:"
 
-#: classes/port-display.php:1896
+#: classes/port-display.php:1950
 msgid "Library dependencies:"
 msgstr "Dependências de biblioteca:"
 
-#: classes/port-display.php:1902
+#: classes/port-display.php:1956
 msgid "Fetch dependencies:"
 msgstr "Dependências de download:"
 
-#: classes/port-display.php:1908
+#: classes/port-display.php:1962
 msgid "Patch dependencies:"
 msgstr "Dependências de patch:"
 
-#: classes/port-display.php:1914
+#: classes/port-display.php:1968
 msgid "Extract dependencies:"
 msgstr "Dependências de extração:"
 
-#: classes/port-display.php:1920
+#: classes/port-display.php:1974
 msgid "Build and run dependencies:"
 msgstr "Dependências de compilação e execução:"
 
-#: classes/port-display.php:1926
+#: classes/port-display.php:1980
 msgid "This port has no dependencies."
 msgstr "Este port não possui dependências."
 
-#: classes/port-display.php:1937
+#: classes/port-display.php:1991
 msgid "Configuration Options"
 msgstr "Opções de configuração"
 
-#: classes/port-display.php:1941
+#: classes/port-display.php:1995
 msgid "No options to configure"
 msgstr "Nenhuma opção para configurar"
 
-#: classes/port-display.php:1945
+#: classes/port-display.php:1999
 msgid "Options name"
 msgstr "Nome das opções"
 
-#: classes/port-display.php:1949
+#: classes/port-display.php:2003
 msgid "N/A"
 msgstr "N/D"
 
-#: classes/port-display.php:1966
+#: classes/port-display.php:2020
 msgid "FreshPorts was unable to extract/find any pkg message"
 msgstr ""
 "O FreshPorts não conseguiu extrair/encontrar nenhuma mensagem de pacote (pkg "
 "message)"
 
-#: classes/port-display.php:1971
+#: classes/port-display.php:2025
 msgid "Master Sites:"
 msgstr "Master Sites:"
 
-#: classes/port-display.php:1991
+#: classes/port-display.php:2045
 msgid "There is no master site for this port."
 msgstr "Não há master site para este port."
 
-#: classes/port-display.php:2057
+#: classes/port-display.php:2111
 msgid "Only with non-default options:"
 msgstr ""
 
-#: classes/port-display.php:2063
+#: classes/port-display.php:2117
 #, fuzzy, php-format
 msgid "Expand this list of %d port"
 msgid_plural "Expand this list of %d ports"
 msgstr[0] "Expandir esta lista de %d port removido"
 msgstr[1] "Expandir esta lista de %d ports removidos"
 
-#: classes/port-display.php:2073
+#: classes/port-display.php:2127
 #, php-format
 msgid "%s off"
 msgstr ""
 
-#: classes/port-display.php:2073
+#: classes/port-display.php:2127
 #, php-format
 msgid "%s on"
 msgstr ""
 
-#: classes/port-display.php:2099
+#: classes/port-display.php:2153
 msgid "Build"
 msgstr "Compilação"
 
-#: classes/port-display.php:2099
+#: classes/port-display.php:2153
 msgid "Build and run"
 msgstr "Compilação e execução"
 
-#: classes/port-display.php:2099
+#: classes/port-display.php:2153
 msgid "Extract"
 msgstr "Extração"
 
-#: classes/port-display.php:2099
+#: classes/port-display.php:2153
 msgid "Fetch"
 msgstr "Download"
 
-#: classes/port-display.php:2100
+#: classes/port-display.php:2154
 msgid "Libraries"
 msgstr "Bibliotecas"
 
-#: classes/port-display.php:2100
+#: classes/port-display.php:2154
 msgid "Patch"
 msgstr "Patch"
 
-#: classes/port-display.php:2100
+#: classes/port-display.php:2154
 msgid "Run"
 msgstr "Execução"
 
-#: classes/port-display.php:2100
+#: classes/port-display.php:2154
 msgid "Test"
 msgstr "Teste"
 
-#: classes/port-display.php:2111
+#: classes/port-display.php:2165
 #, php-format
 msgid "for %s"
 msgstr "para %s"
 
-#: classes/port-display.php:2146
+#: classes/port-display.php:2200
 #, php-format
 msgid ""
 "Expand this list (%1$d items / %2$d hidden - sorry, this count includes any "
@@ -614,34 +624,34 @@ msgstr ""
 "Expandir esta lista (%1$d itens / %2$d ocultos - desculpe, esta contagem "
 "inclui quaisquer ports removidos)"
 
-#: classes/port-display.php:2182
+#: classes/port-display.php:2236
 msgid "Deleted ports which required this port:"
 msgstr "Ports removidos que exigiam este port:"
 
-#: classes/port-display.php:2184
+#: classes/port-display.php:2238
 #, php-format
 msgid "Expand this list of %d deleted port"
 msgid_plural "Expand this list of %d deleted ports"
 msgstr[0] "Expandir esta lista de %d port removido"
 msgstr[1] "Expandir esta lista de %d ports removidos"
 
-#: classes/port-display.php:2195
+#: classes/port-display.php:2249
 msgid "Collapse this list of deleted ports."
 msgstr "Recolher esta lista de ports removidos."
 
-#: classes/port-display.php:2211
+#: classes/port-display.php:2265
 msgid "There are no ports dependent upon this port"
 msgstr "Não há ports dependentes deste port"
 
-#: classes/port-display.php:2213
+#: classes/port-display.php:2267
 msgid "This port is required by:"
 msgstr "Este port é exigido por:"
 
-#: classes/port-display.php:2217
+#: classes/port-display.php:2271
 msgid "NOTE: dependencies for deleted ports are notoriously suspect"
 msgstr "NOTA: dependências de ports removidos são notoriamente suspeitas"
 
-#: classes/port-display.php:2221
+#: classes/port-display.php:2275
 msgid ""
 "deleted ports are only shown under the <em>This port is required by</em> "
 "section.  It was harder to do for the <em>Required</em> section.  Perhaps "
@@ -651,41 +661,41 @@ msgstr ""
 "em>. Foi mais difícil fazer isso para a seção <em>Exigido</em>. Talvez mais "
 "tarde..."
 
-#: classes/port-display.php:2230
+#: classes/port-display.php:2284
 msgid "Manual pages:"
 msgstr "Páginas de manual:"
 
-#: classes/port-display.php:2288
+#: classes/port-display.php:2342
 msgid "FreshPorts has no man page information for this port."
 msgstr ""
 "O FreshPorts não possui informações de página de manual para este port."
 
-#: classes/port-display.php:2300 classes/port-display.php:2323
+#: classes/port-display.php:2354 classes/port-display.php:2377
 #, php-format
 msgid "as obtained via: %s"
 msgstr "conforme obtido via: %s"
 
-#: classes/port-display.php:2324
+#: classes/port-display.php:2378
 msgid "There is no configure plist information for this port."
 msgstr "Não há informações de configure plist para este port."
 
-#: classes/port-display.php:2336
+#: classes/port-display.php:2390
 msgid "Package flavors"
 msgstr "Flavors do pacote"
 
-#: classes/port-display.php:2336
+#: classes/port-display.php:2390
 msgid "flavor"
 msgstr "flavor"
 
-#: classes/port-display.php:2336 www/vuxml.php:171
+#: classes/port-display.php:2390 www/vuxml.php:246
 msgid "package"
 msgstr "pacote"
 
-#: classes/port-display.php:2348
+#: classes/port-display.php:2402
 msgid "Flavors:"
 msgstr "Flavors:"
 
-#: classes/port-display.php:2348
+#: classes/port-display.php:2402
 msgid "there is no flavor information for this port."
 msgstr "não há informações de flavor para este port."
 
@@ -701,7 +711,7 @@ msgstr "ir"
 msgid "Advanced Searching options"
 msgstr "Opções de busca avançada"
 
-#: classes/searches.php:41 www/vuxml.php:222
+#: classes/searches.php:41 www/vuxml.php:305
 msgid "more..."
 msgstr "mais..."
 
@@ -859,7 +869,7 @@ msgstr "Muito grande"
 msgid "Text size"
 msgstr "Tamanho do texto"
 
-#: include/fontsize.php:82 include/i18n.php:278
+#: include/fontsize.php:82 include/i18n.php:279
 msgid "Change"
 msgstr "Alterar"
 
@@ -1308,8 +1318,8 @@ msgstr "Gostamos de ter um CSS válido"
 msgid "Valid RSS is good too"
 msgstr "RSS válido também é bom"
 
-#: include/freshports.php:2563 include/login.php:15 www/login.php:149
-#: www/login.php:232
+#: include/freshports.php:2563 include/login.php:15 www/login-totp.php:63
+#: www/login.php:149 www/login.php:232
 msgid "Login"
 msgstr "Entrar"
 
@@ -1605,7 +1615,7 @@ msgstr "categoria"
 #: include/freshports_page_expiration_ports.php:76
 #: include/freshports_page_list_ports.php:414
 #: include/freshports_page_list_ports.php:426 www/ports-conflicts.php:37
-#: www/vuxml.php:136 www/watch.php:154 www/watch.php:161
+#: www/vuxml.php:203 www/watch.php:154 www/watch.php:161
 msgid "port"
 msgstr "port"
 
@@ -1641,7 +1651,7 @@ msgstr ""
 msgid "date added"
 msgstr "data de adição"
 
-#: include/i18n.php:271
+#: include/i18n.php:272
 msgid "Language"
 msgstr "Idioma"
 
@@ -1684,42 +1694,66 @@ msgid "New password again:"
 msgstr "Nova senha novamente:"
 
 #: include/new-user.php:39
+msgid "Authenticator code (needed to change your email address or password):"
+msgstr ""
+
+#: include/new-user.php:44
 msgid "Number of Days to show in side-bar:"
 msgstr "Número de dias a exibir na barra lateral:"
 
-#: include/new-user.php:57
+#: include/new-user.php:62
 msgid "Set focus to search box:"
 msgstr "Definir foco na caixa de busca:"
 
-#: include/new-user.php:61
+#: include/new-user.php:66
 msgid "Number of results to display per page (e.g commits per page):"
 msgstr "Número de resultados a exibir por página (ex: commits por página):"
 
-#: include/new-user.php:70
+#: include/new-user.php:75
 msgid "Email Address (required):"
 msgstr "Endereço de e-mail (obrigatório):"
 
-#: include/new-user.php:86
+#: include/new-user.php:83
+msgid "Two-factor authentication:"
+msgstr ""
+
+#: include/new-user.php:83
+msgid "off"
+msgstr ""
+
+#: include/new-user.php:83
+msgid "on"
+msgstr ""
+
+#: include/new-user.php:84
+msgid "Manage two-factor authentication"
+msgstr ""
+
+#: include/new-user.php:84
+msgid "Turn on two-factor authentication"
+msgstr ""
+
+#: include/new-user.php:101
 msgid "CAPTCHA:"
 msgstr "CAPTCHA:"
 
-#: include/new-user.php:87
+#: include/new-user.php:102
 msgid "(antispam code, type the three black symbols)"
 msgstr "(código antispam, digite os três símbolos pretos)"
 
-#: include/new-user.php:97
+#: include/new-user.php:112
 msgid "create account"
 msgstr "criar conta"
 
-#: include/new-user.php:97
+#: include/new-user.php:112
 msgid "update account"
 msgstr "atualizar conta"
 
-#: include/new-user.php:98 www/port-watch.php:263
+#: include/new-user.php:113 www/port-watch.php:263
 msgid "reset form"
 msgstr "limpar formulário"
 
-#: include/new-user.php:110
+#: include/new-user.php:125
 msgid ""
 "For your reporting needs, please visit <a href=\"/report-"
 "subscriptions.php\">Report Subscriptions</a>."
@@ -1727,7 +1761,7 @@ msgstr ""
 "Para suas necessidades de relatórios, visite <a href=\"/report-"
 "subscriptions.php\">Assinaturas de Relatórios</a>."
 
-#: include/new-user.php:111
+#: include/new-user.php:126
 msgid "Delete my account"
 msgstr "Excluir minha conta"
 
@@ -1823,6 +1857,21 @@ msgstr "Esta página recarrega automaticamente a cada 3 minutos."
 #: include/system-status-page.php:60
 msgid "The contents are generated every 3 minutes by the backend server."
 msgstr "O conteúdo é gerado a cada 3 minutos pelo servidor backend."
+
+#: include/totp.php:416
+#, php-format
+msgid "Too many wrong codes. Please wait %d minutes and try again."
+msgstr ""
+
+#: include/totp.php:419
+msgid "Two-factor authentication is not turned on for this account."
+msgstr ""
+
+#: include/totp.php:422
+msgid ""
+"That code is not correct. Codes change every 30 seconds, and each one can be "
+"used only once."
+msgstr ""
 
 #: include/watch-lists.php:23 www/report-package-notifications.php:41
 msgid "Select a watch list"
@@ -2510,7 +2559,7 @@ msgstr ""
 "A coluna de usuários indica o número de usuários logados que acessaram o "
 "sistema pela última vez naquele dia."
 
-#: www/bouncing.php:40 www/customize.php:152
+#: www/bouncing.php:40 www/customize.php:170
 #: www/password-reset-via-token.php:85
 msgid "Something went terribly wrong there."
 msgstr "Algo deu terrivelmente errado ali."
@@ -2616,7 +2665,7 @@ msgid "Count"
 msgstr "Contagem"
 
 #: www/categories.php:135 www/categories.php:137 www/faq.php:396
-#: www/report-subscriptions.php:180 www/vuxml.php:96 www/vuxml.php:265
+#: www/report-subscriptions.php:180 www/vuxml.php:151 www/vuxml.php:355
 msgid "Description"
 msgstr "Descrição"
 
@@ -2729,7 +2778,7 @@ msgstr ""
 msgid "Added"
 msgstr "Port Adicionado:"
 
-#: www/category-history.php:194 www/vuxml.php:264
+#: www/category-history.php:194 www/vuxml.php:354
 msgid "Date"
 msgstr "Data"
 
@@ -3086,35 +3135,41 @@ msgstr ""
 "Se a sua necessidade não se enquadrar nas categorias acima, você pode tentar "
 "o e-mail: %s."
 
-#: www/customize.php:83 www/new-user.php:67
+#: www/customize.php:87 www/new-user.php:67
 msgid "That email address doesn't look right to me"
 msgstr "Esse endereço de e-mail não parece estar correto"
 
-#: www/customize.php:89
+#: www/customize.php:93
 msgid ""
 "If changing your password, remember to supply your existing password first."
 msgstr ""
 "Se estiver alterando sua senha, lembre-se de informar sua senha atual "
 "primeiro."
 
-#: www/customize.php:94
+#: www/customize.php:98
 msgid "The new password was not confirmed.  It must be entered twice."
 msgstr "A nova senha não foi confirmada. Ela deve ser digitada duas vezes."
 
-#: www/customize.php:103
+#: www/customize.php:107
 msgid "That is NOT your current password."
 msgstr "Essa NÃO é a sua senha atual."
 
-#: www/customize.php:167
+#: www/customize.php:120
+msgid ""
+"To change your email address or password, type a code from your "
+"authenticator app."
+msgstr ""
+
+#: www/customize.php:185
 msgid "Customize User Account"
 msgstr "Personalizar conta de usuário"
 
-#: www/customize.php:178 www/new-user.php:194
+#: www/customize.php:196 www/new-user.php:194
 #: www/password-reset-via-token.php:111
 msgid "Access Code Failed!"
 msgstr "Falha no código de acesso!"
 
-#: www/customize.php:181 www/new-user.php:198
+#: www/customize.php:199 www/new-user.php:198
 #: www/password-reset-via-token.php:119
 msgid ""
 "Some errors have occurred which must be corrected before your login can be "
@@ -3123,24 +3178,24 @@ msgstr ""
 "Ocorreram alguns erros que devem ser corrigidos antes que seu login possa "
 "ser criado."
 
-#: www/customize.php:185 www/delete-account.php:114 www/login.php:182
+#: www/customize.php:203 www/delete-account.php:127 www/login.php:182
 #: www/new-user.php:207 www/password-reset-via-token.php:123
 msgid "If you need help, please email postmaster@."
 msgstr "Se precisar de ajuda, envie um e-mail para postmaster@."
 
-#: www/customize.php:190
+#: www/customize.php:208
 msgid "Account updated!"
 msgstr "Conta atualizada!"
 
-#: www/customize.php:191
+#: www/customize.php:209
 msgid "Your account details were successfully updated."
 msgstr "Os detalhes da sua conta foram atualizados com sucesso."
 
-#: www/customize.php:196
+#: www/customize.php:214
 msgid "Customize"
 msgstr "Personalizar"
 
-#: www/customize.php:201
+#: www/customize.php:219
 msgid ""
 "If you wish to change your password, first type your existing password, then "
 "your new password twice.  Otherwise, leave them all blank."
@@ -3166,62 +3221,66 @@ msgstr "Últimos commits"
 msgid "Number of commits: %d"
 msgstr "Número de commits: %d"
 
-#: www/delete-account.php:68
+#: www/delete-account.php:81
 msgid "I really tried to delete your account. I failed. Sorry."
 msgstr "Eu realmente tentei excluir sua conta. Não consegui. Desculpe."
 
-#: www/delete-account.php:75
+#: www/delete-account.php:88
 msgid "I could not delete that account. Sorry."
 msgstr "Não foi possível excluir essa conta. Desculpe."
 
-#: www/delete-account.php:79
+#: www/delete-account.php:92
 msgid "The confirmation was not correct."
 msgstr "A confirmação não estava correta."
 
-#: www/delete-account.php:85
+#: www/delete-account.php:98
 msgid "Delete User Account"
 msgstr "Excluir conta de usuário"
 
-#: www/delete-account.php:102
+#: www/delete-account.php:115
 msgid "Delete Failed!"
 msgstr "Falha ao excluir!"
 
-#: www/delete-account.php:110
+#: www/delete-account.php:123
 msgid "The delete failed."
 msgstr "A exclusão falhou."
 
-#: www/delete-account.php:132
+#: www/delete-account.php:145
 msgid "Delete account"
 msgstr "Excluir conta"
 
-#: www/delete-account.php:140
+#: www/delete-account.php:153
 msgid "Your account has been deleted."
 msgstr "Sua conta foi excluída."
 
-#: www/delete-account.php:141
+#: www/delete-account.php:154
 msgid "Please click <a href=\"/\">here</a> to return to the home page."
 msgstr ""
 "Por favor, clique <a href=\"/\">aqui</a> para retornar à página inicial."
 
-#: www/delete-account.php:144 www/delete-account.php:162
+#: www/delete-account.php:157 www/delete-account.php:179
 msgid "Delete Account"
 msgstr "Excluir conta"
 
-#: www/delete-account.php:144
+#: www/delete-account.php:157
 #, php-format
 msgid "To delete your account, please enter your account name and click on %s."
 msgstr "Para excluir sua conta, informe o nome da sua conta e clique em %s."
 
-#: www/delete-account.php:154
+#: www/delete-account.php:167
 #, php-format
 msgid "The account name is: %s"
 msgstr "O nome da conta é: %s"
 
-#: www/delete-account.php:155
+#: www/delete-account.php:168
 msgid "User Name:"
 msgstr "Nome de usuário:"
 
-#: www/delete-account.php:161
+#: www/delete-account.php:171
+msgid "Authenticator code:"
+msgstr ""
+
+#: www/delete-account.php:178
 msgid "There is no undo for this"
 msgstr "Não há como desfazer isso"
 
@@ -5033,11 +5092,11 @@ msgstr ""
 "OBSERVE que muitos gráficos são clicáveis e levarão você à categoria, port, "
 "etc."
 
-#: www/graphs.php:66
+#: www/graphs.php:64
 msgid "graph goes here!"
 msgstr "gráfico aqui!"
 
-#: www/graphs.php:83 www/graphs2.php:68
+#: www/graphs.php:81 www/graphs2.php:68
 msgid ""
 "Oh. This is rather embarrassing.  I have no idea how this could have "
 "happened. I do hope you will understand.  Please don't tell anyone.  But I "
@@ -5049,14 +5108,14 @@ msgstr ""
 "não tenho nenhum dado para mostrar a você. É que, veja bem, ninguém se deu "
 "ao trabalho de preencher a tabela de gráficos."
 
-#: www/graphs.php:86
+#: www/graphs.php:84
 msgid ""
 "There was unfortunately an error while fetching the list of graphs from the "
 "database."
 msgstr ""
 "Infelizmente ocorreu um erro ao buscar a lista de gráficos no banco de dados."
 
-#: www/graphs.php:107
+#: www/graphs.php:105
 msgid ""
 "Oh. This is rather embarrassing.  I have no idea how this could have "
 "happened. I do hope you will understand.  Please don't tell anyone.  But I "
@@ -5493,6 +5552,41 @@ msgid ""
 "That link no longer works, try this copy on the Internet Archive instead:"
 msgstr ""
 
+#: www/login-totp.php:81 www/login.php:202
+msgid "NOTICE"
+msgstr "AVISO"
+
+#: www/login-totp.php:106 www/totp-setup.php:85
+msgid "Two-factor authentication"
+msgstr ""
+
+#: www/login-totp.php:112
+msgid "Type the 6-digit code from your authenticator app."
+msgstr ""
+
+#: www/login-totp.php:113 www/totp-setup.php:115
+msgid "Code:"
+msgstr ""
+
+#: www/login-totp.php:115
+msgid "Log in"
+msgstr ""
+
+#: www/login-totp.php:116
+msgid "Cancel"
+msgstr ""
+
+#: www/login-totp.php:118
+msgid ""
+"Lost your authenticator? Type one of your recovery codes instead. Each one "
+"works only once."
+msgstr ""
+
+#: www/login-totp.php:119
+#, php-format
+msgid "If you have no recovery codes left, please contact %s."
+msgstr ""
+
 #: www/login.php:105
 #, php-format
 msgid "Your account has been disabled.  Please contact %s"
@@ -5566,10 +5660,6 @@ msgstr "A senha está incorreta"
 #: www/login.php:180
 msgid "Both of the above"
 msgstr "Ambos os itens acima"
-
-#: www/login.php:202
-msgid "NOTICE"
-msgstr "AVISO"
 
 #: www/login.php:238
 msgid "Your browser must allow cookies for this login to work."
@@ -6343,7 +6433,7 @@ msgstr ""
 msgid "Sanity Test Results"
 msgstr "Resultados do teste de sanidade"
 
-#: www/search.php:24 www/vuxml.php:33
+#: www/search.php:24 www/vuxml.php:88
 msgid "You must be logged in to use this feature."
 msgstr "Você precisa estar conectado para usar este recurso."
 
@@ -6599,21 +6689,126 @@ msgstr ""
 "ser anônima, se preferir. Tenho satisfação em reconhecer o trabalho que você "
 "faz e as descobertas que apresenta."
 
-#: www/vuxml.php:65
+#: www/totp-setup.php:57
+msgid ""
+"Two-factor authentication is now on. From now on, you will be asked for a "
+"code each time you log in."
+msgstr ""
+
+#: www/totp-setup.php:69
+msgid ""
+"Two-factor authentication is now off. You can remove FreshPorts from your "
+"authenticator app."
+msgstr ""
+
+#: www/totp-setup.php:72
+msgid "Your old recovery codes no longer work. Here are your new ones."
+msgstr ""
+
+#: www/totp-setup.php:107
+msgid "You logged in with a recovery code. That code no longer works."
+msgstr ""
+
+#: www/totp-setup.php:111
+msgid ""
+"Keep these recovery codes somewhere safe, away from your authenticator. Each "
+"one lets you log in once if you lose your authenticator. This is the only "
+"time they are shown."
+msgstr ""
+
+#: www/totp-setup.php:120
+msgid "Two-factor authentication is on for this account."
+msgstr ""
+
+#: www/totp-setup.php:121
+#, php-format
+msgid "You have %d recovery code left."
+msgid_plural "You have %d recovery codes left."
+msgstr[0] ""
+msgstr[1] ""
+
+#: www/totp-setup.php:123 www/totp-setup.php:127
+msgid "Make new recovery codes"
+msgstr ""
+
+#: www/totp-setup.php:124
+msgid ""
+"Your old recovery codes will stop working. Type a code from your "
+"authenticator app, or a recovery code."
+msgstr ""
+
+#: www/totp-setup.php:129
+msgid "Turn off two-factor authentication"
+msgstr ""
+
+#: www/totp-setup.php:130
+msgid "Type a code from your authenticator app, or a recovery code."
+msgstr ""
+
+#: www/totp-setup.php:133
+msgid "Turn off"
+msgstr ""
+
+#: www/totp-setup.php:136
+msgid "Two-factor authentication is not available on this site yet."
+msgstr ""
+
+#: www/totp-setup.php:143
+msgid ""
+"Two-factor authentication is off. Turn it on, and each time you log in you "
+"will be asked for a code from an authenticator app on your phone or "
+"computer, as well as your password."
+msgstr ""
+
+#: www/totp-setup.php:145
+msgid "1. Add FreshPorts to your authenticator app"
+msgstr ""
+
+#: www/totp-setup.php:147
+msgid "Scan this QR code with your authenticator app:"
+msgstr ""
+
+#: www/totp-setup.php:149
+msgid "Or type this key into the app:"
+msgstr ""
+
+#: www/totp-setup.php:151
+msgid "Type this key into your authenticator app:"
+msgstr ""
+
+#: www/totp-setup.php:154
+#, php-format
+msgid "It is a time-based key: %d digits, every %d seconds."
+msgstr ""
+
+#: www/totp-setup.php:156
+msgid "2. Type the code your app shows"
+msgstr ""
+
+#: www/totp-setup.php:159
+msgid "Turn on"
+msgstr ""
+
+#: www/totp-setup.php:162
+#, fuzzy
+msgid "Back to your account settings"
+msgstr "Não tenho ideia de qual é o status da sua conta."
+
+#: www/vuxml.php:120
 #, php-format
 msgid "This page displays %s about FreeBSD Ports."
 msgstr "Esta página exibe %s sobre os Ports do FreeBSD."
 
-#: www/vuxml.php:65
+#: www/vuxml.php:120
 msgid "vulnerability information"
 msgstr "informações de vulnerabilidade"
 
-#: www/vuxml.php:70
+#: www/vuxml.php:125
 #, php-format
 msgid "The VUXML data was last processed by FreshPorts on %s"
 msgstr "Os dados VUXML foram processados pela última vez pelo FreshPorts em %s"
 
-#: www/vuxml.php:72
+#: www/vuxml.php:127
 msgid ""
 "We have no information on when we last processed VUXML. This should never "
 "happen."
@@ -6621,60 +6816,60 @@ msgstr ""
 "Não temos informação sobre quando processamos o VUXML pela última vez. Isso "
 "nunca deveria acontecer."
 
-#: www/vuxml.php:76
+#: www/vuxml.php:131
 msgid "List all Vulnerabilities, by package"
 msgstr "Listar todas as vulnerabilidades, por pacote"
 
-#: www/vuxml.php:80
+#: www/vuxml.php:135
 msgid "List all Vulnerabilities, by date"
 msgstr "Listar todas as vulnerabilidades, por data"
 
-#: www/vuxml.php:92
+#: www/vuxml.php:147
 msgid "These are the vulnerabilities relating to the commit you have selected:"
 msgstr ""
 "Estas são as vulnerabilidades relacionadas ao commit que você selecionou:"
 
-#: www/vuxml.php:96 www/vuxml.php:222
+#: www/vuxml.php:151 www/vuxml.php:305
 msgid "VuXML ID"
 msgstr "ID VuXML"
 
-#: www/vuxml.php:169 www/vuxml.php:263
+#: www/vuxml.php:244 www/vuxml.php:353
 msgid "VuXML entries as processed by FreshPorts"
 msgstr "Entradas VuXML processadas pelo FreshPorts"
 
-#: www/vuxml.php:173
+#: www/vuxml.php:248
 msgid "vuln count<br>[blank means (1)]"
 msgstr "contagem de vulnerabilidades<br>[em branco significa (1)]"
 
-#: www/vuxml.php:174 www/vuxml.php:266
+#: www/vuxml.php:249 www/vuxml.php:356
 msgid "Port(s)"
 msgstr "Port(s)"
 
-#: www/vuxml.php:203
+#: www/vuxml.php:278
 #, php-format
 msgid "Number of packages: %d"
 msgstr "Número de pacotes: %d"
 
-#: www/vuxml.php:204 www/vuxml.php:292
+#: www/vuxml.php:279 www/vuxml.php:382
 #, php-format
 msgid "Number of vulns: %d"
 msgstr "Número de vulnerabilidades: %d"
 
-#: www/vuxml.php:231
+#: www/vuxml.php:314
 msgid "more detail"
 msgstr "mais detalhes"
 
-#: www/vuxml.php:255
+#: www/vuxml.php:345
 msgid "no vulnerabilities found.  it looks as if the data is missing."
 msgstr ""
 "nenhuma vulnerabilidade encontrada.  parece que os dados estão ausentes."
 
-#: www/vuxml.php:291
+#: www/vuxml.php:381
 #, php-format
 msgid "Number of vulns/ports: %d"
 msgstr "Número de vulnerabilidades/ports: %d"
 
-#: www/vuxml.php:293
+#: www/vuxml.php:383
 msgid "A date marked with <sup>*</sup> indicates an updated vuxml entry."
 msgstr "Uma data marcada com <sup>*</sup> indica uma entrada vuxml atualizada."
 

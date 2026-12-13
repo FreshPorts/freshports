@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: freshports\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-07 22:18+0000\n"
+"POT-Creation-Date: 2026-12-13 14:13+0000\n"
 "PO-Revision-Date: 2026-11-19 22:47+0800\n"
 "Last-Translator: ykla <yklaxds@gmail.com>\n"
 "Language-Team: ykla <yklaxds@gmail.com>\n"
@@ -15,7 +15,7 @@ msgstr ""
 "X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: .\n"
 
-#: classes/display_commit.php:227 classes/port-display.php:1246
+#: classes/display_commit.php:227 classes/port-display.php:1267
 #: include/freshports.php:2208
 msgid "Author:"
 msgstr "作者："
@@ -128,7 +128,7 @@ msgstr "无"
 msgid "never"
 msgstr "从未"
 
-#: classes/port-display.php:1034
+#: classes/port-display.php:1055
 msgid ""
 "The package version for this port includes the version of FreeBSD it is "
 "built for, so packages for other releases are named differently."
@@ -136,26 +136,26 @@ msgstr ""
 "此 Port 的软件包版本包含其构建所针对的 FreeBSD 版本，因此为其他 FreeBSD 版本"
 "构建的软件包命名有所不同。"
 
-#: classes/port-display.php:1035
+#: classes/port-display.php:1056
 #, php-format
 msgid "(package %s)"
 msgstr "（软件包 %s）"
 
-#: classes/port-display.php:1052
+#: classes/port-display.php:1073
 msgid "The category for this port"
 msgstr "此 Port 所属分类"
 
-#: classes/port-display.php:1099
+#: classes/port-display.php:1120
 msgid "Package not present on quarterly."
 msgstr "季度分支上没有该软件包。"
 
-#: classes/port-display.php:1101
+#: classes/port-display.php:1122
 msgid ""
 "This port was created during this quarter. It will be in the next quarterly "
 "branch but not the current one."
 msgstr "此 Port 创建于本季度。它将出现在下季度分支中，而非当前分支。"
 
-#: classes/port-display.php:1103
+#: classes/port-display.php:1124
 msgid ""
 "This is expected early in the quarter (because the new package repo has not "
 "been built yet.). Otherwise, this missing version is most likely a "
@@ -164,159 +164,159 @@ msgstr ""
 "这种情况在季度初属正常（因为新的软件包仓库尚未构建）。否则，缺失此版本很可能"
 "是 FreshPorts 的错误。"
 
-#: classes/port-display.php:1107
+#: classes/port-display.php:1128
 msgid "Version of this port present on the latest quarterly branch."
 msgstr "此 Port 在最新季度分支上的版本。"
 
-#: classes/port-display.php:1108
+#: classes/port-display.php:1129
 msgid "NOTE: Slave port - quarterly revision is most likely wrong."
 msgstr "注意：从属 Port——季度修订版很可能有误。"
 
-#: classes/port-display.php:1132
+#: classes/port-display.php:1153
 #, php-format
 msgid "A newer version was found upstream by portscout, first on %s."
 msgstr "portscout 在上游发现了更新的版本，首次出现于 %s。"
 
-#: classes/port-display.php:1135
+#: classes/port-display.php:1156
 msgid "A newer version was found upstream by portscout."
 msgstr "portscout 在上游发现了更新的版本。"
 
-#: classes/port-display.php:1138
+#: classes/port-display.php:1159
 #, php-format
 msgid "upstream: %s"
 msgstr "上游：%s"
 
-#: classes/port-display.php:1170
+#: classes/port-display.php:1191
 #, php-format
 msgid "This port expired on: %s"
 msgstr "此 Port 已于以下日期到期：%s"
 
-#: classes/port-display.php:1198
+#: classes/port-display.php:1219
 msgid "There is no maintainer for this port."
 msgstr "此 Port 没有维护者。"
 
-#: classes/port-display.php:1200
+#: classes/port-display.php:1221
 msgid "email the FreeBSD Ports mailing list"
 msgstr "向 FreeBSD Ports 邮件列表发送邮件"
 
-#: classes/port-display.php:1202
+#: classes/port-display.php:1223
 #, php-format
 msgid ""
 "Any concerns regarding this port should be directed to the FreeBSD Ports "
 "mailing list via %s"
 msgstr "有关此 Port 的任何疑问，请通过 %s 发送至 FreeBSD Ports 邮件列表"
 
-#: classes/port-display.php:1206
+#: classes/port-display.php:1227
 msgid "Maintainer:"
 msgstr "维护者："
 
-#: classes/port-display.php:1207
+#: classes/port-display.php:1228
 msgid "email the maintainer"
 msgstr "向维护者发送邮件"
 
-#: classes/port-display.php:1220
+#: classes/port-display.php:1241
 msgid "last change committed by"
 msgstr "最后更改由"
 
-#: classes/port-display.php:1251
+#: classes/port-display.php:1272
 #, php-format
 msgid "on %s"
 msgstr "于 %s 提交"
 
-#: classes/port-display.php:1269
+#: classes/port-display.php:1290
 msgid "no changes recorded in FreshPorts"
 msgstr "FreshPorts 中没有记录任何更改"
 
-#: classes/port-display.php:1277
+#: classes/port-display.php:1298
 msgid "Port Added:"
 msgstr "Port 添加时间："
 
-#: classes/port-display.php:1281 classes/port-display.php:1293
+#: classes/port-display.php:1302 classes/port-display.php:1314
 msgid "unknown"
 msgstr "未知"
 
-#: classes/port-display.php:1289
+#: classes/port-display.php:1310
 msgid "Last Update:"
 msgstr "最后更新："
 
-#: classes/port-display.php:1310
+#: classes/port-display.php:1331
 msgid "Commit Hash:"
 msgstr "提交哈希："
 
-#: classes/port-display.php:1313
+#: classes/port-display.php:1334
 msgid "SVN Revision:"
 msgstr "SVN 修订版："
 
-#: classes/port-display.php:1320
+#: classes/port-display.php:1341
 msgid "UNKNOWN"
 msgstr "未知"
 
-#: classes/port-display.php:1346
+#: classes/port-display.php:1367
 msgid "Also Listed In:"
 msgstr "同时收录于："
 
-#: classes/port-display.php:1364
+#: classes/port-display.php:1385
 msgid "License:"
 msgstr "许可证："
 
-#: classes/port-display.php:1368
+#: classes/port-display.php:1389
 msgid "not specified in port"
 msgstr "Port 中未指定"
 
-#: classes/port-display.php:1381 classes/port-display.php:1395
+#: classes/port-display.php:1402 classes/port-display.php:1416
 msgid "Homepage for this port"
 msgstr "此 Port 的主页"
 
-#: classes/port-display.php:1385
+#: classes/port-display.php:1406
 msgid "Description:"
 msgstr "描述："
 
-#: classes/port-display.php:1422
+#: classes/port-display.php:1443
 msgid "Package"
 msgstr "软件包"
 
-#: classes/port-display.php:1449
+#: classes/port-display.php:1470
 msgid "Service Scripts"
 msgstr "服务脚本"
 
-#: classes/port-display.php:1450
+#: classes/port-display.php:1471
 msgid "no SUBR information found for this port"
 msgstr "未找到此 Port 的 SUBR 信息"
 
-#: classes/port-display.php:1460
+#: classes/port-display.php:1481
 msgid "Dependency lines"
 msgstr "依赖行"
 
-#: classes/port-display.php:1464 classes/port-display.php:1475
+#: classes/port-display.php:1485 classes/port-display.php:1496
 #, php-format
 msgid "For %s depends:"
 msgstr "%s 依赖："
 
-#: classes/port-display.php:1494
+#: classes/port-display.php:1515
 msgid "Conflicts:"
 msgstr "冲突："
 
-#: classes/port-display.php:1531
+#: classes/port-display.php:1552
 msgid "No installation instructions:"
 msgstr "没有安装说明："
 
-#: classes/port-display.php:1531
+#: classes/port-display.php:1552
 msgid "This port has been deleted."
 msgstr "此 Port 已删除。"
 
-#: classes/port-display.php:1533
+#: classes/port-display.php:1554
 msgid ""
 "To install <a href=\"/faq.php#port\" title=\"what is a port?\">the port</a>:"
 msgstr "安装<a href=\"/faq.php#port\" title=\"what is a port?\">该 Port</a>："
 
-#: classes/port-display.php:1540
+#: classes/port-display.php:1561
 #, php-format
 msgid ""
 "Building this port needs the FreeBSD kernel source in %1$s, or in the "
 "directory %2$s names."
 msgstr ""
 
-#: classes/port-display.php:1543
+#: classes/port-display.php:1564
 msgid ""
 "No <a href=\"/faq.php#package\" title=\"what is a package?\">package</a> is "
 "available:"
@@ -324,7 +324,7 @@ msgstr ""
 "没有可用的<a href=\"/faq.php#package\" title=\"what is a package?\">软件包</"
 "a>："
 
-#: classes/port-display.php:1546
+#: classes/port-display.php:1567
 msgid ""
 "We doubt a <b><a href=\"/faq.php#package\" title=\"what is a package?"
 "\">package</a></b> is available for this port because we see it marked as:"
@@ -332,31 +332,31 @@ msgstr ""
 "我们怀疑此 Port 没有可用的<b><a href=\"/faq.php#package\" title=\"what is a "
 "package?\">软件包</a></b>，因为我们看到它被标记为："
 
-#: classes/port-display.php:1549 include/freshports.php:729
+#: classes/port-display.php:1570 include/freshports.php:729
 msgid "Forbidden"
 msgstr "已禁止"
 
-#: classes/port-display.php:1550 include/freshports.php:740
+#: classes/port-display.php:1571 include/freshports.php:740
 msgid "Broken"
 msgstr "已损坏"
 
-#: classes/port-display.php:1551 include/freshports.php:817
+#: classes/port-display.php:1572 include/freshports.php:817
 msgid "Ignore"
 msgstr "已忽略"
 
-#: classes/port-display.php:1552 include/freshports.php:784
+#: classes/port-display.php:1573 include/freshports.php:784
 msgid "Restricted"
 msgstr "受限"
 
-#: classes/port-display.php:1553
+#: classes/port-display.php:1574
 msgid "Package not available"
 msgstr "软件包不可用"
 
-#: classes/port-display.php:1556
+#: classes/port-display.php:1577
 msgid "Packages are normally not provided for ports that are marked as above."
 msgstr "对于被标记为上述状态的 Port，通常不提供软件包。"
 
-#: classes/port-display.php:1558
+#: classes/port-display.php:1579
 msgid ""
 "To add the <a href=\"/faq.php#package\" title=\"what is a package?"
 "\">package</a>, run one of these commands:"
@@ -364,7 +364,7 @@ msgstr ""
 "要添加<a href=\"/faq.php#package\" title=\"what is a package?\">软件包</a>，"
 "请运行以下命令之一："
 
-#: classes/port-display.php:1561
+#: classes/port-display.php:1582
 msgid ""
 "NOTE: If this package has multiple flavors (see below), then use one of them "
 "instead of the name specified above."
@@ -372,7 +372,7 @@ msgstr ""
 "注意：如果此软件包有多个 flavor（见下文），请使用其中之一，而非上面指定的名"
 "称。"
 
-#: classes/port-display.php:1564
+#: classes/port-display.php:1585
 #, php-format
 msgid ""
 "NOTE: This is a Python port. Instead of %s listed in the above command, you "
@@ -381,247 +381,257 @@ msgstr ""
 "注意：这是 Python Port。您可以从<a href=\"#packages\">软件包</a>部分列出的名"
 "称中任选一个，代替上述命令中的 %s。"
 
-#: classes/port-display.php:1574
+#: classes/port-display.php:1595
 #, php-format
 msgid "there is no package for this port: %s"
 msgstr "此 Port 没有对应的软件包：%s"
 
-#: classes/port-display.php:1607 classes/port-display.php:1978
-#: classes/port-display.php:2268 classes/port-display.php:2302
+#: classes/port-display.php:1628 classes/port-display.php:2032
+#: classes/port-display.php:2322 classes/port-display.php:2356
 #: include/freshports.php:1907
 #, php-format
 msgid "Expand this list (%d items)"
 msgstr "展开此列表（%d 项）"
 
-#: classes/port-display.php:1611 classes/port-display.php:1614
-#: classes/port-display.php:1980 classes/port-display.php:1988
-#: classes/port-display.php:2081 classes/port-display.php:2148
-#: classes/port-display.php:2163 classes/port-display.php:2275
-#: classes/port-display.php:2305 classes/port-display.php:2315
+#: classes/port-display.php:1632 classes/port-display.php:1635
+#: classes/port-display.php:2034 classes/port-display.php:2042
+#: classes/port-display.php:2135 classes/port-display.php:2202
+#: classes/port-display.php:2217 classes/port-display.php:2329
+#: classes/port-display.php:2359 classes/port-display.php:2369
 #: include/freshports.php:1917
 msgid "Collapse this list."
 msgstr "收起此列表。"
 
-#: classes/port-display.php:1618
+#: classes/port-display.php:1639
 msgid "There is no distinfo for this port."
 msgstr "此 Port 没有 distinfo。"
 
-#: classes/port-display.php:1671 classes/port-display.php:1773
+#: classes/port-display.php:1696 classes/port-display.php:1827
 msgid "(timestamps in pop-ups are UTC):"
 msgstr "（弹窗中的时间戳为 UTC）："
 
-#: classes/port-display.php:1671 classes/port-display.php:1773
+#: classes/port-display.php:1696 classes/port-display.php:1827
 msgid "Packages"
 msgstr "软件包"
 
-#: classes/port-display.php:1729
+#: classes/port-display.php:1755
 #, php-format
 msgid "FreeBSD %s is -CURRENT, the development branch"
 msgstr ""
 
-#: classes/port-display.php:1730
+#: classes/port-display.php:1756
 msgid "CURRENT"
 msgstr ""
 
-#: classes/port-display.php:1736
+#: classes/port-display.php:1762
 #, php-format
 msgid "FreeBSD %s is no longer supported (end of life)"
 msgstr ""
 
-#: classes/port-display.php:1737
+#: classes/port-display.php:1763
 msgid "EOL"
 msgstr ""
 
-#: classes/port-display.php:1819
+#. TRANSLATORS: a short label after a package version, meaning its repo is no longer rebuilt
+#: classes/port-display.php:1797
+msgid "stale"
+msgstr ""
+
+#: classes/port-display.php:1800
+#, fuzzy, php-format
+msgid "This repo has not been rebuilt for %d days."
+msgstr "此 Port 已删除。"
+
+#: classes/port-display.php:1873
 msgid "No package information for this port in our database"
 msgstr "我们的数据库中没有此 Port 的软件包信息"
 
-#: classes/port-display.php:1820
+#: classes/port-display.php:1874
 msgid "Sometimes this happens. Not all ports have packages."
 msgstr "有时会出现这种情况。并非所有 Port 都有软件包。"
 
-#: classes/port-display.php:1822
+#: classes/port-display.php:1876
 msgid "This is doubly so for new ports, like this one."
 msgstr "像这样的新 Port 更是如此。"
 
-#: classes/port-display.php:1824
+#: classes/port-display.php:1878
 #, php-format
 msgid "Perhaps there is a build error. Check the fallout link: %s"
 msgstr "可能出现了构建错误。请查看 fallout 链接：%s"
 
-#: classes/port-display.php:1843
+#: classes/port-display.php:1897
 msgid "Master port"
 msgstr "主 Port"
 
-#: classes/port-display.php:1854
+#: classes/port-display.php:1908
 msgid "Slave ports:"
 msgstr "从属 Port："
 
-#: classes/port-display.php:1866
+#: classes/port-display.php:1920
 msgid "Dependencies"
 msgstr "依赖"
 
-#: classes/port-display.php:1867
+#: classes/port-display.php:1921
 msgid ""
 "NOTE: FreshPorts displays only information on required and default "
 "dependencies.  Optional dependencies are not covered."
 msgstr "注意：FreshPorts 仅显示必需依赖与默认依赖的信息，可选依赖不在其列。"
 
-#: classes/port-display.php:1878
+#: classes/port-display.php:1932
 msgid "Build dependencies:"
 msgstr "构建依赖："
 
-#: classes/port-display.php:1884
+#: classes/port-display.php:1938
 msgid "Test dependencies:"
 msgstr "测试依赖："
 
-#: classes/port-display.php:1890
+#: classes/port-display.php:1944
 msgid "Runtime dependencies:"
 msgstr "运行时依赖："
 
-#: classes/port-display.php:1896
+#: classes/port-display.php:1950
 msgid "Library dependencies:"
 msgstr "库依赖："
 
-#: classes/port-display.php:1902
+#: classes/port-display.php:1956
 msgid "Fetch dependencies:"
 msgstr "获取依赖："
 
-#: classes/port-display.php:1908
+#: classes/port-display.php:1962
 msgid "Patch dependencies:"
 msgstr "补丁依赖："
 
-#: classes/port-display.php:1914
+#: classes/port-display.php:1968
 msgid "Extract dependencies:"
 msgstr "提取依赖："
 
-#: classes/port-display.php:1920
+#: classes/port-display.php:1974
 msgid "Build and run dependencies:"
 msgstr "构建与运行依赖："
 
-#: classes/port-display.php:1926
+#: classes/port-display.php:1980
 msgid "This port has no dependencies."
 msgstr "此 Port 没有任何依赖。"
 
-#: classes/port-display.php:1937
+#: classes/port-display.php:1991
 msgid "Configuration Options"
 msgstr "配置选项"
 
-#: classes/port-display.php:1941
+#: classes/port-display.php:1995
 msgid "No options to configure"
 msgstr "没有可配置的选项"
 
-#: classes/port-display.php:1945
+#: classes/port-display.php:1999
 msgid "Options name"
 msgstr "选项名称"
 
-#: classes/port-display.php:1949
+#: classes/port-display.php:2003
 msgid "N/A"
 msgstr "不适用"
 
-#: classes/port-display.php:1966
+#: classes/port-display.php:2020
 msgid "FreshPorts was unable to extract/find any pkg message"
 msgstr "FreshPorts 未能提取或找到任何 pkg 消息"
 
-#: classes/port-display.php:1971
+#: classes/port-display.php:2025
 msgid "Master Sites:"
 msgstr "主站点："
 
-#: classes/port-display.php:1991
+#: classes/port-display.php:2045
 msgid "There is no master site for this port."
 msgstr "此 Port 没有主站点。"
 
-#: classes/port-display.php:2057
+#: classes/port-display.php:2111
 msgid "Only with non-default options:"
 msgstr ""
 
-#: classes/port-display.php:2063
+#: classes/port-display.php:2117
 #, fuzzy, php-format
 msgid "Expand this list of %d port"
 msgid_plural "Expand this list of %d ports"
 msgstr[0] "展开这 %d 个已删除 Port 的列表"
 
-#: classes/port-display.php:2073
+#: classes/port-display.php:2127
 #, php-format
 msgid "%s off"
 msgstr ""
 
-#: classes/port-display.php:2073
+#: classes/port-display.php:2127
 #, php-format
 msgid "%s on"
 msgstr ""
 
-#: classes/port-display.php:2099
+#: classes/port-display.php:2153
 msgid "Build"
 msgstr "构建"
 
-#: classes/port-display.php:2099
+#: classes/port-display.php:2153
 msgid "Build and run"
 msgstr "构建与运行"
 
-#: classes/port-display.php:2099
+#: classes/port-display.php:2153
 msgid "Extract"
 msgstr "提取"
 
-#: classes/port-display.php:2099
+#: classes/port-display.php:2153
 msgid "Fetch"
 msgstr "获取"
 
-#: classes/port-display.php:2100
+#: classes/port-display.php:2154
 msgid "Libraries"
 msgstr "库"
 
-#: classes/port-display.php:2100
+#: classes/port-display.php:2154
 msgid "Patch"
 msgstr "补丁"
 
-#: classes/port-display.php:2100
+#: classes/port-display.php:2154
 msgid "Run"
 msgstr "运行"
 
-#: classes/port-display.php:2100
+#: classes/port-display.php:2154
 msgid "Test"
 msgstr "测试"
 
-#: classes/port-display.php:2111
+#: classes/port-display.php:2165
 #, php-format
 msgid "for %s"
 msgstr "用于 %s"
 
-#: classes/port-display.php:2146
+#: classes/port-display.php:2200
 #, php-format
 msgid ""
 "Expand this list (%1$d items / %2$d hidden - sorry, this count includes any "
 "deleted ports)"
 msgstr "展开此列表（%1$d 项 / %2$d 项已隐藏——抱歉，该计数包含已删除的 Port）"
 
-#: classes/port-display.php:2182
+#: classes/port-display.php:2236
 msgid "Deleted ports which required this port:"
 msgstr "曾依赖此 Port 的已删除 Port："
 
-#: classes/port-display.php:2184
+#: classes/port-display.php:2238
 #, php-format
 msgid "Expand this list of %d deleted port"
 msgid_plural "Expand this list of %d deleted ports"
 msgstr[0] "展开这 %d 个已删除 Port 的列表"
 
-#: classes/port-display.php:2195
+#: classes/port-display.php:2249
 msgid "Collapse this list of deleted ports."
 msgstr "收起已删除 Port 列表。"
 
-#: classes/port-display.php:2211
+#: classes/port-display.php:2265
 msgid "There are no ports dependent upon this port"
 msgstr "没有依赖此 Port 的 Port"
 
-#: classes/port-display.php:2213
+#: classes/port-display.php:2267
 msgid "This port is required by:"
 msgstr "依赖此 Port 的 Port："
 
-#: classes/port-display.php:2217
+#: classes/port-display.php:2271
 msgid "NOTE: dependencies for deleted ports are notoriously suspect"
 msgstr "注意：已删除 Port 的依赖信息出了名地不可靠"
 
-#: classes/port-display.php:2221
+#: classes/port-display.php:2275
 msgid ""
 "deleted ports are only shown under the <em>This port is required by</em> "
 "section.  It was harder to do for the <em>Required</em> section.  Perhaps "
@@ -630,40 +640,40 @@ msgstr ""
 "已删除的 Port 仅显示在<em>依赖此 Port 的 Port</em>部分之下。对于<em>依赖</em>"
 "部分，实现起来更难。或许以后会做……"
 
-#: classes/port-display.php:2230
+#: classes/port-display.php:2284
 msgid "Manual pages:"
 msgstr "手册页："
 
-#: classes/port-display.php:2288
+#: classes/port-display.php:2342
 msgid "FreshPorts has no man page information for this port."
 msgstr "FreshPorts 没有此 Port 的手册页信息。"
 
-#: classes/port-display.php:2300 classes/port-display.php:2323
+#: classes/port-display.php:2354 classes/port-display.php:2377
 #, php-format
 msgid "as obtained via: %s"
 msgstr "获取方式：%s"
 
-#: classes/port-display.php:2324
+#: classes/port-display.php:2378
 msgid "There is no configure plist information for this port."
 msgstr "此 Port 没有 configure plist 信息。"
 
-#: classes/port-display.php:2336
+#: classes/port-display.php:2390
 msgid "Package flavors"
 msgstr "软件包 flavor"
 
-#: classes/port-display.php:2336
+#: classes/port-display.php:2390
 msgid "flavor"
 msgstr "flavor"
 
-#: classes/port-display.php:2336 www/vuxml.php:171
+#: classes/port-display.php:2390 www/vuxml.php:246
 msgid "package"
 msgstr "软件包"
 
-#: classes/port-display.php:2348
+#: classes/port-display.php:2402
 msgid "Flavors:"
 msgstr "Flavors："
 
-#: classes/port-display.php:2348
+#: classes/port-display.php:2402
 msgid "there is no flavor information for this port."
 msgstr "此 Port 没有 flavor 信息。"
 
@@ -679,7 +689,7 @@ msgstr "搜索"
 msgid "Advanced Searching options"
 msgstr "高级搜索选项"
 
-#: classes/searches.php:41 www/vuxml.php:222
+#: classes/searches.php:41 www/vuxml.php:305
 msgid "more..."
 msgstr "更多……"
 
@@ -834,7 +844,7 @@ msgstr "最大"
 msgid "Text size"
 msgstr "文字大小"
 
-#: include/fontsize.php:82 include/i18n.php:278
+#: include/fontsize.php:82 include/i18n.php:279
 msgid "Change"
 msgstr "更改"
 
@@ -1268,8 +1278,8 @@ msgstr "我们希望 CSS 有效"
 msgid "Valid RSS is good too"
 msgstr "有效的 RSS 也很好"
 
-#: include/freshports.php:2563 include/login.php:15 www/login.php:149
-#: www/login.php:232
+#: include/freshports.php:2563 include/login.php:15 www/login-totp.php:63
+#: www/login.php:149 www/login.php:232
 msgid "Login"
 msgstr "登录"
 
@@ -1561,7 +1571,7 @@ msgstr "分类"
 #: include/freshports_page_expiration_ports.php:76
 #: include/freshports_page_list_ports.php:414
 #: include/freshports_page_list_ports.php:426 www/ports-conflicts.php:37
-#: www/vuxml.php:136 www/watch.php:154 www/watch.php:161
+#: www/vuxml.php:203 www/watch.php:154 www/watch.php:161
 msgid "port"
 msgstr "Port"
 
@@ -1592,7 +1602,7 @@ msgstr "本页按添加日期排序。您可以按 %1$s 或 %2$s 排序。"
 msgid "date added"
 msgstr "添加日期"
 
-#: include/i18n.php:271
+#: include/i18n.php:272
 msgid "Language"
 msgstr "语言"
 
@@ -1633,49 +1643,73 @@ msgid "New password again:"
 msgstr "再次输入新密码："
 
 #: include/new-user.php:39
+msgid "Authenticator code (needed to change your email address or password):"
+msgstr ""
+
+#: include/new-user.php:44
 msgid "Number of Days to show in side-bar:"
 msgstr "侧边栏显示的天数："
 
-#: include/new-user.php:57
+#: include/new-user.php:62
 msgid "Set focus to search box:"
 msgstr "将焦点置于搜索框："
 
-#: include/new-user.php:61
+#: include/new-user.php:66
 msgid "Number of results to display per page (e.g commits per page):"
 msgstr "每页显示的结果数（例如每页提交数）："
 
-#: include/new-user.php:70
+#: include/new-user.php:75
 msgid "Email Address (required):"
 msgstr "邮箱地址（必填）："
 
-#: include/new-user.php:86
+#: include/new-user.php:83
+msgid "Two-factor authentication:"
+msgstr ""
+
+#: include/new-user.php:83
+msgid "off"
+msgstr ""
+
+#: include/new-user.php:83
+msgid "on"
+msgstr ""
+
+#: include/new-user.php:84
+msgid "Manage two-factor authentication"
+msgstr ""
+
+#: include/new-user.php:84
+msgid "Turn on two-factor authentication"
+msgstr ""
+
+#: include/new-user.php:101
 msgid "CAPTCHA:"
 msgstr "验证码："
 
-#: include/new-user.php:87
+#: include/new-user.php:102
 msgid "(antispam code, type the three black symbols)"
 msgstr "（防垃圾邮件验证码，请输入这三个黑色符号）"
 
-#: include/new-user.php:97
+#: include/new-user.php:112
 msgid "create account"
 msgstr "创建账户"
 
-#: include/new-user.php:97
+#: include/new-user.php:112
 msgid "update account"
 msgstr "更新账户"
 
-#: include/new-user.php:98 www/port-watch.php:263
+#: include/new-user.php:113 www/port-watch.php:263
 msgid "reset form"
 msgstr "重置表单"
 
-#: include/new-user.php:110
+#: include/new-user.php:125
 msgid ""
 "For your reporting needs, please visit <a href=\"/report-"
 "subscriptions.php\">Report Subscriptions</a>."
 msgstr ""
 "如需查看报告，请访问<a href=\"/report-subscriptions.php\">报告订阅</a>。"
 
-#: include/new-user.php:111
+#: include/new-user.php:126
 msgid "Delete my account"
 msgstr "删除我的账户"
 
@@ -1768,6 +1802,21 @@ msgstr "本页面每 3 分钟自动重新加载。"
 #: include/system-status-page.php:60
 msgid "The contents are generated every 3 minutes by the backend server."
 msgstr "内容由后端服务器每 3 分钟生成一次。"
+
+#: include/totp.php:416
+#, php-format
+msgid "Too many wrong codes. Please wait %d minutes and try again."
+msgstr ""
+
+#: include/totp.php:419
+msgid "Two-factor authentication is not turned on for this account."
+msgstr ""
+
+#: include/totp.php:422
+msgid ""
+"That code is not correct. Codes change every 30 seconds, and each one can be "
+"used only once."
+msgstr ""
 
 #: include/watch-lists.php:23 www/report-package-notifications.php:41
 msgid "Select a watch list"
@@ -2413,7 +2462,7 @@ msgid ""
 "the system on that day."
 msgstr "“用户”列表示当天最后一次访问系统的登录用户数量。"
 
-#: www/bouncing.php:40 www/customize.php:152
+#: www/bouncing.php:40 www/customize.php:170
 #: www/password-reset-via-token.php:85
 msgid "Something went terribly wrong there."
 msgstr "那里出了很严重的问题。"
@@ -2510,7 +2559,7 @@ msgid "Count"
 msgstr "数量"
 
 #: www/categories.php:135 www/categories.php:137 www/faq.php:396
-#: www/report-subscriptions.php:180 www/vuxml.php:96 www/vuxml.php:265
+#: www/report-subscriptions.php:180 www/vuxml.php:151 www/vuxml.php:355
 msgid "Description"
 msgstr "描述"
 
@@ -2621,7 +2670,7 @@ msgstr ""
 msgid "Added"
 msgstr "已添加"
 
-#: www/category-history.php:194 www/vuxml.php:264
+#: www/category-history.php:194 www/vuxml.php:354
 msgid "Date"
 msgstr "日期"
 
@@ -2959,57 +3008,63 @@ msgid ""
 "If your needs do not fall into the above categories, you can try email: %s."
 msgstr "如果您的需求不在上述范围内，可以试试发邮件：%s。"
 
-#: www/customize.php:83 www/new-user.php:67
+#: www/customize.php:87 www/new-user.php:67
 msgid "That email address doesn't look right to me"
 msgstr "我觉得这个邮箱地址不太对"
 
-#: www/customize.php:89
+#: www/customize.php:93
 msgid ""
 "If changing your password, remember to supply your existing password first."
 msgstr "如果要修改密码，记得先输入您的当前密码。"
 
-#: www/customize.php:94
+#: www/customize.php:98
 msgid "The new password was not confirmed.  It must be entered twice."
 msgstr "新密码未通过确认，必须输入两次。"
 
-#: www/customize.php:103
+#: www/customize.php:107
 msgid "That is NOT your current password."
 msgstr "这并不是您当前的密码。"
 
-#: www/customize.php:167
+#: www/customize.php:120
+msgid ""
+"To change your email address or password, type a code from your "
+"authenticator app."
+msgstr ""
+
+#: www/customize.php:185
 msgid "Customize User Account"
 msgstr "自定义用户账户"
 
-#: www/customize.php:178 www/new-user.php:194
+#: www/customize.php:196 www/new-user.php:194
 #: www/password-reset-via-token.php:111
 msgid "Access Code Failed!"
 msgstr "验证码校验失败！"
 
-#: www/customize.php:181 www/new-user.php:198
+#: www/customize.php:199 www/new-user.php:198
 #: www/password-reset-via-token.php:119
 msgid ""
 "Some errors have occurred which must be corrected before your login can be "
 "created."
 msgstr "出现了一些错误，必须先纠正，才能创建您的登录账户。"
 
-#: www/customize.php:185 www/delete-account.php:114 www/login.php:182
+#: www/customize.php:203 www/delete-account.php:127 www/login.php:182
 #: www/new-user.php:207 www/password-reset-via-token.php:123
 msgid "If you need help, please email postmaster@."
 msgstr "如需帮助，请发送邮件至 postmaster@。"
 
-#: www/customize.php:190
+#: www/customize.php:208
 msgid "Account updated!"
 msgstr "账户更新完成！"
 
-#: www/customize.php:191
+#: www/customize.php:209
 msgid "Your account details were successfully updated."
 msgstr "您的账户信息更新成功。"
 
-#: www/customize.php:196
+#: www/customize.php:214
 msgid "Customize"
 msgstr "自定义"
 
-#: www/customize.php:201
+#: www/customize.php:219
 msgid ""
 "If you wish to change your password, first type your existing password, then "
 "your new password twice.  Otherwise, leave them all blank."
@@ -3035,61 +3090,65 @@ msgstr "最新提交"
 msgid "Number of commits: %d"
 msgstr "提交数：%d"
 
-#: www/delete-account.php:68
+#: www/delete-account.php:81
 msgid "I really tried to delete your account. I failed. Sorry."
 msgstr "我真的试着删除您的账户了，但没成功。抱歉。"
 
-#: www/delete-account.php:75
+#: www/delete-account.php:88
 msgid "I could not delete that account. Sorry."
 msgstr "我没能删除那个账户。抱歉。"
 
-#: www/delete-account.php:79
+#: www/delete-account.php:92
 msgid "The confirmation was not correct."
 msgstr "确认信息不正确。"
 
-#: www/delete-account.php:85
+#: www/delete-account.php:98
 msgid "Delete User Account"
 msgstr "删除用户账户"
 
-#: www/delete-account.php:102
+#: www/delete-account.php:115
 msgid "Delete Failed!"
 msgstr "删除失败！"
 
-#: www/delete-account.php:110
+#: www/delete-account.php:123
 msgid "The delete failed."
 msgstr "删除失败。"
 
-#: www/delete-account.php:132
+#: www/delete-account.php:145
 msgid "Delete account"
 msgstr "删除账户"
 
-#: www/delete-account.php:140
+#: www/delete-account.php:153
 msgid "Your account has been deleted."
 msgstr "您的账户已经删除。"
 
-#: www/delete-account.php:141
+#: www/delete-account.php:154
 msgid "Please click <a href=\"/\">here</a> to return to the home page."
 msgstr "请点击<a href=\"/\">此处</a>返回主页。"
 
-#: www/delete-account.php:144 www/delete-account.php:162
+#: www/delete-account.php:157 www/delete-account.php:179
 msgid "Delete Account"
 msgstr "删除账户"
 
-#: www/delete-account.php:144
+#: www/delete-account.php:157
 #, php-format
 msgid "To delete your account, please enter your account name and click on %s."
 msgstr "要删除您的账户，请输入账户名并点击 %s。"
 
-#: www/delete-account.php:154
+#: www/delete-account.php:167
 #, php-format
 msgid "The account name is: %s"
 msgstr "账户名为：%s"
 
-#: www/delete-account.php:155
+#: www/delete-account.php:168
 msgid "User Name:"
 msgstr "用户名："
 
-#: www/delete-account.php:161
+#: www/delete-account.php:171
+msgid "Authenticator code:"
+msgstr ""
+
+#: www/delete-account.php:178
 msgid "There is no undo for this"
 msgstr "此操作无法撤销"
 
@@ -4741,11 +4800,11 @@ msgid ""
 "etc."
 msgstr "注意：许多图表都可以点击，会带您前往相应的分类、Port 等页面。"
 
-#: www/graphs.php:66
+#: www/graphs.php:64
 msgid "graph goes here!"
 msgstr "图表就放这里！"
 
-#: www/graphs.php:83 www/graphs2.php:68
+#: www/graphs.php:81 www/graphs2.php:68
 msgid ""
 "Oh. This is rather embarrassing.  I have no idea how this could have "
 "happened. I do hope you will understand.  Please don't tell anyone.  But I "
@@ -4755,13 +4814,13 @@ msgstr ""
 "哦，这可真让人尴尬。我也不知道怎么会变成这样，真心希望您能理解，请千万别告诉"
 "别人。不过我没有任何数据可以给您看——您看，根本没人费心去填充 graphs 数据表。"
 
-#: www/graphs.php:86
+#: www/graphs.php:84
 msgid ""
 "There was unfortunately an error while fetching the list of graphs from the "
 "database."
 msgstr "不巧的是，从数据库获取图表列表时出了错。"
 
-#: www/graphs.php:107
+#: www/graphs.php:105
 msgid ""
 "Oh. This is rather embarrassing.  I have no idea how this could have "
 "happened. I do hope you will understand.  Please don't tell anyone.  But I "
@@ -5160,6 +5219,41 @@ msgid ""
 "That link no longer works, try this copy on the Internet Archive instead:"
 msgstr "该链接已失效，请改看互联网档案馆（Internet Archive）上的这份副本："
 
+#: www/login-totp.php:81 www/login.php:202
+msgid "NOTICE"
+msgstr "注意"
+
+#: www/login-totp.php:106 www/totp-setup.php:85
+msgid "Two-factor authentication"
+msgstr ""
+
+#: www/login-totp.php:112
+msgid "Type the 6-digit code from your authenticator app."
+msgstr ""
+
+#: www/login-totp.php:113 www/totp-setup.php:115
+msgid "Code:"
+msgstr ""
+
+#: www/login-totp.php:115
+msgid "Log in"
+msgstr ""
+
+#: www/login-totp.php:116
+msgid "Cancel"
+msgstr ""
+
+#: www/login-totp.php:118
+msgid ""
+"Lost your authenticator? Type one of your recovery codes instead. Each one "
+"works only once."
+msgstr ""
+
+#: www/login-totp.php:119
+#, php-format
+msgid "If you have no recovery codes left, please contact %s."
+msgstr ""
+
 #: www/login.php:105
 #, php-format
 msgid "Your account has been disabled.  Please contact %s"
@@ -5224,10 +5318,6 @@ msgstr "密码不正确"
 #: www/login.php:180
 msgid "Both of the above"
 msgstr "以上两项均不正确"
-
-#: www/login.php:202
-msgid "NOTICE"
-msgstr "注意"
 
 #: www/login.php:238
 msgid "Your browser must allow cookies for this login to work."
@@ -5933,7 +6023,7 @@ msgstr ""
 msgid "Sanity Test Results"
 msgstr "健全性测试结果"
 
-#: www/search.php:24 www/vuxml.php:33
+#: www/search.php:24 www/vuxml.php:88
 msgid "You must be logged in to use this feature."
 msgstr "您必须登录后才能使用此功能。"
 
@@ -6174,78 +6264,182 @@ msgstr ""
 "有鉴于此，请不要指望靠本网站的悬赏奖金谋生。在征得您同意的前提下，我会在此列"
 "出您的贡献；如果您愿意，也可以匿名。我很乐意为您的付出与发现致谢。"
 
-#: www/vuxml.php:65
+#: www/totp-setup.php:57
+msgid ""
+"Two-factor authentication is now on. From now on, you will be asked for a "
+"code each time you log in."
+msgstr ""
+
+#: www/totp-setup.php:69
+msgid ""
+"Two-factor authentication is now off. You can remove FreshPorts from your "
+"authenticator app."
+msgstr ""
+
+#: www/totp-setup.php:72
+msgid "Your old recovery codes no longer work. Here are your new ones."
+msgstr ""
+
+#: www/totp-setup.php:107
+msgid "You logged in with a recovery code. That code no longer works."
+msgstr ""
+
+#: www/totp-setup.php:111
+msgid ""
+"Keep these recovery codes somewhere safe, away from your authenticator. Each "
+"one lets you log in once if you lose your authenticator. This is the only "
+"time they are shown."
+msgstr ""
+
+#: www/totp-setup.php:120
+msgid "Two-factor authentication is on for this account."
+msgstr ""
+
+#: www/totp-setup.php:121
+#, php-format
+msgid "You have %d recovery code left."
+msgid_plural "You have %d recovery codes left."
+msgstr[0] ""
+
+#: www/totp-setup.php:123 www/totp-setup.php:127
+msgid "Make new recovery codes"
+msgstr ""
+
+#: www/totp-setup.php:124
+msgid ""
+"Your old recovery codes will stop working. Type a code from your "
+"authenticator app, or a recovery code."
+msgstr ""
+
+#: www/totp-setup.php:129
+msgid "Turn off two-factor authentication"
+msgstr ""
+
+#: www/totp-setup.php:130
+msgid "Type a code from your authenticator app, or a recovery code."
+msgstr ""
+
+#: www/totp-setup.php:133
+msgid "Turn off"
+msgstr ""
+
+#: www/totp-setup.php:136
+msgid "Two-factor authentication is not available on this site yet."
+msgstr ""
+
+#: www/totp-setup.php:143
+msgid ""
+"Two-factor authentication is off. Turn it on, and each time you log in you "
+"will be asked for a code from an authenticator app on your phone or "
+"computer, as well as your password."
+msgstr ""
+
+#: www/totp-setup.php:145
+msgid "1. Add FreshPorts to your authenticator app"
+msgstr ""
+
+#: www/totp-setup.php:147
+msgid "Scan this QR code with your authenticator app:"
+msgstr ""
+
+#: www/totp-setup.php:149
+msgid "Or type this key into the app:"
+msgstr ""
+
+#: www/totp-setup.php:151
+msgid "Type this key into your authenticator app:"
+msgstr ""
+
+#: www/totp-setup.php:154
+#, php-format
+msgid "It is a time-based key: %d digits, every %d seconds."
+msgstr ""
+
+#: www/totp-setup.php:156
+msgid "2. Type the code your app shows"
+msgstr ""
+
+#: www/totp-setup.php:159
+msgid "Turn on"
+msgstr ""
+
+#: www/totp-setup.php:162
+#, fuzzy
+msgid "Back to your account settings"
+msgstr "我不知道您的账户处于什么状态。"
+
+#: www/vuxml.php:120
 #, php-format
 msgid "This page displays %s about FreeBSD Ports."
 msgstr "本页面显示有关 FreeBSD Ports 的 %s。"
 
-#: www/vuxml.php:65
+#: www/vuxml.php:120
 msgid "vulnerability information"
 msgstr "漏洞信息"
 
-#: www/vuxml.php:70
+#: www/vuxml.php:125
 #, php-format
 msgid "The VUXML data was last processed by FreshPorts on %s"
 msgstr "FreshPorts 最近一次处理 VuXML 数据是在 %s"
 
-#: www/vuxml.php:72
+#: www/vuxml.php:127
 msgid ""
 "We have no information on when we last processed VUXML. This should never "
 "happen."
 msgstr "我们没有关于上次处理 VuXML 时间的信息。这种情况本不应发生。"
 
-#: www/vuxml.php:76
+#: www/vuxml.php:131
 msgid "List all Vulnerabilities, by package"
 msgstr "按软件包列出所有漏洞"
 
-#: www/vuxml.php:80
+#: www/vuxml.php:135
 msgid "List all Vulnerabilities, by date"
 msgstr "按日期列出所有漏洞"
 
-#: www/vuxml.php:92
+#: www/vuxml.php:147
 msgid "These are the vulnerabilities relating to the commit you have selected:"
 msgstr "以下是与您所选提交相关的漏洞："
 
-#: www/vuxml.php:96 www/vuxml.php:222
+#: www/vuxml.php:151 www/vuxml.php:305
 msgid "VuXML ID"
 msgstr "VuXML ID"
 
-#: www/vuxml.php:169 www/vuxml.php:263
+#: www/vuxml.php:244 www/vuxml.php:353
 msgid "VuXML entries as processed by FreshPorts"
 msgstr "经 FreshPorts 处理的 VuXML 条目"
 
-#: www/vuxml.php:173
+#: www/vuxml.php:248
 msgid "vuln count<br>[blank means (1)]"
 msgstr "漏洞数量<br>（留空表示 (1)）"
 
-#: www/vuxml.php:174 www/vuxml.php:266
+#: www/vuxml.php:249 www/vuxml.php:356
 msgid "Port(s)"
 msgstr "Port"
 
-#: www/vuxml.php:203
+#: www/vuxml.php:278
 #, php-format
 msgid "Number of packages: %d"
 msgstr "软件包数量：%d"
 
-#: www/vuxml.php:204 www/vuxml.php:292
+#: www/vuxml.php:279 www/vuxml.php:382
 #, php-format
 msgid "Number of vulns: %d"
 msgstr "漏洞数量：%d"
 
-#: www/vuxml.php:231
+#: www/vuxml.php:314
 msgid "more detail"
 msgstr "更多详情"
 
-#: www/vuxml.php:255
+#: www/vuxml.php:345
 msgid "no vulnerabilities found.  it looks as if the data is missing."
 msgstr "未发现漏洞。看起来是数据缺失了。"
 
-#: www/vuxml.php:291
+#: www/vuxml.php:381
 #, php-format
 msgid "Number of vulns/ports: %d"
 msgstr "漏洞/Port 数量：%d"
 
-#: www/vuxml.php:293
+#: www/vuxml.php:383
 msgid "A date marked with <sup>*</sup> indicates an updated vuxml entry."
 msgstr "带有 <sup>*</sup> 标记的日期表示对应的 VuXML 条目已更新。"
 

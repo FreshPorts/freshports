@@ -34,10 +34,10 @@
               <INPUT TYPE="PASSWORD" NAME="Password1" VALUE="<?php if (IsSet($Password1)) echo htmlentities($Password1) ?>" size="20"></label><br><br>
               <label><?php echo _('New password again:'); ?><br>
               <INPUT TYPE="PASSWORD" NAME="Password2" VALUE="<?php if (IsSet($Password2)) echo htmlentities($Password2) ?>" size="20"></label>
-<?php if (IsSet($Customize) && !empty($TotpEnabled)) { ?>
+<?php if (IsSet($Customize) && !empty($SecondFactor)) { ?>
 <br><br>
-              <label><?php echo _('Authenticator code (needed to change your email address or password):'); ?><br>
-              <INPUT TYPE="text" NAME="totp_code" size="20" maxlength="24" autocomplete="one-time-code"></label>
+              <?php echo _('Needed to change your email address or password:'); ?><br>
+              <?php echo freshports_SecondFactorFields($db, intval($User->id), 'totp_code') . freshports_PasskeyScript(); ?>
 <?php } ?>
 <br>
 <br>
@@ -75,13 +75,17 @@
               <label><?php echo _('Email Address (required):'); ?><br>
               <INPUT type="email" SIZE="35" NAME="email" required VALUE="<?php if (IsSet($email)) echo htmlentities($email) ?>"></label>
 <?php
-	# two-factor authentication (#749), beside the password fields: offered
-	# when the site allows it, and always shown to a user who has it on, so
-	# they can turn it off.  totp-setup.php is a separate page because it
-	# has forms of its own.
+	# two-factor authentication (TOTP #749) and passkeys (#758), beside the
+	# password fields: each is offered when the site allows it, and always
+	# shown to a user who has it, so they can turn it off.  totp-setup.php and
+	# passkey-setup.php are separate pages because they have forms of their own.
 	if (IsSet($Customize) && (!empty($TotpEnabled) || (function_exists('freshports_TotpAvailable') && freshports_TotpAvailable()))) {
 		echo '<br><br>' . _('Two-factor authentication:') . ' <b>' . (!empty($TotpEnabled) ? _('on') : _('off')) . '</b><br>';
 		echo '<a href="/totp-setup.php">' . (!empty($TotpEnabled) ? _('Manage two-factor authentication') : _('Turn on two-factor authentication')) . '</a>';
+	}
+	if (IsSet($Customize) && (!empty($PasskeyCount) || (function_exists('freshports_PasskeyAvailable') && freshports_PasskeyAvailable()))) {
+		echo '<br><br>' . _('Passkeys:') . ' <b>' . intval($PasskeyCount ?? 0) . '</b><br>';
+		echo '<a href="/passkey-setup.php">' . (!empty($PasskeyCount) ? _('Manage passkeys') : _('Add a passkey')) . '</a>';
 	}
 ?>
 

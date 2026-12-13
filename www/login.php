@@ -13,7 +13,7 @@
    require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/constants.php');
 
    require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/user.php');
-   require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/totp.php');
+   require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/second-factor.php');
 
 
 if (IN_MAINTENANCE_MODE) {
@@ -84,11 +84,12 @@ if (IsSet($_REQUEST['LOGIN']) && IsSet($_REQUEST['UserID']) && IsSet($_REQUEST['
 	         echo "well, debug was on, so I would have taken you to '/'<br>\n";
 	         echo "Cookie = $Cookie<br>\n";
 	      } else {
-	         # A user with two-factor authentication on (#749) is not logged in
-	         # yet: the password was right, so they get a short-lived cookie
-	         # which lets them type their code at login-totp.php, and that page
-	         # logs them in.  See include/totp.php.
-	         if (freshports_TotpEnabled($db, intval($row['id']))) {
+	         # A user with two-factor authentication on (TOTP #749, or a
+	         # passkey #758) is not logged in yet: the password was right, so
+	         # they get a short-lived cookie which lets them give their second
+	         # factor at login-totp.php, and that page logs them in.  See
+	         # include/second-factor.php.
+	         if (freshports_SecondFactorRequired($db, intval($row['id']))) {
 	            freshports_TotpPendingCreate($db, intval($row['id']));
 	            header('Location: ' . TOTP_PENDING_PAGE);
 	            exit;

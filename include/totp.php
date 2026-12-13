@@ -22,12 +22,19 @@
 	# one-use codes, shown once, when TOTP is turned on.  Only their SHA-256
 	# hashes are stored.
 	#
-	# The QR code on the setup page needs the www/php-bacon-qr-code package
+	# Moving to a new authenticator app (a new phone) does not turn TOTP off:
+	# after a current code or a recovery code, a new secret is stored in
+	# user_totp.pending_secret and shown once.  The old secret keeps working
+	# until the user types a valid code for the new one; then the new one
+	# replaces it.  The recovery codes stay as they are.
+	#
+	# The QR code on the setup page needs the graphics/php-bacon-qr-code package
 	# (and devel/php-dasprid-enum, which it needs).  Without them, the page
 	# shows the secret as text, which every authenticator app accepts.
 	#
 	# Tables: user_totp, user_totp_recovery, user_login_pending, from
-	# database-schema/updates-2026-12-12-user-totp.ddl.
+	# database-schema/updates-2026-12-12-user-totp.ddl, and the pending_*
+	# columns of user_totp, from updates-2026-12-13-user-totp-move.ddl.
 	#
 	# The functions which do not touch the database are tested by
 	# testing/totp-test.php.
@@ -43,6 +50,7 @@ const TOTP_PENDING_SECONDS   = 5 * 60;
 const TOTP_PENDING_COOKIE    = 'fp_totp_pending';
 const TOTP_PENDING_PAGE      = '/login-totp.php';
 const TOTP_RECOVERY_COUNT    = 10;
+const TOTP_MOVE_SECONDS      = 10 * 60;  # how long a new secret for a move waits for its first code
 const TOTP_BASE32_ALPHABET   = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
 # the result of freshports_TotpCheck()
@@ -51,6 +59,7 @@ const TOTP_CHECK_RECOVERY    = 'recovery';  # a recovery code was used
 const TOTP_CHECK_WRONG       = 'wrong';
 const TOTP_CHECK_LOCKED      = 'locked';    # too many wrong codes; try later
 const TOTP_CHECK_NOT_ENABLED = 'not-enabled';
+const TOTP_CHECK_EXPIRED     = 'expired';   # no move waiting, or it waited too long
 
 #
 # Is setting up TOTP offered on this site?  TOTP_ENABLED in
@@ -213,7 +222,7 @@ function freshports_TotpRecoveryHash(string $Input) : string {
 
 
 ##########################################################################
-# QR code, from the www/php-bacon-qr-code package
+# QR code, from the graphics/php-bacon-qr-code package
 ##########################################################################
 
 if (!defined('TOTP_BACON_QR_CODE_DIR')) {
@@ -418,6 +427,9 @@ function freshports_TotpCheckMessage(string $Result) : string {
 		case TOTP_CHECK_NOT_ENABLED:
 			return _('Two-factor authentication is not turned on for this account.');
 
+		case TOTP_CHECK_EXPIRED:
+			return _('That new key has expired, or was never made. Please start the move again. Your old authenticator app still works.');
+
 		default:
 			return _('That code is not correct. Codes change every 30 seconds, and each one can be used only once.');
 	}
@@ -474,6 +486,80 @@ function freshports_TotpReplaceRecoveryCodes($db, int $UserID) : array {
 	}
 
 	return $Codes;
+}
+
+#
+# Start moving TOTP to a new authenticator app.  The caller must already have
+# checked a current code or a recovery code with freshports_TotpCheck().
+# Returns the new secret, to be shown once, or null if TOTP is not on.
+#
+# A move started less than TOTP_MOVE_SECONDS ago keeps its secret and its
+# start time, so a user who scanned the QR code and then typed a wrong code
+# can start again without scanning again, but cannot keep a secret alive
+# for ever.
+#
+function freshports_TotpStartMove($db, int $UserID) : ?string {
+	$sql = 'UPDATE user_totp
+	           SET pending_secret  = CASE WHEN pending_created > now() - make_interval(secs => $3) THEN pending_secret  ELSE $2    END,
+	               pending_created = CASE WHEN pending_created > now() - make_interval(secs => $3) THEN pending_created ELSE now() END
+	         WHERE user_id = $1
+	           AND enabled
+	     RETURNING pending_secret';
+	$result = pg_query_params($db, $sql, array($UserID, freshports_TotpNewSecret(), TOTP_MOVE_SECONDS));
+	if (!$result) {
+		syslog(LOG_ERR, __FILE__ . '::' . __LINE__ . ': ' . pg_last_error($db));
+		die('something terrible has happened');
+	}
+
+	return pg_num_rows($result) ? pg_fetch_result($result, 0, 0) : null;
+}
+
+#
+# Finish a move: $Input must be a valid code for the pending secret.  Then
+# the pending secret replaces the old one, in one statement which also
+# checks the move has not expired.  Returns a TOTP_CHECK_* value.  Wrong
+# codes count towards the lockout, as everywhere else.
+#
+function freshports_TotpConfirmMove($db, int $UserID, string $Input) : string {
+	$Row = freshports_TotpFetch($db, $UserID);
+	if ($Row === null || $Row['enabled'] !== 't') {
+		return TOTP_CHECK_NOT_ENABLED;
+	}
+
+	if (freshports_TotpLocked($Row)) {
+		return TOTP_CHECK_LOCKED;
+	}
+
+	if ($Row['pending_secret'] === null) {
+		return TOTP_CHECK_EXPIRED;
+	}
+
+	$Step = freshports_TotpMatchStep($Row['pending_secret'], $Input);
+	if ($Step === null) {
+		freshports_TotpRecordFailure($db, $UserID);
+		return TOTP_CHECK_WRONG;
+	}
+
+	# last_step never goes backwards: a code already used, from either app, stays used
+	$sql = 'UPDATE user_totp
+	           SET secret          = pending_secret,
+	               pending_secret  = NULL,
+	               pending_created = NULL,
+	               last_step       = GREATEST(last_step, $2),
+	               failed_attempts = 0,
+	               last_failure    = NULL
+	         WHERE user_id = $1
+	           AND enabled
+	           AND pending_secret = $3
+	           AND pending_created > now() - make_interval(secs => $4)';
+	$result = pg_query_params($db, $sql, array($UserID, $Step, $Row['pending_secret'], TOTP_MOVE_SECONDS));
+	if (!$result || pg_affected_rows($result) !== 1) {
+		return TOTP_CHECK_EXPIRED;
+	}
+
+	syslog(LOG_NOTICE, 'TOTP: moved to a new authenticator for user id ' . $UserID . ' from ' . ($_SERVER['REMOTE_ADDR'] ?? ''));
+
+	return TOTP_CHECK_OK;
 }
 
 # how many recovery codes the user has left

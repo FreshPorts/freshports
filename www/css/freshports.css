@@ -349,6 +349,12 @@ table.maincontent td.textcontent {
   padding-bottom: 2em;
 }
 
+/* totp-setup.php: the Status section is a two-line list; the 2em above
+   leaves too large a gap before the next banner */
+table.maincontent td.textcontent.totp-status {
+  padding-bottom: 0.5em;
+}
+
 table.cellpadding0 td, table.cellpadding0 th {
   padding: 0px;
 }

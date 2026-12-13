@@ -950,6 +950,27 @@ class port_display {
 		return $title;
 	}
 
+	#
+	# How many days ago a package repo was last built, if that is more than
+	# PACKAGES_STALE_REPO_DAYS, otherwise 0.  $repo_date is as PortPackages()
+	# returns it, e.g. '2025-09-23 22:00', in UTC like every pop-up time.
+	# Empty (repo not found) or unreadable dates are not stale - re #751.
+	#
+	function packageRepoStaleDays($repo_date) {
+		if (!defined('PACKAGES_STALE_REPO_DAYS') || PACKAGES_STALE_REPO_DAYS <= 0 || empty($repo_date)) {
+			return 0;
+		}
+
+		$built = strtotime($repo_date . ' UTC');
+		if ($built === false) {
+			return 0;
+		}
+
+		$days = intdiv(time() - $built, 86400);
+
+		return $days > PACKAGES_STALE_REPO_DAYS ? $days : 0;
+	}
+
 	function Display() {
 		#
 		# this function gets called three times for each port
@@ -1661,6 +1682,10 @@ class port_display {
 
 							$packages_array[$package_name][$abi_prefix . ':quarterly'][$arch]['title'] = $this->packageToolTipText($package_line['last_checked_quarterly'], $package_line['repo_date_quarterly'], $package_line['processed_date_quarterly']);
 							$packages_array[$package_name][$abi_prefix . ':quarterly'][$arch]['class'] = 'class="version ' . ($package_version_quarterly == '-' ? 'noversion' : '');
+
+							# a repo pkg.freebsd.org still has but no longer builds (#751)
+							$packages_array[$package_name][$abi_prefix . ':latest']   [$arch]['stale_days'] = $this->packageRepoStaleDays($package_line['repo_date_latest']);
+							$packages_array[$package_name][$abi_prefix . ':quarterly'][$arch]['stale_days'] = $this->packageRepoStaleDays($package_line['repo_date_quarterly']);
 						}
 
 					}
@@ -1722,7 +1747,8 @@ class port_display {
 							#
 							$ABI_parts = explode(':', $ABI);
 							$major     = $ABI_parts[1] ?? '';
-							switch ($packages->ReleaseStatus($ABI)) {
+							$ReleaseStatus = $packages->ReleaseStatus($ABI);
+							switch ($ReleaseStatus) {
 								case 'current':
 									$HTML .= '<tr class="abi-current">';
 									$HTML .= '<td>' . $ABI . ' <span class="abi-label abi-label-current" title="'
@@ -1743,15 +1769,43 @@ class port_display {
 							}
 
 							foreach ($archs as $arch) {
+								$StaleDays = 0;
 								if (isset($ABI_q_l[$arch]['version'])) {
-									$version = $ABI_q_l[$arch]['version'];
-									$title   = $ABI_q_l[$arch]['title'];
+									$version   = $ABI_q_l[$arch]['version'];
+									$title     = $ABI_q_l[$arch]['title'];
+									$StaleDays = $ABI_q_l[$arch]['stale_days'];
 								} else {
 									$version = 'n/a';
 									$title = 'n/a';
 								}
-								$HTML .= '<td tabindex="-1" class="version ' . ($version == '-' ? 'noversion' : '') . '" data-title="' . $title . '">';
-								$HTML .= $version;
+
+								#
+								# A repo pkg.freebsd.org still has but has not rebuilt for
+								# PACKAGES_STALE_REPO_DAYS (#751), e.g. FreeBSD:14:armv7:
+								# its version is dimmed and followed by the word "stale",
+								# and the pop-up says how long ago it was built.  Not on
+								# an EOL row, which already says why, and not on "-",
+								# which already means there is no package.
+								#
+								$classes = 'version';
+								$label   = '';
+								if ($version == '-') {
+									$classes .= ' noversion';
+								} elseif ($StaleDays > 0 && $ReleaseStatus != 'eol') {
+									$classes .= ' stale';
+									// TRANSLATORS: a short label after a package version, meaning its repo is no longer rebuilt
+									$label    =' <span class="abi-label abi-label-stale">' . _('stale') . '</span>';
+								}
+								if ($StaleDays > 0) {
+									$title = sprintf(_('This repo has not been rebuilt for %d days.'), $StaleDays) . "\n" . $title;
+								}
+
+								$HTML .= '<td tabindex="-1" class="' . $classes . '" data-title="' . $title . '">';
+								if ($label == '') {
+									$HTML .= $version;
+								} else {
+									$HTML .= '<span class="pkg-version">' . $version . '</span>' . $label;
+								}
 								$HTML .= '</td>';
 							}
 							$HTML .= '</tr>';

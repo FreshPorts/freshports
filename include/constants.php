@@ -298,6 +298,13 @@ if (!defined('SVN_COMMITS_LINK_TO_GIT')) define('SVN_COMMITS_LINK_TO_GIT', true)
 # see https://github.com/FreshPorts/freshports/issues/103
 if (!defined('CONFLICTS_LINK_TO_PORTS')) define('CONFLICTS_LINK_TO_PORTS', true);
 
+# On a port page, a package version in the Packages table is marked "stale"
+# when its repo on pkg.freebsd.org was last built more than this many days
+# ago, e.g. FreeBSD:14:armv7, last built in September 2025 but still there.
+# 0 turns the marking off.
+# see https://github.com/FreshPorts/freshports/issues/751
+if (!defined('PACKAGES_STALE_REPO_DAYS')) define('PACKAGES_STALE_REPO_DAYS', 90);
+
 define('HTML_DOCTYPE', '<!DOCTYPE html>');
 
 define('ICON_SEPARATOR', ' &#166; ');

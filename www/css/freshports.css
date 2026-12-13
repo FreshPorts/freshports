@@ -1096,6 +1096,22 @@ table.packages {
   opacity: 0.55;
 }
 
+/*
+  A version from a repo that pkg.freebsd.org still has but has not rebuilt for
+  PACKAGES_STALE_REPO_DAYS (#751), e.g. FreeBSD:14:armv7: the version is dimmed
+  and followed by a grey "stale" label.  Grey keeps it apart from CURRENT
+  (blue) and EOL (orange) without relying on colour, and white on #5c5c5c has
+  a contrast ratio of about 6.7:1.  Only the version is dimmed, not the cell,
+  so the pop-up stays readable.
+*/
+.packages .abi-label-stale {
+  background-color: #5c5c5c;
+}
+
+.packages td.version.stale .pkg-version {
+  opacity: 0.55;
+}
+
 
 /*
   from https://www.w3schools.com/css/css_tooltip.asp

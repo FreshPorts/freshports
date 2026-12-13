@@ -11,7 +11,7 @@
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/databaselogin.php');
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/getvalues.php');
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/htmlify.php');
-	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/totp.php');
+	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/second-factor.php');
 
 	if (IN_MAINTENANCE_MODE) {
                 header('Location: /' . MAINTENANCE_PAGE, TRUE, 307);
@@ -42,7 +42,7 @@ if (empty($User->id)) {
 	exit;  /* Make sure that code below does not get executed when we redirect. */
 }
 
-$TotpEnabled = freshports_TotpEnabled($db, intval($User->id));
+$SecondFactor = freshports_SecondFactorRequired($db, intval($User->id));
 
 if ($submit) {
     #phpinfo();
@@ -53,16 +53,12 @@ if ($submit) {
 
 	$confirmation = $_POST['confirmation'] ?? '';
 
-	# with two-factor authentication on (#749), deleting also needs a current code
-	$TotpOK = true;
-	if ($TotpEnabled) {
-		$TotpCode   = trim((string) ($_POST['totp_code'] ?? ''));
-		$TotpResult = $TotpCode === '' ? TOTP_CHECK_WRONG : freshports_TotpCheck($db, intval($User->id), $TotpCode);
-		$TotpOK     = $TotpResult === TOTP_CHECK_OK || $TotpResult === TOTP_CHECK_RECOVERY;
-	}
+	# with two-factor authentication on (TOTP #749 or a passkey #758),
+	# deleting also needs a second factor
+	$SecondFactorResult = $SecondFactor ? freshports_SecondFactorCheckPost($db, intval($User->id), 'totp_code') : TOTP_CHECK_OK;
 
-	if (!$TotpOK) {
-		$errors = htmlspecialchars(freshports_TotpCheckMessage($TotpResult));
+	if (!freshports_SecondFactorOK($SecondFactorResult)) {
+		$errors = htmlspecialchars(freshports_SecondFactorMessage($SecondFactorResult));
 	} elseif ($confirmation ==  $User->name) {
 		$result = pg_exec($db, "BEGIN");
         
@@ -166,9 +162,9 @@ require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/getvalues.php');
             <td class="vtop">
                <p><?php printf(_('The account name is: %s'), htmlentities($User->name)); ?><p>
                <?php echo _('User Name:'); ?> <INPUT SIZE="15" NAME="confirmation" VALUE="">
-<?php if ($TotpEnabled) { ?>
+<?php if ($SecondFactor) { ?>
                <br><br>
-               <label><?php echo _('Authenticator code:'); ?> <INPUT TYPE="text" NAME="totp_code" size="20" maxlength="24" autocomplete="one-time-code"></label>
+               <?php echo freshports_SecondFactorFields($db, intval($User->id), 'totp_code') . freshports_PasskeyScript(); ?>
 <?php } ?>
             </td>
         </tr>

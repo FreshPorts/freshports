@@ -84,7 +84,7 @@ define('LOGIN_TO_VIEW_VUXML',  true);
 # Defaults to false.  This controls only whether users can turn it on: a user
 # who already has it on is always asked for a code at login, and can still
 # turn it off.  Needs the tables from updates-2026-12-12-user-totp.ddl.
-# The QR code needs the www/php-bacon-qr-code package; without it, users
+# The QR code needs the graphics/php-bacon-qr-code package; without it, users
 # type the key into their app instead.
 #define('TOTP_ENABLED', true);
 # the name authenticator apps show for this site; defaults to FreshPorts
@@ -92,6 +92,21 @@ define('LOGIN_TO_VIEW_VUXML',  true);
 # only if the packages are installed somewhere else
 #define('TOTP_BACON_QR_CODE_DIR', '/usr/local/share/pear/BaconQrCode/');
 #define('TOTP_DASPRID_ENUM_DIR',  '/usr/local/share/pear/DASPRiD/Enum/');
+
+# Offer passkeys (security keys, Touch ID, Windows Hello, password managers)
+# as a second factor on customize.php - see include/passkey.php and
+# https://github.com/FreshPorts/freshports/issues/758
+# Defaults to false.  As with TOTP, this controls only whether users can add
+# one: a user who has one is always asked for it at login, and can still
+# remove it.  Needs the tables from updates-2026-12-13-user-passkey.ddl and
+# the security/php-lbuchs-webauthn package.  The name passkeys show for this
+# site is TOTP_ISSUER.
+#define('PASSKEY_ENABLED', true);
+# the relying party ID; defaults to the host name in the request.  A passkey
+# works only on the host name it was added on.
+#define('PASSKEY_RP_ID', 'dev.freshports.org');
+# only if the package is installed somewhere else
+#define('PASSKEY_WEBAUTHN_DIR', '/usr/local/share/pear/lbuchs/WebAuthn/');
 
 # On a 404 for category/port, suggest ports the user might have meant.
 # Defaults to true. See https://github.com/FreshPorts/freshports/issues/614

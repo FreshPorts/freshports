@@ -20,7 +20,10 @@
 	#
 	# Recovery codes are for a user who has lost their authenticator: ten
 	# one-use codes, shown once, when TOTP is turned on.  Only their SHA-256
-	# hashes are stored.
+	# hashes are stored.  There is one set per user, shared with passkeys
+	# (#758, include/passkey.php): a user who already has codes from adding a
+	# passkey keeps them when they turn TOTP on, and turning TOTP off keeps them
+	# while the user still has a passkey.
 	#
 	# Moving to a new authenticator app (a new phone) does not turn TOTP off:
 	# after a current code or a recovery code, a new secret is stored in
@@ -35,6 +38,8 @@
 	# Tables: user_totp, user_totp_recovery, user_login_pending, from
 	# database-schema/updates-2026-12-12-user-totp.ddl, and the pending_*
 	# columns of user_totp, from updates-2026-12-13-user-totp-move.ddl.
+	# freshports_TotpDisable() also reads user_passkey, from
+	# updates-2026-12-13-user-passkey.ddl.
 	#
 	# The functions which do not touch the database are tested by
 	# testing/totp-test.php.
@@ -438,7 +443,8 @@ function freshports_TotpCheckMessage(string $Result) : string {
 #
 # Turn TOTP on: $Input must be a valid code for the secret waiting to be
 # confirmed.  Returns the new recovery codes, to be shown once, or a
-# TOTP_CHECK_* value which says why not.
+# TOTP_CHECK_* value which says why not.  The array is empty when the user
+# already has unused recovery codes (from a passkey, #758): those stay.
 #
 function freshports_TotpConfirmSetup($db, int $UserID, string $Input) : array|string {
 	$Row = freshports_TotpFetch($db, $UserID);
@@ -461,7 +467,7 @@ function freshports_TotpConfirmSetup($db, int $UserID, string $Input) : array|st
 		pg_query($db, 'ROLLBACK');
 		return TOTP_CHECK_WRONG;
 	}
-	$Codes = freshports_TotpReplaceRecoveryCodes($db, $UserID);
+	$Codes = freshports_TotpRecoveryRemaining($db, $UserID) > 0 ? array() : freshports_TotpReplaceRecoveryCodes($db, $UserID);
 	pg_query($db, 'COMMIT');
 
 	syslog(LOG_NOTICE, 'TOTP: turned on for user id ' . $UserID . ' from ' . ($_SERVER['REMOTE_ADDR'] ?? ''));
@@ -569,10 +575,12 @@ function freshports_TotpRecoveryRemaining($db, int $UserID) : int {
 	return $result ? intval(pg_fetch_result($result, 0, 0)) : 0;
 }
 
-# turn TOTP off: the secret and recovery codes are deleted
+# turn TOTP off: the secret is deleted, and the recovery codes too unless the user has a passkey (#758)
 function freshports_TotpDisable($db, int $UserID) : void {
 	pg_query($db, 'BEGIN');
-	pg_query_params($db, 'DELETE FROM user_totp_recovery WHERE user_id = $1', array($UserID));
+	pg_query_params($db, 'DELETE FROM user_totp_recovery
+	                       WHERE user_id = $1
+	                         AND NOT EXISTS (SELECT 1 FROM user_passkey WHERE user_id = $1)', array($UserID));
 	pg_query_params($db, 'DELETE FROM user_totp          WHERE user_id = $1', array($UserID));
 	pg_query($db, 'COMMIT');
 

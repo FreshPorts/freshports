@@ -12,7 +12,7 @@
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/getvalues.php');
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/htmlify.php');
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/page_options.php'); # needed to validate page_size
-	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/totp.php');
+	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/second-factor.php');
 	
 	if (IN_MAINTENANCE_MODE) {
                 header('Location: /' . MAINTENANCE_PAGE, TRUE, 307);
@@ -41,8 +41,12 @@ if (empty($visitor) || empty($User->id)) {
 	exit;  /* Make sure that code below does not get executed when we redirect. */
 }
 
-# include/new-user.php shows a code field when this is true
-$TotpEnabled = freshports_TotpEnabled($db, intval($User->id));
+# include/new-user.php shows the TOTP status from $TotpEnabled and the
+# passkey count from $PasskeyCount, and asks for a second factor (a code or
+# a passkey) when $SecondFactor is true
+$TotpEnabled  = freshports_TotpEnabled($db, intval($User->id));
+$PasskeyCount = freshports_PasskeyCount($db, intval($User->id));
+$SecondFactor = $TotpEnabled || $PasskeyCount > 0;
 
 if (IsSet($submit)) {
 	$Debug = 0;
@@ -109,16 +113,15 @@ if (IsSet($submit)) {
 		}
 	}
 
-	# With two-factor authentication on (#749), changing the email address or
-	# the password also needs a current code: someone with only the login
-	# cookie, or only the password, must not be able to take the account.
-	if ($OK && $TotpEnabled && ($User->email != $email || $Password1 != '')) {
-		$TotpCode = trim((string) ($_POST['totp_code'] ?? ''));
-		# an empty field is a forgotten field, not a wrong guess: don't count it
-		$TotpResult = $TotpCode === '' ? TOTP_CHECK_WRONG : freshports_TotpCheck($db, intval($User->id), $TotpCode);
-		if ($TotpResult !== TOTP_CHECK_OK && $TotpResult !== TOTP_CHECK_RECOVERY) {
-			$errors .= _('To change your email address or password, type a code from your authenticator app.') . ' '
-			         . htmlspecialchars(freshports_TotpCheckMessage($TotpResult)) . '<br>';
+	# With two-factor authentication on (TOTP #749 or a passkey #758),
+	# changing the email address or the password also needs a second factor:
+	# someone with only the login cookie, or only the password, must not be
+	# able to take the account.
+	if ($OK && $SecondFactor && ($User->email != $email || $Password1 != '')) {
+		$SecondFactorResult = freshports_SecondFactorCheckPost($db, intval($User->id), 'totp_code');
+		if (!freshports_SecondFactorOK($SecondFactorResult)) {
+			$errors .= _('To change your email address or password, use your passkey or type a code.') . ' '
+			         . htmlspecialchars(freshports_SecondFactorMessage($SecondFactorResult)) . '<br>';
 			$OK = 0;
 		}
 	}

@@ -10,9 +10,22 @@
 	# app and types the code the app shows.  Only a valid code turns TOTP on;
 	# the page then shows the recovery codes, once.
 	#
+	# A user who already has passkeys (#758) must first prove a second factor
+	# (action unlock: a passkey or a recovery code) before the page shows the
+	# key, and turning TOTP on uses that proof up: see
+	# freshports_SecondFactorUnlock() in include/second-factor.php.  Without
+	# that, someone with only the login cookie could turn TOTP on with their
+	# own app, and use it for the changes which need a second factor.
+	#
 	# Turning it off, making new recovery codes, or moving to a new
-	# authenticator app needs a current code (or a recovery code), so someone
-	# who has only the login cookie cannot do it.
+	# authenticator app needs a current code (or a recovery code, or a passkey
+	# if the user has one, #758), so someone who has only the login cookie
+	# cannot do it.
+	#
+	# Recovery codes are shared with passkeys (include/second-factor.php): a
+	# user who already has codes from adding a passkey keeps them when they
+	# turn TOTP on, and keeps them when they turn TOTP off while they still
+	# have a passkey.
 	#
 	# Moving to a new app: after that code, the page shows a new secret, once.
 	# It replaces the old one only when the user types a valid code from the
@@ -31,7 +44,7 @@
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/freshports.php');
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/databaselogin.php');
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/getvalues.php');
-	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/totp.php');
+	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/second-factor.php');
 
 	if (IN_MAINTENANCE_MODE) {
 		header('Location: /' . MAINTENANCE_PAGE, TRUE, 307);
@@ -74,11 +87,29 @@
 	}
 
 	switch ($Action) {
+		case 'unlock':
+			$Result = freshports_SecondFactorCheckPost($db, $UserID, 'code');
+			if (freshports_SecondFactorOK($Result)) {
+				freshports_SecondFactorUnlock($db, $UserID);
+				$Notice = _('Thank you. You can now turn on two-factor authentication, within 10 minutes.');
+			} else {
+				$Error = freshports_SecondFactorMessage($Result);
+			}
+			break;
+
 		case 'confirm':
-			$Result = freshports_TotpConfirmSetup($db, $UserID, $Code);
-			if (is_array($Result)) {
-				$NewCodes = $Result;
+			$Result = freshports_SecondFactorUnlocked($db, $UserID) ? freshports_TotpConfirmSetup($db, $UserID, $Code) : null;
+			if ($Result === null) {
+				$Error = _('Please prove it is you first, then turn on two-factor authentication within 10 minutes.');
+			} elseif (is_array($Result)) {
+				freshports_SecondFactorUnlockUsed($db, $UserID);
 				$Notice   = _('Two-factor authentication is now on. From now on, you will be asked for a code each time you log in.');
+				if ($Result) {
+					$NewCodes = $Result;
+				} else {
+					# codes made when they added a passkey: those stay
+					$Notice  .= ' ' . _('Your recovery codes have not changed.');
+				}
 			} else {
 				$Error = freshports_TotpCheckMessage($Result);
 			}
@@ -96,11 +127,15 @@
 		case 'move-start':
 		case 'regenerate':
 		case 'disable':
-			$Result = freshports_TotpCheck($db, $UserID, $Code);
-			if ($Result === TOTP_CHECK_OK || $Result === TOTP_CHECK_RECOVERY) {
+			$Result = freshports_SecondFactorCheckPost($db, $UserID, 'code');
+			if (!freshports_TotpEnabled($db, $UserID)) {
+				$Error = freshports_TotpCheckMessage(TOTP_CHECK_NOT_ENABLED);
+			} elseif (freshports_SecondFactorOK($Result)) {
 				if ($Action === 'disable') {
 					freshports_TotpDisable($db, $UserID);
-					$Notice = _('Two-factor authentication is now off. You can remove FreshPorts from your authenticator app.');
+					$Notice = freshports_PasskeyCount($db, $UserID) > 0
+					        ? _('Your authenticator app is no longer used. You can remove FreshPorts from it. Your passkeys and recovery codes still work.')
+					        : _('Two-factor authentication is now off. You can remove FreshPorts from your authenticator app.');
 				} elseif ($Action === 'move-start') {
 					$MoveSecret = freshports_TotpStartMove($db, $UserID);
 				} else {
@@ -108,12 +143,13 @@
 					$Notice   = _('Your old recovery codes no longer work. Here are your new ones.');
 				}
 			} else {
-				$Error = freshports_TotpCheckMessage($Result);
+				$Error = freshports_SecondFactorMessage($Result);
 			}
 			break;
 	}
 
-	$Enabled = freshports_TotpEnabled($db, $UserID);
+	$Enabled  = freshports_TotpEnabled($db, $UserID);
+	$Passkeys = freshports_PasskeyCount($db, $UserID);
 
 	# the secret is on this page: never keep a copy anywhere
 	header('Cache-Control: no-store');
@@ -158,6 +194,12 @@ if ($NewCodes !== null) {
 
 $Field = '<label>' . _('Code:') . ' <input type="text" name="code" size="20" maxlength="24" autocomplete="one-time-code" required></label>';
 
+# for the forms which need proof: a code, a recovery code, or a passkey (#758)
+$Prove = $Passkeys > 0
+       ? _('Type a code from your authenticator app or a recovery code, or use a passkey.')
+       : _('Type a code from your authenticator app, or a recovery code.');
+$ProveFields = freshports_SecondFactorFields($db, $UserID, 'code');
+
 if ($Enabled && $MoveSecret !== null) {
 	freshports_TotpSection(_('Move to a new authenticator app'));
 	echo '<p>' . sprintf(_('Your old app keeps working until you finish this, within %d minutes.'), intdiv(TOTP_MOVE_SECONDS, 60)) . '</p>';
@@ -179,28 +221,41 @@ if ($Enabled && $MoveSecret !== null) {
 	echo '<ul>';
 	echo '<li>' . _('Two-factor authentication is on for this account.') . '</li>';
 	echo '<li>' . sprintf(ngettext('You have %d recovery code left.', 'You have %d recovery codes left.', $Remaining), $Remaining) . '</li>';
+	if ($Passkeys > 0) {
+		echo '<li>' . sprintf(ngettext('You also have %d passkey.', 'You also have %d passkeys.', $Passkeys), $Passkeys) . ' <a href="/passkey-setup.php">' . _('Manage passkeys') . '</a></li>';
+	}
 	echo '</ul>';
 
 	freshports_TotpSection(_('Move to a new authenticator app'));
-	echo '<p>' . _('For a new phone, or another app. Two-factor authentication stays on, and your recovery codes do not change. Type a code from your current authenticator app, or a recovery code if you no longer have it.') . '</p>';
+	echo '<p>' . _('For a new phone, or another app. Two-factor authentication stays on, and your recovery codes do not change.') . ' ' . $Prove . '</p>';
 	echo '<form action="/totp-setup.php" method="POST">' . freshports_CsrfField()
 	   . '<input type="hidden" name="action" value="move-start">'
-	   . $Field . ' <input type="submit" value="' . _('Show a new key') . '"></form>';
+	   . $ProveFields . ' <input type="submit" value="' . _('Show a new key') . '"></form>';
 
 	freshports_TotpSection(_('Make new recovery codes'));
-	echo '<p>' . _('Your old recovery codes will stop working. Type a code from your authenticator app, or a recovery code.') . '</p>';
+	echo '<p>' . _('Your old recovery codes will stop working.') . ' ' . $Prove . '</p>';
 	echo '<form action="/totp-setup.php" method="POST">' . freshports_CsrfField()
 	   . '<input type="hidden" name="action" value="regenerate">'
-	   . $Field . ' <input type="submit" value="' . _('Make new recovery codes') . '"></form>';
+	   . $ProveFields . ' <input type="submit" value="' . _('Make new recovery codes') . '"></form>';
 
 	freshports_TotpSection(_('Turn off two-factor authentication'));
-	echo '<p>' . _('Type a code from your authenticator app, or a recovery code.') . '</p>';
+	if ($Passkeys > 0) {
+		echo '<p>' . _('You will still be asked for a passkey when you log in, and your recovery codes keep working.') . '</p>';
+	}
+	echo '<p>' . $Prove . '</p>';
 	echo '<form action="/totp-setup.php" method="POST">' . freshports_CsrfField()
 	   . '<input type="hidden" name="action" value="disable">'
-	   . $Field . ' <input type="submit" value="' . _('Turn off') . '"></form>';
+	   . $ProveFields . ' <input type="submit" value="' . _('Turn off') . '"></form>';
+	echo freshports_PasskeyScript();
 
 } elseif (!freshports_TotpAvailable()) {
 	echo '<p>' . _('Two-factor authentication is not available on this site yet.') . '</p>';
+
+} elseif (!freshports_SecondFactorUnlocked($db, $UserID)) {
+	# the user has passkeys: no key is shown until they prove one, or a recovery code
+	freshports_TotpSection(_('Turn on two-factor authentication'));
+	echo freshports_SecondFactorUnlockForm($db, $UserID, '/totp-setup.php', 'code');
+	echo freshports_PasskeyScript();
 
 } else {
 	$Secret = freshports_TotpStartSetup($db, $UserID);

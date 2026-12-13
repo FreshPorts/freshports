@@ -455,12 +455,12 @@ msgstr "EOL"
 #. TRANSLATORS: a short label after a package version, meaning its repo is no longer rebuilt
 #: classes/port-display.php:1797
 msgid "stale"
-msgstr ""
+msgstr "устарел"
 
 #: classes/port-display.php:1800
-#, fuzzy, php-format
+#, php-format
 msgid "This repo has not been rebuilt for %d days."
-msgstr "Этот порт был удалён."
+msgstr "Этот репозиторий не пересобирался %d дн."
 
 #: classes/port-display.php:1873
 msgid "No package information for this port in our database"
@@ -565,25 +565,25 @@ msgstr "У этого порта нет основного сайта."
 
 #: classes/port-display.php:2111
 msgid "Only with non-default options:"
-msgstr ""
+msgstr "Только с параметрами не по умолчанию:"
 
 #: classes/port-display.php:2117
-#, fuzzy, php-format
+#, php-format
 msgid "Expand this list of %d port"
 msgid_plural "Expand this list of %d ports"
-msgstr[0] "Развернуть этот список из %d удалённого порта"
-msgstr[1] "Развернуть этот список из %d удалённых портов"
-msgstr[2] "Развернуть этот список из %d удалённых портов"
+msgstr[0] "Развернуть список (%d порт)"
+msgstr[1] "Развернуть список (%d порта)"
+msgstr[2] "Развернуть список (%d портов)"
 
 #: classes/port-display.php:2127
 #, php-format
 msgid "%s off"
-msgstr ""
+msgstr "%s: выкл."
 
 #: classes/port-display.php:2127
 #, php-format
 msgid "%s on"
-msgstr ""
+msgstr "%s: вкл."
 
 #: classes/port-display.php:2153
 msgid "Build"
@@ -1724,6 +1724,8 @@ msgstr "Новый пароль ещё раз:"
 #: include/new-user.php:39
 msgid "Authenticator code (needed to change your email address or password):"
 msgstr ""
+"Код из приложения-аутентификатора (для смены адреса электронной почты или "
+"пароля):"
 
 #: include/new-user.php:44
 msgid "Number of Days to show in side-bar:"
@@ -1743,23 +1745,23 @@ msgstr "Адрес электронной почты (обязательно):"
 
 #: include/new-user.php:83
 msgid "Two-factor authentication:"
-msgstr ""
+msgstr "Двухфакторная аутентификация:"
 
 #: include/new-user.php:83
 msgid "off"
-msgstr ""
+msgstr "выкл."
 
 #: include/new-user.php:83
 msgid "on"
-msgstr ""
+msgstr "вкл."
 
 #: include/new-user.php:84
 msgid "Manage two-factor authentication"
-msgstr ""
+msgstr "Настроить двухфакторную аутентификацию"
 
 #: include/new-user.php:84 www/totp-setup.php:208
 msgid "Turn on two-factor authentication"
-msgstr ""
+msgstr "Включить двухфакторную аутентификацию"
 
 #: include/new-user.php:101
 msgid "CAPTCHA:"
@@ -1889,11 +1891,11 @@ msgstr "Содержимое генерируется каждые 3 минут�
 #: include/totp.php:425
 #, php-format
 msgid "Too many wrong codes. Please wait %d minutes and try again."
-msgstr ""
+msgstr "Слишком много неверных кодов. Подождите %d мин. и попробуйте снова."
 
 #: include/totp.php:428
 msgid "Two-factor authentication is not turned on for this account."
-msgstr ""
+msgstr "Для этой учётной записи двухфакторная аутентификация не включена."
 
 #: include/totp.php:431
 msgid ""
@@ -1906,6 +1908,8 @@ msgid ""
 "That code is not correct. Codes change every 30 seconds, and each one can be "
 "used only once."
 msgstr ""
+"Неверный код. Коды меняются каждые 30 секунд. Каждый код можно использовать "
+"только один раз."
 
 #: include/watch-lists.php:23 www/report-package-notifications.php:41
 msgid "Select a watch list"
@@ -3221,6 +3225,8 @@ msgid ""
 "To change your email address or password, type a code from your "
 "authenticator app."
 msgstr ""
+"Чтобы изменить адрес электронной почты или пароль, введите код из приложения-"
+"аутентификатора."
 
 #: www/customize.php:185
 msgid "Customize User Account"
@@ -3345,7 +3351,7 @@ msgstr "Имя пользователя:"
 
 #: www/delete-account.php:171
 msgid "Authenticator code:"
-msgstr ""
+msgstr "Код из приложения-аутентификатора:"
 
 #: www/delete-account.php:178
 msgid "There is no undo for this"
@@ -5154,9 +5160,8 @@ msgid "See also: %s."
 msgstr "См. также: %s."
 
 #: www/graphs.php:36
-#, fuzzy
 msgid "interactive graphs"
-msgstr "Интерактивные порты"
+msgstr "интерактивные графики"
 
 #: www/graphs.php:39
 msgid ""
@@ -5630,34 +5635,36 @@ msgstr "УВЕДОМЛЕНИЕ"
 
 #: www/login-totp.php:106 www/totp-setup.php:121
 msgid "Two-factor authentication"
-msgstr ""
+msgstr "Двухфакторная аутентификация"
 
 #: www/login-totp.php:112
 msgid "Type the 6-digit code from your authenticator app."
-msgstr ""
+msgstr "Введите шестизначный код из приложения-аутентификатора."
 
 #: www/login-totp.php:113 www/totp-setup.php:159
 msgid "Code:"
-msgstr ""
+msgstr "Код:"
 
 #: www/login-totp.php:115
 msgid "Log in"
-msgstr ""
+msgstr "Войти"
 
 #: www/login-totp.php:116
 msgid "Cancel"
-msgstr ""
+msgstr "Отмена"
 
 #: www/login-totp.php:118
 msgid ""
 "Lost your authenticator? Type one of your recovery codes instead. Each one "
 "works only once."
 msgstr ""
+"Нет доступа к приложению-аутентификатору? Введите один из кодов "
+"восстановления. Каждый из них можно использовать только один раз."
 
 #: www/login-totp.php:119
 #, php-format
 msgid "If you have no recovery codes left, please contact %s."
-msgstr ""
+msgstr "Если кодов восстановления не осталось, напишите по адресу %s."
 
 #: www/login.php:105
 #, php-format
@@ -6769,26 +6776,30 @@ msgstr ""
 
 #: www/totp-setup.php:66
 msgid "Scan this QR code with your authenticator app:"
-msgstr ""
+msgstr "Отсканируйте этот QR-код в приложении-аутентификаторе:"
 
 #: www/totp-setup.php:68
 msgid "Or type this key into the app:"
-msgstr ""
+msgstr "Или введите этот ключ в приложение:"
 
 #: www/totp-setup.php:70
 msgid "Type this key into your authenticator app:"
-msgstr ""
+msgstr "Введите этот ключ в приложение-аутентификатор:"
 
 #: www/totp-setup.php:73
 #, php-format
 msgid "It is a time-based key: %d digits, every %d seconds."
 msgstr ""
+"Ключ использует алгоритм с привязкой ко времени: код из %d цифр меняется "
+"каждые %d сек."
 
 #: www/totp-setup.php:81
 msgid ""
 "Two-factor authentication is now on. From now on, you will be asked for a "
 "code each time you log in."
 msgstr ""
+"Двухфакторная аутентификация включена. Теперь при каждом входе нужно вводить "
+"код."
 
 #: www/totp-setup.php:90
 msgid ""
@@ -6802,24 +6813,25 @@ msgid ""
 "Two-factor authentication is now off. You can remove FreshPorts from your "
 "authenticator app."
 msgstr ""
+"Двухфакторная аутентификация отключена. Вы можете удалить FreshPorts из "
+"приложения-аутентификатора."
 
 #: www/totp-setup.php:108
 msgid "Your old recovery codes no longer work. Here are your new ones."
-msgstr ""
+msgstr "Старые коды восстановления больше не действуют. Вот ваши новые коды."
 
 #: www/totp-setup.php:134
-#, fuzzy
 msgid "Back to your account settings"
-msgstr "Я понятия не имею, каков статус вашей учётной записи."
+msgstr "Вернуться к настройкам учётной записи"
 
 #: www/totp-setup.php:145
 msgid "You logged in with a recovery code. That code no longer works."
-msgstr ""
+msgstr "Вы вошли с кодом восстановления. Этот код больше не действует."
 
 #: www/totp-setup.php:154
 #, fuzzy
 msgid "Your recovery codes"
-msgstr "URL для восстановления пароля:"
+msgstr "Создать новые коды восстановления"
 
 #: www/totp-setup.php:155
 msgid ""
@@ -6827,10 +6839,14 @@ msgid ""
 "one lets you log in once if you lose your authenticator. This is the only "
 "time they are shown."
 msgstr ""
+"Храните эти коды восстановления в безопасном месте отдельно от приложения-"
+"аутентификатора. Если вы потеряете доступ к приложению, каждый код позволит "
+"войти один раз. Коды показываются только сейчас."
 
 #: www/totp-setup.php:162 www/totp-setup.php:184
+#, fuzzy
 msgid "Move to a new authenticator app"
-msgstr ""
+msgstr "Введите этот ключ в приложение-аутентификатор:"
 
 #: www/totp-setup.php:163
 #, php-format
@@ -6838,12 +6854,14 @@ msgid "Your old app keeps working until you finish this, within %d minutes."
 msgstr ""
 
 #: www/totp-setup.php:165
+#, fuzzy
 msgid "1. Add FreshPorts to your new authenticator app"
-msgstr ""
+msgstr "1. Добавьте FreshPorts в приложение-аутентификатор"
 
 #: www/totp-setup.php:168
+#, fuzzy
 msgid "2. Type the code your new app shows"
-msgstr ""
+msgstr "2. Введите код, который показывает приложение"
 
 #: www/totp-setup.php:171
 #, fuzzy
@@ -6856,15 +6874,15 @@ msgstr ""
 
 #: www/totp-setup.php:180
 msgid "Two-factor authentication is on for this account."
-msgstr ""
+msgstr "Для этой учётной записи включена двухфакторная аутентификация."
 
 #: www/totp-setup.php:181
 #, php-format
 msgid "You have %d recovery code left."
 msgid_plural "You have %d recovery codes left."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "У вас остался %d код восстановления."
+msgstr[1] "У вас осталось %d кода восстановления."
+msgstr[2] "У вас осталось %d кодов восстановления."
 
 #: www/totp-setup.php:185
 msgid ""
@@ -6879,29 +6897,31 @@ msgstr ""
 
 #: www/totp-setup.php:190 www/totp-setup.php:194
 msgid "Make new recovery codes"
-msgstr ""
+msgstr "Создать новые коды восстановления"
 
 #: www/totp-setup.php:191
 msgid ""
 "Your old recovery codes will stop working. Type a code from your "
 "authenticator app, or a recovery code."
 msgstr ""
+"Старые коды восстановления перестанут действовать. Введите код из приложения-"
+"аутентификатора или код восстановления."
 
 #: www/totp-setup.php:196
 msgid "Turn off two-factor authentication"
-msgstr ""
+msgstr "Отключить двухфакторную аутентификацию"
 
 #: www/totp-setup.php:197
 msgid "Type a code from your authenticator app, or a recovery code."
-msgstr ""
+msgstr "Введите код из приложения-аутентификатора или код восстановления."
 
 #: www/totp-setup.php:200
 msgid "Turn off"
-msgstr ""
+msgstr "Отключить"
 
 #: www/totp-setup.php:203
 msgid "Two-factor authentication is not available on this site yet."
-msgstr ""
+msgstr "Двухфакторная аутентификация пока недоступна на этом сайте."
 
 #: www/totp-setup.php:209
 msgid ""
@@ -6909,18 +6929,21 @@ msgid ""
 "will be asked for a code from an authenticator app on your phone or "
 "computer, as well as your password."
 msgstr ""
+"Двухфакторная аутентификация отключена. Если включить её, при каждом входе, "
+"кроме пароля, нужно будет вводить код из приложения-аутентификатора на "
+"телефоне или компьютере."
 
 #: www/totp-setup.php:211
 msgid "1. Add FreshPorts to your authenticator app"
-msgstr ""
+msgstr "1. Добавьте FreshPorts в приложение-аутентификатор"
 
 #: www/totp-setup.php:214
 msgid "2. Type the code your app shows"
-msgstr ""
+msgstr "2. Введите код, который показывает приложение"
 
 #: www/totp-setup.php:217
 msgid "Turn on"
-msgstr ""
+msgstr "Включить"
 
 #: www/vuxml.php:120
 #, php-format

@@ -22,8 +22,63 @@
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/databaselogin.php');
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/getvalues.php');
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/bot-gate.php');
+	require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/cache-general.php');
 
 	define('VUXMLURL',     'https://www.vuxml.org/freebsd/');
+
+	# Caching - re #195
+	#
+	# Nothing on this page depends on who is looking at it, so the expensive
+	# parts are cached: the ?list table, the ?all table, and one table row per
+	# vid for ?vid / ?vuln. A request for several vids (a|b|c) is put together
+	# from one entry per vid, so no cache file is named after a long list.
+	#
+	# Nothing removes these entries. Instead, an entry is used only if it is
+	# newer than VUXML_LATEST, which vuln_latest.pl rewrites at the end of
+	# every VuXML run (it is also the "last processed" time shown below).
+	# Without that file there is no way to tell, so the cache is not used.
+	#
+	# The key becomes part of a file name as is (CacheGeneral does not clean
+	# it), so callers pass only fixed keys or a vid that looks like a UUID.
+	define('VUXML_CACHE_PREFIX', 'vuxml/');
+
+	function vuxml_cache_retrieve($Key) {
+		if ($Key == '' || !file_exists(VUXML_LATEST)) {
+			return false;
+		}
+
+		$Cache = new CacheGeneral();
+		if ($Cache->Retrieve(VUXML_CACHE_PREFIX . $Key) != 0) {
+			return false;
+		}
+
+		# built in the same second as the VuXML run ended: it may hold the old data
+		if ($Cache->LastModifiedGet() <= filemtime(VUXML_LATEST)) {
+			return false;
+		}
+
+		return $Cache->CacheDataGet();
+	}
+
+	function vuxml_cache_add($Key, $HTML) {
+		if ($Key == '' || $HTML == '' || !file_exists(VUXML_LATEST)) {
+			return;
+		}
+
+		$Cache = new CacheGeneral();
+		$Cache->CacheDataSet($HTML);
+		$Cache->Add(VUXML_CACHE_PREFIX . $Key);
+	}
+
+	# only a vid shaped like a UUID gets a cache entry; anything else would let
+	# a request choose the file name, or fill the disk with made-up vids
+	function vuxml_vid_cache_key($VID) {
+		if (preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/', $VID)) {
+			return 'vid/' . $VID;
+		}
+
+		return '';
+	}
 
 	# if users must be logged in, and they aren't...  The bot gate, when configured, replaces this - re #732
 	if (LOGIN_TO_VIEW_VUXML && !freshports_bot_gate_enabled() && !$User->id) {
@@ -104,14 +159,26 @@
 	$VuXML = new VuXML($db);
 
 	foreach($vidArray as $key => $value) {
-		$VuXML->FetchByVID($value);
+		$CacheKey = vuxml_vid_cache_key($value);
+		$HTML = vuxml_cache_retrieve($CacheKey);
+		if ($HTML === false) {
+			# FetchByVID() stops the page if the vid is not found, so only
+			# vids that exist reach vuxml_cache_add() below
+			$VuXML->FetchByVID($value);
 
-		# $value comes straight from the request; escape it - see reflected XSS
-		$URL = VUXMLURL . rawurlencode($value) . '.html';
-		echo '<tr><td class="vtop nowrap"><a href="' . htmlspecialchars($URL) . '">' . htmlspecialchars($value) . '</a></td><td>';
-		$VuXML->display();
+			# $value comes straight from the request; escape it - see reflected XSS
+			$URL = VUXMLURL . rawurlencode($value) . '.html';
+			ob_start();
+			echo '<tr><td class="vtop nowrap"><a href="' . htmlspecialchars($URL) . '">' . htmlspecialchars($value) . '</a></td><td>';
+			$VuXML->display();
 
-		echo "</td></tr>\n";
+			echo "</td></tr>\n";
+			$HTML = ob_get_clean();
+
+			vuxml_cache_add($CacheKey, $HTML);
+		}
+
+		echo $HTML;
 	}
 
 ?>
@@ -141,68 +208,84 @@
 
 
 
-		$params = array();
-		$sql = "
+		# ?package= takes any string, so only the full list is cached
+		$CacheKey = IsSet($_REQUEST['package']) ? '' : 'list';
+		$HTML = vuxml_cache_retrieve($CacheKey);
+		if ($HTML === false) {
+			ob_start();
+			$Cacheable = false;
+
+			$params = array();
+			$sql = "
 SELECT V.vid,
        VN.name
   FROM vuxml_affected VA, vuxml_names VN, vuxml V
  WHERE VN.vuxml_affected_id = VA.id
    AND VA.vuxml_id          = V.id";
 
-   	if (IsSet($_REQUEST['package'])) {
-		$sql .= "\n   AND lower(VN.name) = $1";
-		$params = array(strtolower($_REQUEST['package']));
-   	}
+	   	if (IsSet($_REQUEST['package'])) {
+			$sql .= "\n   AND lower(VN.name) = $1";
+			$params = array(strtolower($_REQUEST['package']));
+	   	}
 
-   	$sql .= "\nORDER BY lower(VN.name), V.vid\n";
+	   	$sql .= "\nORDER BY lower(VN.name), V.vid\n";
 
-		$result = pg_query_params($db, $sql, $params);
-		if ($result) {
-			$numrows = pg_num_rows($result);
+			$result = pg_query_params($db, $sql, $params);
+			if ($result) {
+				$numrows = pg_num_rows($result);
+				$Cacheable = $numrows > 0;
 
-			$LastName    = '';
-			$LastVID     = '';
-			$Count       = 0;
-			$NumPackages = 0;
-			$VIDs        = array();
-			echo '<table class="bordered">' . "\n";
-			echo '<tr><th colspan="3">' . _('VuXML entries as processed by FreshPorts') . '</th></tr>';
-			echo '<tr><td><b>';
-			echo _('package');
-			echo '</b></td><td class="hcentered"><b>';
-			echo _('vuln count<br>[blank means (1)]');
-			echo '</b></td><td class="hcentered"><b>' . _('Port(s)') . '</b></td></tr>' . "\n";
-			for ($i = 0; $i < $numrows; $i++) {
-				$myrow = pg_fetch_array ($result, $i);
+				$LastName    = '';
+				$LastVID     = '';
+				$Count       = 0;
+				$NumPackages = 0;
+				$VIDs        = array();
+				echo '<table class="bordered">' . "\n";
+				echo '<tr><th colspan="3">' . _('VuXML entries as processed by FreshPorts') . '</th></tr>';
+				echo '<tr><td><b>';
+				echo _('package');
+				echo '</b></td><td class="hcentered"><b>';
+				echo _('vuln count<br>[blank means (1)]');
+				echo '</b></td><td class="hcentered"><b>' . _('Port(s)') . '</b></td></tr>' . "\n";
+				for ($i = 0; $i < $numrows; $i++) {
+					$myrow = pg_fetch_array ($result, $i);
 
-				if (IsSet($VIDs[$myrow['vid']])) {
-					$VIDs[$myrow['vid']] += 1;
-				} else {
-					$VIDs[$myrow['vid']] = 1;
-				}
-				$NumPackages += 1;
-				if ($LastName == '') {
-					$LastName = $myrow['name'];
-				}
-				if (strtolower($LastName) == strtolower($myrow['name'])) {
-					if ($LastVID != '') {
-						$LastVID .= '|';
+					if (IsSet($VIDs[$myrow['vid']])) {
+						$VIDs[$myrow['vid']] += 1;
+					} else {
+						$VIDs[$myrow['vid']] = 1;
 					}
-					$LastVID .= $myrow['vid'];
-					$Count += 1;
-				} else {
-					echo vuxml_list_name_link($LastVID, $LastName, $Count);
-					$LastName = $myrow['name'];
-					$LastVID  = $myrow['vid'];
-					$Count    = 1;
+					$NumPackages += 1;
+					if ($LastName == '') {
+						$LastName = $myrow['name'];
+					}
+					if (strtolower($LastName) == strtolower($myrow['name'])) {
+						if ($LastVID != '') {
+							$LastVID .= '|';
+						}
+						$LastVID .= $myrow['vid'];
+						$Count += 1;
+					} else {
+						echo vuxml_list_name_link($LastVID, $LastName, $Count);
+						$LastName = $myrow['name'];
+						$LastVID  = $myrow['vid'];
+						$Count    = 1;
+					}
 				}
-			}
-			echo vuxml_list_name_link($LastVID, $LastName, $Count);
-			echo "</table>\n";
+				echo vuxml_list_name_link($LastVID, $LastName, $Count);
+				echo "</table>\n";
 
-			echo '<p>' . sprintf(_('Number of packages: %d'), $NumPackages) . "<br>\n";
-			echo '<p>' . sprintf(_('Number of vulns: %d'), count($VIDs)) . "<br>\n";
+				echo '<p>' . sprintf(_('Number of packages: %d'), $NumPackages) . "<br>\n";
+				echo '<p>' . sprintf(_('Number of vulns: %d'), count($VIDs)) . "<br>\n";
+			}
+			$HTML = ob_get_clean();
+
+			if ($Cacheable) {
+				vuxml_cache_add($CacheKey, $HTML);
+			}
 		}
+
+		echo $HTML;
 
 	}
 
@@ -236,7 +319,13 @@ SELECT V.vid,
 
 
 
-		$sql = "
+		$CacheKey = 'all';
+		$HTML = vuxml_cache_retrieve($CacheKey);
+		if ($HTML === false) {
+			ob_start();
+			$Cacheable = false;
+
+			$sql = "
 SELECT V.vid,
        VN.name,
        V.description,
@@ -247,52 +336,61 @@ SELECT V.vid,
 ORDER BY coalesce(V.date_modified, V.date_entry, V.date_discovery)::date desc, V.vid, lower(VN.name)
 ";
 
-		$result = pg_query_params($db, "set client_encoding = 'ISO-8859-15'", array()) or die(freshports_QueryFailed($db));
-		$result = pg_query_params($db, $sql, array());
-		if ($result) {
-			$numrows = pg_num_rows($result);
-			if ($numrows == 0) {
-				echo '<p>' . _('no vulnerabilities found.  it looks as if the data is missing.') . '</p>';
-			} else {
+			$result = pg_query_params($db, "set client_encoding = 'ISO-8859-15'", array()) or die(freshports_QueryFailed($db));
+			$result = pg_query_params($db, $sql, array());
+			if ($result) {
+				$numrows = pg_num_rows($result);
+				$Cacheable = $numrows > 0;
+				if ($numrows == 0) {
+					echo '<p>' . _('no vulnerabilities found.  it looks as if the data is missing.') . '</p>';
+				} else {
 
-				$PortArray   = array();
-				$LastVID     = '';
-				$NumPackages = 0;
-				$VIDs        = 0;
-				echo '<table class="bordered cellpadding5">' . "\n";
-				echo '<tr><th colspan="3">' . _('VuXML entries as processed by FreshPorts') . '</th></tr>';
-				echo '<tr><td><b>' . _('Date') . '</b></td><td><b>';
-				echo _('Description');
-				echo '</b></td><td class="hcentered"><b>' . _('Port(s)') . '</b></td></tr>' . "\n";
-				for ($i = 0; $i < $numrows; $i++) {
-					$myrow = pg_fetch_array($result, $i);
+					$PortArray   = array();
+					$LastVID     = '';
+					$NumPackages = 0;
+					$VIDs        = 0;
+					echo '<table class="bordered cellpadding5">' . "\n";
+					echo '<tr><th colspan="3">' . _('VuXML entries as processed by FreshPorts') . '</th></tr>';
+					echo '<tr><td><b>' . _('Date') . '</b></td><td><b>';
+					echo _('Description');
+					echo '</b></td><td class="hcentered"><b>' . _('Port(s)') . '</b></td></tr>' . "\n";
+					for ($i = 0; $i < $numrows; $i++) {
+						$myrow = pg_fetch_array($result, $i);
 
-					$NumPackages += 1;
-					if ($LastVID == '') {
-						$LastVID = $myrow['vid'];
+						$NumPackages += 1;
+						if ($LastVID == '') {
+							$LastVID = $myrow['vid'];
+						}
+
+						if ($LastVID != $myrow['vid']) {
+							$VIDs++;
+							echo vuxml_all_name_link($LastVID, $Date, $Description, $PortArray, $IsNew);
+							$PortArray = array();
+							$LastVID = $myrow['vid'];
+						}
+
+						$PortArray[$myrow['name']] = $myrow['name'];
+						$Description = $myrow['description'];
+						$IsNew       = $myrow['new'];
+						$Date        = $myrow['date'];
 					}
+					$VIDs++;
+					echo vuxml_all_name_link($LastVID, $Date, $Description, $PortArray, $IsNew);
+					echo "</table>\n";
 
-					if ($LastVID != $myrow['vid']) {
-						$VIDs++;
-						echo vuxml_all_name_link($LastVID, $Date, $Description, $PortArray, $IsNew);
-						$PortArray = array();
-						$LastVID = $myrow['vid'];
-					}
-
-					$PortArray[$myrow['name']] = $myrow['name'];
-					$Description = $myrow['description'];
-					$IsNew       = $myrow['new'];
-					$Date        = $myrow['date'];
+					echo '<p>' . sprintf(_('Number of vulns/ports: %d'), $numrows) . "<br>\n";
+					echo '<p>' . sprintf(_('Number of vulns: %d'), $VIDs) . "<br>\n";
+					echo '<p>' . _('A date marked with <sup>*</sup> indicates an updated vuxml entry.') . "<br>\n";
 				}
-				$VIDs++;
-				echo vuxml_all_name_link($LastVID, $Date, $Description, $PortArray, $IsNew);
-				echo "</table>\n";
+			}
+			$HTML = ob_get_clean();
 
-				echo '<p>' . sprintf(_('Number of vulns/ports: %d'), $numrows) . "<br>\n";
-				echo '<p>' . sprintf(_('Number of vulns: %d'), $VIDs) . "<br>\n";
-				echo '<p>' . _('A date marked with <sup>*</sup> indicates an updated vuxml entry.') . "<br>\n";
+			if ($Cacheable) {
+				vuxml_cache_add($CacheKey, $HTML);
 			}
 		}
+
+		echo $HTML;
 
 	}
 

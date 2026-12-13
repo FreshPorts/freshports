@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-13 14:13+0000\n"
+"POT-Creation-Date: 2026-12-13 19:20+0000\n"
 "PO-Revision-Date: 2026-11-11 16:43-0500\n"
 "Last-Translator: Marc Pearson <marc.pearson@gmail.com>\n"
 "Language-Team: French (Canada)\n"
@@ -1740,7 +1740,7 @@ msgstr ""
 msgid "Manage two-factor authentication"
 msgstr ""
 
-#: include/new-user.php:84
+#: include/new-user.php:84 www/totp-setup.php:208
 msgid "Turn on two-factor authentication"
 msgstr ""
 
@@ -1869,16 +1869,22 @@ msgstr "Cette page se recharge automatiquement toutes les 3 minutes."
 msgid "The contents are generated every 3 minutes by the backend server."
 msgstr "Le contenu est généré toutes les 3 minutes par le serveur backend."
 
-#: include/totp.php:416
+#: include/totp.php:425
 #, php-format
 msgid "Too many wrong codes. Please wait %d minutes and try again."
 msgstr ""
 
-#: include/totp.php:419
+#: include/totp.php:428
 msgid "Two-factor authentication is not turned on for this account."
 msgstr ""
 
-#: include/totp.php:422
+#: include/totp.php:431
+msgid ""
+"That new key has expired, or was never made. Please start the move again. "
+"Your old authenticator app still works."
+msgstr ""
+
+#: include/totp.php:434
 msgid ""
 "That code is not correct. Codes change every 30 seconds, and each one can be "
 "used only once."
@@ -2527,7 +2533,7 @@ msgstr ""
 "Ces anciens flux fonctionnent toujours, mais ils seront redirigés vers les "
 "flux indiqués ci-dessus. Veuillez mettre à jour vos abonnements."
 
-#: www/backend/status.php:15
+#: www/backend/status.php:15 www/totp-setup.php:178
 msgid "Status"
 msgstr "Statut"
 
@@ -5638,7 +5644,7 @@ msgstr ""
 msgid "NOTICE"
 msgstr "AVIS"
 
-#: www/login-totp.php:106 www/totp-setup.php:85
+#: www/login-totp.php:106 www/totp-setup.php:121
 msgid "Two-factor authentication"
 msgstr ""
 
@@ -5646,7 +5652,7 @@ msgstr ""
 msgid "Type the 6-digit code from your authenticator app."
 msgstr ""
 
-#: www/login-totp.php:113 www/totp-setup.php:115
+#: www/login-totp.php:113 www/totp-setup.php:159
 msgid "Code:"
 msgstr ""
 
@@ -6789,110 +6795,159 @@ msgstr ""
 "contribution peut être anonyme si vous le souhaitez. Je suis heureux de "
 "reconnaître le travail que vous faites et les découvertes que vous présentez."
 
-#: www/totp-setup.php:57
+#: www/totp-setup.php:66
+msgid "Scan this QR code with your authenticator app:"
+msgstr ""
+
+#: www/totp-setup.php:68
+msgid "Or type this key into the app:"
+msgstr ""
+
+#: www/totp-setup.php:70
+msgid "Type this key into your authenticator app:"
+msgstr ""
+
+#: www/totp-setup.php:73
+#, php-format
+msgid "It is a time-based key: %d digits, every %d seconds."
+msgstr ""
+
+#: www/totp-setup.php:81
 msgid ""
 "Two-factor authentication is now on. From now on, you will be asked for a "
 "code each time you log in."
 msgstr ""
 
-#: www/totp-setup.php:69
+#: www/totp-setup.php:90
+msgid ""
+"Your new authenticator app is now in use. Codes from the old one no longer "
+"work, so you can remove FreshPorts from it. Your recovery codes have not "
+"changed."
+msgstr ""
+
+#: www/totp-setup.php:103
 msgid ""
 "Two-factor authentication is now off. You can remove FreshPorts from your "
 "authenticator app."
 msgstr ""
 
-#: www/totp-setup.php:72
+#: www/totp-setup.php:108
 msgid "Your old recovery codes no longer work. Here are your new ones."
 msgstr ""
 
-#: www/totp-setup.php:107
+#: www/totp-setup.php:134
+#, fuzzy
+msgid "Back to your account settings"
+msgstr "Je n'ai aucune idée de l'état de votre compte."
+
+#: www/totp-setup.php:145
 msgid "You logged in with a recovery code. That code no longer works."
 msgstr ""
 
-#: www/totp-setup.php:111
+#: www/totp-setup.php:154
+#, fuzzy
+msgid "Your recovery codes"
+msgstr "Votre URL de récupération de mot de passe est :"
+
+#: www/totp-setup.php:155
 msgid ""
 "Keep these recovery codes somewhere safe, away from your authenticator. Each "
 "one lets you log in once if you lose your authenticator. This is the only "
 "time they are shown."
 msgstr ""
 
-#: www/totp-setup.php:120
+#: www/totp-setup.php:162 www/totp-setup.php:184
+msgid "Move to a new authenticator app"
+msgstr ""
+
+#: www/totp-setup.php:163
+#, php-format
+msgid "Your old app keeps working until you finish this, within %d minutes."
+msgstr ""
+
+#: www/totp-setup.php:165
+msgid "1. Add FreshPorts to your new authenticator app"
+msgstr ""
+
+#: www/totp-setup.php:168
+msgid "2. Type the code your new app shows"
+msgstr ""
+
+#: www/totp-setup.php:171
+#, fuzzy
+msgid "Use the new app"
+msgstr "Dans les nouvelles"
+
+#: www/totp-setup.php:173
+msgid "Cancel: keep using your old app"
+msgstr ""
+
+#: www/totp-setup.php:180
 msgid "Two-factor authentication is on for this account."
 msgstr ""
 
-#: www/totp-setup.php:121
+#: www/totp-setup.php:181
 #, php-format
 msgid "You have %d recovery code left."
 msgid_plural "You have %d recovery codes left."
 msgstr[0] ""
 msgstr[1] ""
 
-#: www/totp-setup.php:123 www/totp-setup.php:127
+#: www/totp-setup.php:185
+msgid ""
+"For a new phone, or another app. Two-factor authentication stays on, and "
+"your recovery codes do not change. Type a code from your current "
+"authenticator app, or a recovery code if you no longer have it."
+msgstr ""
+
+#: www/totp-setup.php:188
+msgid "Show a new key"
+msgstr ""
+
+#: www/totp-setup.php:190 www/totp-setup.php:194
 msgid "Make new recovery codes"
 msgstr ""
 
-#: www/totp-setup.php:124
+#: www/totp-setup.php:191
 msgid ""
 "Your old recovery codes will stop working. Type a code from your "
 "authenticator app, or a recovery code."
 msgstr ""
 
-#: www/totp-setup.php:129
+#: www/totp-setup.php:196
 msgid "Turn off two-factor authentication"
 msgstr ""
 
-#: www/totp-setup.php:130
+#: www/totp-setup.php:197
 msgid "Type a code from your authenticator app, or a recovery code."
 msgstr ""
 
-#: www/totp-setup.php:133
+#: www/totp-setup.php:200
 msgid "Turn off"
 msgstr ""
 
-#: www/totp-setup.php:136
+#: www/totp-setup.php:203
 msgid "Two-factor authentication is not available on this site yet."
 msgstr ""
 
-#: www/totp-setup.php:143
+#: www/totp-setup.php:209
 msgid ""
 "Two-factor authentication is off. Turn it on, and each time you log in you "
 "will be asked for a code from an authenticator app on your phone or "
 "computer, as well as your password."
 msgstr ""
 
-#: www/totp-setup.php:145
+#: www/totp-setup.php:211
 msgid "1. Add FreshPorts to your authenticator app"
 msgstr ""
 
-#: www/totp-setup.php:147
-msgid "Scan this QR code with your authenticator app:"
-msgstr ""
-
-#: www/totp-setup.php:149
-msgid "Or type this key into the app:"
-msgstr ""
-
-#: www/totp-setup.php:151
-msgid "Type this key into your authenticator app:"
-msgstr ""
-
-#: www/totp-setup.php:154
-#, php-format
-msgid "It is a time-based key: %d digits, every %d seconds."
-msgstr ""
-
-#: www/totp-setup.php:156
+#: www/totp-setup.php:214
 msgid "2. Type the code your app shows"
 msgstr ""
 
-#: www/totp-setup.php:159
+#: www/totp-setup.php:217
 msgid "Turn on"
 msgstr ""
-
-#: www/totp-setup.php:162
-#, fuzzy
-msgid "Back to your account settings"
-msgstr "Je n'ai aucune idée de l'état de votre compte."
 
 #: www/vuxml.php:120
 #, php-format

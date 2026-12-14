@@ -75,9 +75,6 @@ function freshports_NonPortDescription($dbh, $element_record) {
 			echo '</pre>';
 		}
 
-		if (IsSet($url_args['page']))      $PageNo   = $url_args['page'];
-		if (IsSet($url_args['page_size'])) $PageSize = $url_args['page_size'];
-
 		if (IsSet($url_args['page'])  && Is_Numeric($url_args['page'])) {
 			$PageNumber = intval($url_args['page']);
 			if ($PageNumber != $url_args['page'] || $PageNumber < 1) {

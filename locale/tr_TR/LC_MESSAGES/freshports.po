@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-13 21:23+0000\n"
+"POT-Creation-Date: 2026-12-14 19:27+0000\n"
 "PO-Revision-Date: 2026-12-08 16:07+0300\n"
 "Last-Translator: Yusuf Yaman <nxjoseph@FreeBSD.org>\n"
 "Language-Team: Turkish\n"
@@ -129,7 +129,7 @@ msgstr "depo derleme tarihi"
 msgid "nil"
 msgstr "boş"
 
-#: classes/port-display.php:945 www/passkey-setup.php:224
+#: classes/port-display.php:945 www/passkey-setup.php:230
 msgid "never"
 msgstr "hiçbir zaman"
 
@@ -1280,13 +1280,13 @@ msgstr "İlk Sayfa"
 msgid "Last Page"
 msgstr "Son Sayfa"
 
-#: include/freshports.php:2061 rewrite/missing-non-port.php:161
+#: include/freshports.php:2061 rewrite/missing-non-port.php:158
 #: www/sanity_test_failures.php:185
 #, php-format
 msgid "Number of commits found: %d"
 msgstr "Bulunan commit sayısı: %d"
 
-#: include/freshports.php:2070 rewrite/missing-non-port.php:171
+#: include/freshports.php:2070 rewrite/missing-non-port.php:168
 #: www/sanity_test_failures.php:189 www/search.php:1419 www/search.php:1436
 #, php-format
 msgid "(showing only %d on this page)"
@@ -1345,7 +1345,7 @@ msgstr "Geçerli CSS kullanmayı seviyoruz"
 msgid "Valid RSS is good too"
 msgstr "Geçerli RSS de iyidir"
 
-#: include/freshports.php:2563 include/login.php:15 www/login-totp.php:99
+#: include/freshports.php:2563 include/login.php:15 www/login-totp.php:97
 #: www/login.php:150 www/login.php:233
 msgid "Login"
 msgstr "Giriş"
@@ -1760,7 +1760,7 @@ msgstr ""
 msgid "Manage two-factor authentication"
 msgstr ""
 
-#: include/new-user.php:84 www/totp-setup.php:256 www/totp-setup.php:263
+#: include/new-user.php:84 www/totp-setup.php:263 www/totp-setup.php:270
 msgid "Turn on two-factor authentication"
 msgstr ""
 
@@ -1768,11 +1768,11 @@ msgstr ""
 msgid "Passkeys:"
 msgstr ""
 
-#: include/new-user.php:88 www/passkey-setup.php:242 www/passkey-setup.php:255
+#: include/new-user.php:88 www/passkey-setup.php:248 www/passkey-setup.php:261
 msgid "Add a passkey"
 msgstr ""
 
-#: include/new-user.php:88 www/totp-setup.php:225
+#: include/new-user.php:88 www/totp-setup.php:232
 msgid "Manage passkeys"
 msgstr ""
 
@@ -1831,7 +1831,7 @@ msgstr ""
 msgid "Something went wrong with the passkey. Please try again."
 msgstr ""
 
-#: include/passkey.php:392 www/passkey-setup.php:135
+#: include/passkey.php:392 www/passkey-setup.php:141
 msgid "Please give the passkey a name, such as \"YubiKey\" or \"work laptop\"."
 msgstr ""
 
@@ -1857,39 +1857,39 @@ msgstr "Şifreyi doğrula:"
 msgid "Set password"
 msgstr "Şifre ayarla"
 
-#: include/second-factor.php:102
+#: include/second-factor.php:111
 msgid "That passkey could not be checked. Please try again."
 msgstr ""
 
-#: include/second-factor.php:105
+#: include/second-factor.php:114
 msgid "That is not one of your recovery codes, or it has already been used."
 msgstr ""
 
-#: include/second-factor.php:108
+#: include/second-factor.php:117
 #, fuzzy
 msgid "Please use your passkey, or type a code."
 msgstr "Lütfen yeni şifrenizi iki kez girin."
 
-#: include/second-factor.php:131 www/login-totp.php:151
+#: include/second-factor.php:140 www/login-totp.php:149
 msgid "Use a passkey"
 msgstr ""
 
-#: include/second-factor.php:134
+#: include/second-factor.php:143
 msgid "Authenticator code or recovery code:"
 msgstr ""
 
-#: include/second-factor.php:134
+#: include/second-factor.php:143
 #, fuzzy
 msgid "Or a recovery code:"
 msgstr "Sizin şifre kurtarma URL'iniz:"
 
-#: include/second-factor.php:198
+#: include/second-factor.php:207
 msgid ""
 "You already have two-factor authentication. To add another way to log in, "
 "first prove it is you: use a passkey, or type a code."
 msgstr ""
 
-#: include/second-factor.php:200
+#: include/second-factor.php:209
 #, fuzzy
 msgid "Continue"
 msgstr "Aramaya devam edin"
@@ -2021,8 +2021,8 @@ msgstr "Seçilen takip listesini görüntüle"
 msgid "Go"
 msgstr "Git"
 
-#: rewrite/missing-category.php:23 www/passkey-setup.php:216
-#: www/passkey-setup.php:221
+#: rewrite/missing-category.php:23 www/passkey-setup.php:222
+#: www/passkey-setup.php:227
 msgid "Name"
 msgstr "Port Adı"
 
@@ -2649,7 +2649,7 @@ msgstr ""
 "%s adresindeki eski akışlar artık yukarıdaki akışlara yönlendirilmektedir. "
 "Lütfen aboneliklerinizi güncelleyin."
 
-#: www/backend/status.php:15 www/totp-setup.php:220
+#: www/backend/status.php:15 www/totp-setup.php:227
 msgid "Status"
 msgstr "Durum"
 
@@ -2701,7 +2701,7 @@ msgstr ""
 "Kullanıcılar sütunu, o gün sisteme en son erişim sağlamış olan oturum açmış "
 "kullanıcıların sayısını gösterir."
 
-#: www/bouncing.php:40 www/customize.php:173
+#: www/bouncing.php:40 www/customize.php:177
 #: www/password-reset-via-token.php:85
 msgid "Something went terribly wrong there."
 msgstr "Orada bir şeyler çok yanlış gitti."
@@ -3327,41 +3327,41 @@ msgid ""
 "To change your email address or password, use your passkey or type a code."
 msgstr ""
 
-#: www/customize.php:188
+#: www/customize.php:192
 msgid "Customize User Account"
 msgstr "Kullanıcı Hesabını Düzenle"
 
-#: www/customize.php:199 www/new-user.php:194
+#: www/customize.php:203 www/new-user.php:194
 #: www/password-reset-via-token.php:111
 msgid "Access Code Failed!"
 msgstr "Erişim Kodu Hatası!"
 
-#: www/customize.php:202 www/new-user.php:198
+#: www/customize.php:206 www/new-user.php:198
 #: www/password-reset-via-token.php:119
 msgid ""
 "Some errors have occurred which must be corrected before your login can be "
 "created."
 msgstr "Hesabınızın oluşturulması için oluşan hataları düzeltmeniz gerekiyor."
 
-#: www/customize.php:206 www/delete-account.php:123 www/login.php:183
+#: www/customize.php:210 www/delete-account.php:123 www/login.php:183
 #: www/new-user.php:207 www/password-reset-via-token.php:123
 msgid "If you need help, please email postmaster@."
 msgstr ""
 "Eğer yardıma ihtiyacınız varsa, lütfen postmaster@ adresine e-posta gönderin."
 
-#: www/customize.php:211
+#: www/customize.php:215
 msgid "Account updated!"
 msgstr "Hesap güncellendi!"
 
-#: www/customize.php:212
+#: www/customize.php:216
 msgid "Your account details were successfully updated."
 msgstr "Kullanıcı hesabı detaylarınız başarıyla güncellendi."
 
-#: www/customize.php:217
+#: www/customize.php:221
 msgid "Customize"
 msgstr "Kişiselleştir"
 
-#: www/customize.php:222
+#: www/customize.php:226
 msgid ""
 "If you wish to change your password, first type your existing password, then "
 "your new password twice.  Otherwise, leave them all blank."
@@ -5751,68 +5751,68 @@ msgstr "Bu bağlantı artık çalışmıyor, İnternet Arşivindeki bu kopyayı 
 msgid "Your login has expired. Please log in again."
 msgstr ""
 
-#: www/login-totp.php:49 www/passkey-setup.php:75 www/passkey-setup.php:142
-#: www/passkey-setup.php:234
+#: www/login-totp.php:49 www/passkey-setup.php:75 www/passkey-setup.php:148
+#: www/passkey-setup.php:240
 #, fuzzy
 msgid "You have no passkeys."
 msgstr "Hiç takip listeniz yok."
 
-#: www/login-totp.php:117 www/login.php:203
+#: www/login-totp.php:115 www/login.php:203
 msgid "NOTICE"
 msgstr "UYARI"
 
-#: www/login-totp.php:142 www/totp-setup.php:157
+#: www/login-totp.php:140 www/totp-setup.php:164
 msgid "Two-factor authentication"
 msgstr ""
 
-#: www/login-totp.php:150
+#: www/login-totp.php:148
 msgid ""
 "Use your passkey: your security key, phone or computer, or your password "
 "manager."
 msgstr ""
 
-#: www/login-totp.php:152
+#: www/login-totp.php:150
 msgid "Using a passkey needs JavaScript. You can type a recovery code instead."
 msgstr ""
 
-#: www/login-totp.php:157
+#: www/login-totp.php:155
 msgid "Or type the 6-digit code from your authenticator app."
 msgstr ""
 
-#: www/login-totp.php:157
+#: www/login-totp.php:155
 msgid "Type the 6-digit code from your authenticator app."
 msgstr ""
 
-#: www/login-totp.php:159
+#: www/login-totp.php:157
 msgid ""
 "Lost your passkeys? Type one of your recovery codes. Each one works only "
 "once."
 msgstr ""
 
-#: www/login-totp.php:161 www/totp-setup.php:195
+#: www/login-totp.php:159 www/totp-setup.php:202
 msgid "Code:"
 msgstr ""
 
-#: www/login-totp.php:161
+#: www/login-totp.php:159
 #, fuzzy
 msgid "Recovery code:"
 msgstr "Sizin şifre kurtarma URL'iniz:"
 
-#: www/login-totp.php:163
+#: www/login-totp.php:161
 msgid "Log in"
 msgstr ""
 
-#: www/login-totp.php:164
+#: www/login-totp.php:162
 msgid "Cancel"
 msgstr ""
 
-#: www/login-totp.php:167
+#: www/login-totp.php:165
 msgid ""
 "Lost your authenticator? Type one of your recovery codes instead. Each one "
 "works only once."
 msgstr ""
 
-#: www/login-totp.php:169
+#: www/login-totp.php:167
 #, php-format
 msgid "If you have no recovery codes left, please contact %s."
 msgstr ""
@@ -6050,11 +6050,11 @@ msgstr "isminde '%2$s' geçen portlar %1$s."
 msgid "I have no idea what I should be doing"
 msgstr "Ne yapmam gerektiği hakkında bir fikrim yok"
 
-#: www/passkey-setup.php:65 www/passkey-setup.php:118 www/passkey-setup.php:239
+#: www/passkey-setup.php:65 www/passkey-setup.php:120 www/passkey-setup.php:245
 msgid "Passkeys are not available on this site yet."
 msgstr ""
 
-#: www/passkey-setup.php:72 www/passkey-setup.php:120
+#: www/passkey-setup.php:72 www/passkey-setup.php:122
 msgid "Please prove it is you first, then add the passkey within 10 minutes."
 msgstr ""
 
@@ -6062,136 +6062,140 @@ msgstr ""
 msgid "Thank you. You can now add a passkey, within 10 minutes."
 msgstr ""
 
-#: www/passkey-setup.php:126
+#: www/passkey-setup.php:128
 msgid ""
 "Your passkey has been added. From now on, you can use it when you log in, "
 "after your password."
 msgstr ""
 
-#: www/passkey-setup.php:133
+#: www/passkey-setup.php:131 www/totp-setup.php:111
+msgid "You have been logged out on any other browsers or devices."
+msgstr ""
+
+#: www/passkey-setup.php:139
 #, fuzzy
 msgid "The passkey has been renamed."
 msgstr "Bu port silinmiştir."
 
-#: www/passkey-setup.php:145 www/totp-setup.php:143
+#: www/passkey-setup.php:151 www/totp-setup.php:150
 msgid "Your old recovery codes no longer work. Here are your new ones."
 msgstr ""
 
-#: www/passkey-setup.php:158
+#: www/passkey-setup.php:164
 #, fuzzy
 msgid "The passkey has been removed."
 msgstr "Bu port silinmiştir."
 
-#: www/passkey-setup.php:159
+#: www/passkey-setup.php:165
 msgid ""
 "The passkey has been removed. You have no second factor now, so you will log "
 "in with your password alone, and your recovery codes no longer work."
 msgstr ""
 
-#: www/passkey-setup.php:161
+#: www/passkey-setup.php:167
 #, fuzzy
 msgid "That passkey was not found."
 msgstr "Hiçbir port bulunmadı."
 
-#: www/passkey-setup.php:171
+#: www/passkey-setup.php:177
 msgid "Passkeys"
 msgstr ""
 
-#: www/passkey-setup.php:184 www/totp-setup.php:170
+#: www/passkey-setup.php:190 www/totp-setup.php:177
 #, fuzzy
 msgid "Back to your account settings"
 msgstr "Hesabınızın durumu hakkında bir fikrim yok."
 
-#: www/passkey-setup.php:195 www/totp-setup.php:181
+#: www/passkey-setup.php:201 www/totp-setup.php:188
 msgid "You logged in with a recovery code. That code no longer works."
 msgstr ""
 
-#: www/passkey-setup.php:198
+#: www/passkey-setup.php:204
 msgid ""
 "A passkey is a security key such as a YubiKey, your phone or computer (Touch "
 "ID, Windows Hello), or a passkey saved in your password manager. Once you "
 "add one, you will be asked for it each time you log in, after your password."
 msgstr ""
 
-#: www/passkey-setup.php:206 www/totp-setup.php:190
+#: www/passkey-setup.php:212 www/totp-setup.php:197
 #, fuzzy
 msgid "Your recovery codes"
 msgstr "Sizin şifre kurtarma URL'iniz:"
 
-#: www/passkey-setup.php:207
+#: www/passkey-setup.php:213
 msgid ""
 "Keep these recovery codes somewhere safe, away from your passkeys. Each one "
 "lets you log in once if you lose your passkeys. This is the only time they "
 "are shown."
 msgstr ""
 
-#: www/passkey-setup.php:211
+#: www/passkey-setup.php:217
 msgid "Your passkeys"
 msgstr ""
 
-#: www/passkey-setup.php:216
+#: www/passkey-setup.php:222
 #, fuzzy
 msgid "Added (UTC)"
 msgstr "Eklendi"
 
-#: www/passkey-setup.php:216
+#: www/passkey-setup.php:222
 msgid "Last used (UTC)"
 msgstr ""
 
-#: www/passkey-setup.php:222 www/watch-list-maintenance.php:93
+#: www/passkey-setup.php:228 www/watch-list-maintenance.php:93
 msgid "Rename"
 msgstr "Yeniden Adlandır"
 
-#: www/passkey-setup.php:228 www/totp-setup.php:223
+#: www/passkey-setup.php:234 www/totp-setup.php:230
 #, php-format
 msgid "You have %d recovery code left."
 msgid_plural "You have %d recovery codes left."
 msgstr[0] ""
 msgstr[1] ""
 
-#: www/passkey-setup.php:230 www/passkey-setup.php:262
-#: www/passkey-setup.php:267 www/totp-setup.php:235 www/totp-setup.php:239
+#: www/passkey-setup.php:236 www/passkey-setup.php:268
+#: www/passkey-setup.php:273 www/totp-setup.php:242 www/totp-setup.php:246
 msgid "Make new recovery codes"
 msgstr ""
 
-#: www/passkey-setup.php:243
+#: www/passkey-setup.php:249
 #, php-format
 msgid "A passkey added here works only on %s."
 msgstr ""
 
-#: www/passkey-setup.php:245
+#: www/passkey-setup.php:251
 msgid ""
 "When you add your first passkey, you will also get recovery codes, for "
 "logging in if you lose it."
 msgstr ""
 
-#: www/passkey-setup.php:253
+#: www/passkey-setup.php:259
 msgid "Name for this passkey, such as \"YubiKey\" or \"work laptop\":"
 msgstr ""
 
-#: www/passkey-setup.php:256
+#: www/passkey-setup.php:262
 msgid "Adding a passkey needs JavaScript."
 msgstr ""
 
-#: www/passkey-setup.php:265
+#: www/passkey-setup.php:271
 msgid ""
 "Your old recovery codes will stop working. Use a passkey, or type a recovery "
 "code."
 msgstr ""
 
-#: www/passkey-setup.php:272
+#: www/passkey-setup.php:278
 msgid "Remove a passkey"
 msgstr ""
 
-#: www/passkey-setup.php:275
+#: www/passkey-setup.php:281
 msgid "Passkey:"
 msgstr ""
 
-#: www/passkey-setup.php:280
+#: www/passkey-setup.php:286
 msgid "To prove it is you, use a passkey, or type a code."
 msgstr ""
 
-#: www/passkey-setup.php:282
+#: www/passkey-setup.php:288
 #, fuzzy
 msgid "Remove"
 msgstr "Kaldırıldı"
@@ -7089,144 +7093,144 @@ msgid ""
 "Thank you. You can now turn on two-factor authentication, within 10 minutes."
 msgstr ""
 
-#: www/totp-setup.php:103
+#: www/totp-setup.php:105
 msgid ""
 "Please prove it is you first, then turn on two-factor authentication within "
 "10 minutes."
 msgstr ""
 
-#: www/totp-setup.php:106
+#: www/totp-setup.php:108
 msgid ""
 "Two-factor authentication is now on. From now on, you will be asked for a "
 "code each time you log in."
 msgstr ""
 
-#: www/totp-setup.php:111
+#: www/totp-setup.php:117
 #, fuzzy
 msgid "Your recovery codes have not changed."
 msgstr "Sizin şifre kurtarma URL'iniz:"
 
-#: www/totp-setup.php:121
+#: www/totp-setup.php:127
 msgid ""
 "Your new authenticator app is now in use. Codes from the old one no longer "
 "work, so you can remove FreshPorts from it. Your recovery codes have not "
 "changed."
 msgstr ""
 
-#: www/totp-setup.php:137
+#: www/totp-setup.php:144
 msgid ""
 "Your authenticator app is no longer used. You can remove FreshPorts from it. "
 "Your passkeys and recovery codes still work."
 msgstr ""
 
-#: www/totp-setup.php:138
+#: www/totp-setup.php:145
 msgid ""
 "Two-factor authentication is now off. You can remove FreshPorts from your "
 "authenticator app."
 msgstr ""
 
-#: www/totp-setup.php:191
+#: www/totp-setup.php:198
 msgid ""
 "Keep these recovery codes somewhere safe, away from your authenticator. Each "
 "one lets you log in once if you lose your authenticator. This is the only "
 "time they are shown."
 msgstr ""
 
-#: www/totp-setup.php:199
+#: www/totp-setup.php:206
 msgid ""
 "Type a code from your authenticator app or a recovery code, or use a passkey."
 msgstr ""
 
-#: www/totp-setup.php:200
+#: www/totp-setup.php:207
 msgid "Type a code from your authenticator app, or a recovery code."
 msgstr ""
 
-#: www/totp-setup.php:204 www/totp-setup.php:229
+#: www/totp-setup.php:211 www/totp-setup.php:236
 msgid "Move to a new authenticator app"
 msgstr ""
 
-#: www/totp-setup.php:205
+#: www/totp-setup.php:212
 #, php-format
 msgid "Your old app keeps working until you finish this, within %d minutes."
 msgstr ""
 
-#: www/totp-setup.php:207
+#: www/totp-setup.php:214
 msgid "1. Add FreshPorts to your new authenticator app"
 msgstr ""
 
-#: www/totp-setup.php:210
+#: www/totp-setup.php:217
 msgid "2. Type the code your new app shows"
 msgstr ""
 
-#: www/totp-setup.php:213
+#: www/totp-setup.php:220
 #, fuzzy
 msgid "Use the new app"
 msgstr "Haberlerde"
 
-#: www/totp-setup.php:215
+#: www/totp-setup.php:222
 msgid "Cancel: keep using your old app"
 msgstr ""
 
-#: www/totp-setup.php:222
+#: www/totp-setup.php:229
 msgid "Two-factor authentication is on for this account."
 msgstr ""
 
-#: www/totp-setup.php:225
+#: www/totp-setup.php:232
 #, php-format
 msgid "You also have %d passkey."
 msgid_plural "You also have %d passkeys."
 msgstr[0] ""
 msgstr[1] ""
 
-#: www/totp-setup.php:230
+#: www/totp-setup.php:237
 msgid ""
 "For a new phone, or another app. Two-factor authentication stays on, and "
 "your recovery codes do not change."
 msgstr ""
 
-#: www/totp-setup.php:233
+#: www/totp-setup.php:240
 msgid "Show a new key"
 msgstr ""
 
-#: www/totp-setup.php:236
+#: www/totp-setup.php:243
 #, fuzzy
 msgid "Your old recovery codes will stop working."
 msgstr "Sizin şifre kurtarma URL'iniz:"
 
-#: www/totp-setup.php:241
+#: www/totp-setup.php:248
 msgid "Turn off two-factor authentication"
 msgstr ""
 
-#: www/totp-setup.php:243
+#: www/totp-setup.php:250
 msgid ""
 "You will still be asked for a passkey when you log in, and your recovery "
 "codes keep working."
 msgstr ""
 
-#: www/totp-setup.php:248
+#: www/totp-setup.php:255
 msgid "Turn off"
 msgstr ""
 
-#: www/totp-setup.php:252
+#: www/totp-setup.php:259
 msgid "Two-factor authentication is not available on this site yet."
 msgstr ""
 
-#: www/totp-setup.php:264
+#: www/totp-setup.php:271
 msgid ""
 "Two-factor authentication is off. Turn it on, and each time you log in you "
 "will be asked for a code from an authenticator app on your phone or "
 "computer, as well as your password."
 msgstr ""
 
-#: www/totp-setup.php:266
+#: www/totp-setup.php:273
 msgid "1. Add FreshPorts to your authenticator app"
 msgstr ""
 
-#: www/totp-setup.php:269
+#: www/totp-setup.php:276
 msgid "2. Type the code your app shows"
 msgstr ""
 
-#: www/totp-setup.php:272
+#: www/totp-setup.php:279
 msgid "Turn on"
 msgstr ""
 

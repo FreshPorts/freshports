@@ -1994,6 +1994,8 @@ msgid ""
 "That new key has expired, or was never made. Please start the move again. "
 "Your old authenticator app still works."
 msgstr ""
+"Срок действия нового ключа истёк или ключ не был создан. Начните перенос "
+"заново. Старое приложение-аутентификатор по-прежнему работает."
 
 #: include/totp.php:439
 msgid ""
@@ -6094,9 +6096,8 @@ msgid ""
 msgstr ""
 
 #: www/passkey-setup.php:206 www/totp-setup.php:190
-#, fuzzy
 msgid "Your recovery codes"
-msgstr "Создать новые коды восстановления"
+msgstr "Ваши коды восстановления"
 
 #: www/passkey-setup.php:207
 #, fuzzy
@@ -7106,6 +7107,9 @@ msgid ""
 "work, so you can remove FreshPorts from it. Your recovery codes have not "
 "changed."
 msgstr ""
+"Новое приложение-аутентификатор подключено. Коды из старого приложения "
+"больше не работают, и из него можно удалить FreshPorts. Коды "
+"восстановления не изменились."
 
 #: www/totp-setup.php:137
 #, fuzzy
@@ -7135,43 +7139,42 @@ msgstr ""
 "войти один раз. Коды показываются только сейчас."
 
 #: www/totp-setup.php:199
-#, fuzzy
 msgid ""
 "Type a code from your authenticator app or a recovery code, or use a passkey."
-msgstr "Введите код из приложения-аутентификатора или код восстановления."
+msgstr ""
+"Введите код из приложения-аутентификатора или код восстановления либо "
+"используйте ключ доступа."
 
 #: www/totp-setup.php:200
 msgid "Type a code from your authenticator app, or a recovery code."
 msgstr "Введите код из приложения-аутентификатора или код восстановления."
 
 #: www/totp-setup.php:204 www/totp-setup.php:229
-#, fuzzy
 msgid "Move to a new authenticator app"
-msgstr "Введите этот ключ в приложение-аутентификатор:"
+msgstr "Перейти на новое приложение-аутентификатор"
 
 #: www/totp-setup.php:205
 #, php-format
 msgid "Your old app keeps working until you finish this, within %d minutes."
 msgstr ""
+"Завершите перенос в течение %d мин. До завершения переноса старое "
+"приложение продолжит работать."
 
 #: www/totp-setup.php:207
-#, fuzzy
 msgid "1. Add FreshPorts to your new authenticator app"
-msgstr "1. Добавьте FreshPorts в приложение-аутентификатор"
+msgstr "1. Добавьте FreshPorts в новое приложение-аутентификатор"
 
 #: www/totp-setup.php:210
-#, fuzzy
 msgid "2. Type the code your new app shows"
-msgstr "2. Введите код, который показывает приложение"
+msgstr "2. Введите код из нового приложения"
 
 #: www/totp-setup.php:213
-#, fuzzy
 msgid "Use the new app"
-msgstr "В новостях"
+msgstr "Подключить новое приложение"
 
 #: www/totp-setup.php:215
 msgid "Cancel: keep using your old app"
-msgstr ""
+msgstr "Отмена: продолжить пользоваться старым приложением"
 
 #: www/totp-setup.php:222
 msgid "Two-factor authentication is on for this account."
@@ -7190,10 +7193,12 @@ msgid ""
 "For a new phone, or another app. Two-factor authentication stays on, and "
 "your recovery codes do not change."
 msgstr ""
+"Для нового телефона или другого приложения. Двухфакторная аутентификация "
+"останется включённой, а коды восстановления не изменятся."
 
 #: www/totp-setup.php:233
 msgid "Show a new key"
-msgstr ""
+msgstr "Показать новый ключ"
 
 #: www/totp-setup.php:236
 #, fuzzy

@@ -159,6 +159,10 @@ UPDATE users
 			$result = pg_query_params($db, $sql, $params);
 			if ($result) {
 				$AccountModified = 1;
+				# whoever else had a login cookie got it with the old password
+				if ($Password1 != '' && pg_affected_rows($result) == 1) {
+					freshports_UserLogoutOthers($db, intval($User->id), $visitor);
+				}
 			}
 		}
 

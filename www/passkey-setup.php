@@ -114,6 +114,8 @@
 			break;
 
 		case 'register':
+			# a TOTP user, or one with a passkey already, had a second factor
+			$HadSecondFactor = freshports_SecondFactorRequired($db, $UserID);
 			if (!freshports_PasskeyAvailable()) {
 				$Error = _('Passkeys are not available on this site yet.');
 			} elseif (!freshports_SecondFactorUnlocked($db, $UserID)) {
@@ -124,6 +126,10 @@
 			if ($Error === '') {
 				freshports_SecondFactorUnlockUsed($db, $UserID);
 				$Notice   = _('Your passkey has been added. From now on, you can use it when you log in, after your password.');
+				# logins made before this never passed a second factor
+				if (!$HadSecondFactor && freshports_UserLogoutOthers($db, $UserID, $_COOKIE[USER_COOKIE_NAME] ?? '') > 0) {
+					$Notice .= ' ' . _('You have been logged out on any other browsers or devices.');
+				}
 				$NewCodes = freshports_SecondFactorEnsureRecovery($db, $UserID);
 			}
 			break;

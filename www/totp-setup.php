@@ -98,12 +98,18 @@
 			break;
 
 		case 'confirm':
+			# a passkey user adding TOTP already had a second factor
+			$HadSecondFactor = freshports_SecondFactorRequired($db, $UserID);
 			$Result = freshports_SecondFactorUnlocked($db, $UserID) ? freshports_TotpConfirmSetup($db, $UserID, $Code) : null;
 			if ($Result === null) {
 				$Error = _('Please prove it is you first, then turn on two-factor authentication within 10 minutes.');
 			} elseif (is_array($Result)) {
 				freshports_SecondFactorUnlockUsed($db, $UserID);
 				$Notice   = _('Two-factor authentication is now on. From now on, you will be asked for a code each time you log in.');
+				# logins made before this never passed a second factor
+				if (!$HadSecondFactor && freshports_UserLogoutOthers($db, $UserID, $_COOKIE[USER_COOKIE_NAME] ?? '') > 0) {
+					$Notice .= ' ' . _('You have been logged out on any other browsers or devices.');
+				}
 				if ($Result) {
 					$NewCodes = $Result;
 				} else {

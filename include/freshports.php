@@ -3247,6 +3247,41 @@ function freshports_UserLoginComplete($db, int $UserID) : void {
 	freshports_UserSetCookie($Cookie, $expires);
 }
 
+#
+# Log the user out everywhere but here.  Each login has its own row in
+# user_cookie (user_set_cookie()), and logging out deletes only that row, so
+# a login on another laptop, or a cookie someone copied, stays valid until
+# it is deleted.  Delete every row of the user's except $KeepCookie, the
+# cookie this browser sent.
+#
+# Called when the password is changed (www/customize.php) and when the first
+# second factor is added (www/totp-setup.php, www/passkey-setup.php): a
+# session made before then never passed a second factor.  A password reset
+# deletes every row, this one included: reset_password_token() does that in
+# the database.
+#
+# Returns the number of rows deleted.  Rows of cookies a browser has
+# already thrown away count too, so this is not a count of devices.
+#
+function freshports_UserLogoutOthers($db, int $UserID, string $KeepCookie) : int {
+	if ($KeepCookie === '') {
+		# no cookie, so no "here": delete nothing rather than everything
+		syslog(LOG_ERR, __FILE__ . '::' . __LINE__ . ': no login cookie, so other sessions were not logged out, for user id ' . $UserID);
+		return 0;
+	}
+
+	$result = pg_query_params($db, 'DELETE FROM user_cookie WHERE user_id = $1 AND cookie <> $2', array($UserID, $KeepCookie));
+	if (!$result) {
+		syslog(LOG_ERR, __FILE__ . '::' . __LINE__ . ': ' . pg_last_error($db));
+		return 0;
+	}
+
+	$Deleted = pg_affected_rows($result);
+	syslog(LOG_NOTICE, 'logged out other sessions: ' . $Deleted . ' deleted, for user id ' . $UserID . ' from ' . ($_SERVER['REMOTE_ADDR'] ?? ''));
+
+	return $Deleted;
+}
+
 //
 // From https://github.com/FreshPorts/freshports/issues/568
 // Written by https://github.com/rnelson

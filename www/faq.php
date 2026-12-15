@@ -228,7 +228,8 @@
 		<?php echo _('Repology: a link to search the Repology packaging hub for this port.'); ?></P>
 
 	<P id="bugs-find"><?php echo freshports_Bugs_Find_Icon(); ?>
-		<?php echo _('Find Bugs: a link to search for open Problem Reports (issues/bugs) for this port.'); ?></P>
+		<?php echo _('Find Bugs: a link to search for open Problem Reports (issues/bugs) for this port.'); ?>
+		<?php echo sprintf(_('This search needs a Bugzilla account; see <a href="%s">Why does Find Bugs say an account is required?</a>'), '#bugzilla-account'); ?></P>
 
 	<P id="bugs-add"><?php echo freshports_Bugs_Report_Icon(); ?>
 		<?php echo _('New Bug: a link to open a new Problem Report (issue/bug) for this port.'); ?></P>
@@ -809,6 +810,24 @@ FreeBSD:16:aarch64
 FreeBSD:16:amd64
 FreeBSD:16:armv7
 </pre>
+   </td></tr>
+
+<tr id="bugzilla-account">
+<?php echo freshports_PageBannerText(_('Why does Find Bugs say an account is required?')); ?>
+</tr>
+
+   <tr><td class="textcontent">
+   <p><?php echo sprintf(_('The Find Bugs icon %1$s on a port page links to a search in the <a href="%2$s">FreeBSD Bugzilla</a>. FreshPorts does not run Bugzilla.'), freshports_Bugs_Find_Icon(), 'https://bugs.freebsd.org/bugzilla/'); ?></p>
+
+   <p><?php echo sprintf(_('At the time of writing (%1$s), Bugzilla allows that search only for people who are logged in. Anyone else gets this response from Bugzilla:'), '2026-12-15'); ?></p>
+
+   <blockquote><code class="code">Error 403 This search operator requires an account.</code></blockquote>
+
+   <p><?php echo _('That is a Bugzilla account, not a FreshPorts account. You do not need a FreshPorts account to use any of the links on a port page.'); ?></p>
+
+   <p><?php echo sprintf(_('To see the results, log in to <a href="%s">Bugzilla</a> (it has a link for creating an account), then click the Find Bugs icon again.'), 'https://bugs.freebsd.org/bugzilla/'); ?></p>
+
+   <p><?php echo sprintf(_('The New Bug icon %s also takes you to Bugzilla. Reporting a bug has always needed a Bugzilla account.'), freshports_Bugs_Report_Icon()); ?></p>
    </td></tr>
 
 

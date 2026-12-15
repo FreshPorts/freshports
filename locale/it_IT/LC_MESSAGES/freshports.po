@@ -1841,14 +1841,14 @@ msgstr "Si è verificato un errore con la passkey. Riprova."
 
 #: include/passkey.php:392 www/passkey-setup.php:141
 msgid "Please give the passkey a name, such as \"YubiKey\" or \"work laptop\"."
-msgstr "Dai un nome alla passkey, come \"YubiKey\" or \"laptop lavoro\"."
+msgstr "Dai un nome alla passkey, come \"YubiKey\" o \"laptop lavoro\"."
 
 #: include/passkey.php:396 www/passkey-setup.php:68
 #, php-format
 msgid ""
 "You already have %d passkeys, which is the most allowed. Remove one first."
 msgstr ""
-"Hai gia %d passkey, che è il massimo consentito. Devi prima eliminarne una."
+"Hai già %d passkey, che è il massimo consentito. Devi prima eliminarne una."
 
 #: include/passkey.php:399
 msgid "That passkey could not be added. Please try again."
@@ -1876,7 +1876,7 @@ msgstr "Quello non è uno dei tuoi codici di recupero, oppure è già stato usat
 
 #: include/second-factor.php:117
 msgid "Please use your passkey, or type a code."
-msgstr "Usa la tu passkey o inserisci un codice."
+msgstr "Usa la tua passkey o inserisci un codice."
 
 #: include/second-factor.php:140 www/login-totp.php:149
 msgid "Use a passkey"
@@ -2002,7 +2002,7 @@ msgid ""
 "That new key has expired, or was never made. Please start the move again. "
 "Your old authenticator app still works."
 msgstr ""
-"Questa nuova chiave è scaduta, oppure non è mai stata creata. Ricomincia il trasferimento."
+"Questa nuova chiave è scaduta, oppure non è mai stata creata. Ricomincia il trasferimento. "
 "La tua vecchia app di autenticazione funziona ancora."
 
 #: include/totp.php:439
@@ -2010,7 +2010,7 @@ msgid ""
 "That code is not correct. Codes change every 30 seconds, and each one can be "
 "used only once."
 msgstr ""
-"Questo codice non è corretto. I codici cambiano ogni 30 secondi e ciascuno può essere"
+"Questo codice non è corretto. I codici cambiano ogni 30 secondi e ciascuno può essere "
 "usato una sola volta."
 
 #: include/watch-lists.php:23 www/report-package-notifications.php:41
@@ -3332,7 +3332,7 @@ msgstr "Quella NON è la tua password attuale."
 msgid ""
 "To change your email address or password, use your passkey or type a code."
 msgstr ""
-"Per cambiare il tuo indirizzo email usa la tua passkey o inserisci un codice."
+"Per cambiare il tuo indirizzo email o la tua password, usa la tua passkey o inserisci un codice."
 
 #: www/customize.php:192
 msgid "Customize User Account"
@@ -6112,8 +6112,8 @@ msgid ""
 "ID, Windows Hello), or a passkey saved in your password manager. Once you "
 "add one, you will be asked for it each time you log in, after your password."
 msgstr ""
-"Una passkey è una chiave di sicurezza, come una Yubikey, il tuo telefono o computer"
-"(Touch ID, Windows Hello), o una passkey salvata nel tuo gestore delle password."
+"Una passkey è una chiave di sicurezza, come una Yubikey, il tuo telefono o computer "
+"(Touch ID, Windows Hello), o una passkey salvata nel tuo gestore delle password. "
 "Quando ne avrai aggiunta una ti verrà richiesta ad ogni accesso, dopo la password."
 
 #: www/passkey-setup.php:212 www/totp-setup.php:197
@@ -6173,7 +6173,7 @@ msgstr ""
 
 #: www/passkey-setup.php:259
 msgid "Name for this passkey, such as \"YubiKey\" or \"work laptop\":"
-msgstr "Il nome di questa passkey, come \"YubiKey\" or \"laptop lavoro\":"
+msgstr "Il nome di questa passkey, come \"YubiKey\" o \"laptop lavoro\":"
 
 #: www/passkey-setup.php:262
 msgid "Adding a passkey needs JavaScript."
@@ -6184,7 +6184,7 @@ msgid ""
 "Your old recovery codes will stop working. Use a passkey, or type a recovery "
 "code."
 msgstr ""
-"I tuo vecchi codici di recupero smetteranno di funzionare. Usa una passkey "
+"I tuoi vecchi codici di recupero smetteranno di funzionare. Usa una passkey "
 "oppure inserisci un codice di recupero."
 
 #: www/passkey-setup.php:278
@@ -7118,12 +7118,12 @@ msgid ""
 "Two-factor authentication is now on. From now on, you will be asked for a "
 "code each time you log in."
 msgstr ""
-"L'autenticazion a due fattori è attiva. D'ora in poi, ti verrà chiesto "
+"L'autenticazione a due fattori è attiva. D'ora in poi, ti verrà chiesto "
 "di inserire un codice ad ogni accesso."
 
 #: www/totp-setup.php:117
 msgid "Your recovery codes have not changed."
-msgstr "I tuo codici di recupero non sono stati modificati."
+msgstr "I tuoi codici di recupero non sono stati modificati."
 
 #: www/totp-setup.php:127
 msgid ""
@@ -7140,7 +7140,7 @@ msgid ""
 "Your authenticator app is no longer used. You can remove FreshPorts from it. "
 "Your passkeys and recovery codes still work."
 msgstr ""
-"La tua app di autenticazione non è più in uso.Puoi rimuovere FreshPorts da lì. "
+"La tua app di autenticazione non è più in uso. Puoi rimuovere FreshPorts da lì. "
 "Le tue passkey e codici di recupero sono ancora attivi."
 
 #: www/totp-setup.php:145
@@ -7157,7 +7157,7 @@ msgid ""
 "one lets you log in once if you lose your authenticator. This is the only "
 "time they are shown."
 msgstr ""
-"Conserva questi codici di recupero in un posto sicuro, seaparati dal tuo autenticatore. "
+"Conserva questi codici di recupero in un posto sicuro, separati dal tuo autenticatore. "
 "Ognuno ti permette di effettuare un solo accesso nel caso smarrissi il tuo autenticatore. "
 "Verranno mostrati solo questa volta."
 
@@ -7178,7 +7178,7 @@ msgstr "Cambia app di autenticazione"
 #: www/totp-setup.php:212
 #, php-format
 msgid "Your old app keeps working until you finish this, within %d minutes."
-msgstr "La tua vecchia app continuerà a funzionare finchè non avrai completato la procedura, entro %d minuti."
+msgstr "La tua vecchia app continuerà a funzionare finché non avrai completato la procedura, entro %d minuti."
 
 #: www/totp-setup.php:214
 msgid "1. Add FreshPorts to your new authenticator app"

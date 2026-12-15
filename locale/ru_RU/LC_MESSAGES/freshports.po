@@ -1872,7 +1872,7 @@ msgstr "Пожалуйста, введите ваш новый пароль дв
 
 #: include/second-factor.php:140 www/login-totp.php:149
 msgid "Use a passkey"
-msgstr "Войти с ключом доступа"
+msgstr "Использовать ключ доступа"
 
 #: include/second-factor.php:143
 msgid "Authenticator code or recovery code:"

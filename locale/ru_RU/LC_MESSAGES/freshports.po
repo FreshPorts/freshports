@@ -1774,7 +1774,7 @@ msgstr ""
 
 #: include/new-user.php:88 www/totp-setup.php:232
 msgid "Manage passkeys"
-msgstr ""
+msgstr "Управление ключами доступа"
 
 #: include/new-user.php:105
 msgid "CAPTCHA:"
@@ -1872,12 +1872,11 @@ msgstr "Пожалуйста, введите ваш новый пароль дв
 
 #: include/second-factor.php:140 www/login-totp.php:149
 msgid "Use a passkey"
-msgstr ""
+msgstr "Использовать ключ доступа"
 
 #: include/second-factor.php:143
-#, fuzzy
 msgid "Authenticator code or recovery code:"
-msgstr "Код из приложения-аутентификатора:"
+msgstr "Код из приложения-аутентификатора или код восстановления:"
 
 #: include/second-factor.php:143
 #, fuzzy

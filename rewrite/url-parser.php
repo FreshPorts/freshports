@@ -354,8 +354,9 @@ function Try_Searching_Element_Case_Insensitive($db, $path_parts, $url_args, $Br
 	if ($Debug) echo "found element with element_id = '$element_id' while doing a case insensitive search<br>";
 
 	if ($element_id === -1) {
-		# e.g. graphics/OPENEXR matches both graphics/OpenEXR (deleted) and graphics/openexr,
-		# and FetchByName() could not pick a single active one.
+		# More than one ACTIVE element matches, ignoring case, so FetchByName() could not
+		# pick one.  (One active plus deleted ones, e.g. graphics/OpenEXR (deleted) and
+		# graphics/openexr, picks the active one; only deleted ones gives null, not -1.)
 		syslog(LOG_NOTICE, 'Multiple matches found on case insensitive search for ' . implode('/', $path_parts) . ': ' . __FILE__ . '::' . __FUNCTION__);
 		# this should be a 404
 		return;

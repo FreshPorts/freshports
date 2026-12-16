@@ -74,7 +74,17 @@ class ElementRecord {
 					}
 				}
 				if ($Debug) echo "we have '" . count($active) . "' active rows<br>";
-				if (count($active) != 1) {
+				if (count($active) == 0) {
+					# Every match is deleted, e.g. cad/scotch/files had
+					# patch-src_Make.inc_Makefile.inc.FreeBSD (removed 2006) and
+					# patch-src_Make.inc_Makefile.inc.freebsd (removed 2012).
+					# Neither is current and neither is a better answer than the
+					# other, so report no match: the caller gives a 404.
+					return null;
+				}
+				if (count($active) > 1) {
+					# two active elements differ only by case; the caller cannot
+					# choose, and this is worth logging.
 					return -1;
 				}
 				$this->PopulateValues($active[0]);

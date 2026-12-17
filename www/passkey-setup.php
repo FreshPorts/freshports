@@ -100,6 +100,10 @@
 	$PasskeyID = intval($_POST['passkey'] ?? 0);
 	$Error     = '';
 	$Notice    = '';
+	# the result of proving a second factor (action unlock): shown in the
+	# "Add a passkey" section, where the user carries on, not at the top
+	$UnlockError  = '';
+	$UnlockNotice = '';
 	$NewCodes  = null;   # recovery codes to show, once
 
 	switch ($Action) {
@@ -107,9 +111,9 @@
 			$Result = freshports_SecondFactorCheckPost($db, $UserID);
 			if (freshports_SecondFactorOK($Result)) {
 				freshports_SecondFactorUnlock($db, $UserID);
-				$Notice = _('Thank you. You can now add a passkey, within 10 minutes.');
+				$UnlockNotice = _('Thank you. You can now add a passkey, within 10 minutes.');
 			} else {
-				$Error = freshports_SecondFactorMessage($Result);
+				$UnlockError = freshports_SecondFactorMessage($Result);
 			}
 			break;
 
@@ -203,9 +207,10 @@ if (IsSet($_GET['recovery-used']) && $Passkeys) {
 
 echo '<p>' . _('A passkey is a security key such as a YubiKey, your phone or computer (Touch ID, Windows Hello), or a passkey saved in your password manager. Once you add one, you will be asked for it each time you log in, after your password.') . '</p>';
 
-# end the current section and start another, under its own banner
-function freshports_PasskeySection(string $Heading) : void {
-	echo "</td></tr>\n" . '<tr><td class="accent">' . htmlspecialchars($Heading) . "</td></tr>\n" . '<tr><td class="textcontent">';
+# end the current section and start another, under its own banner; $Id
+# lets a form's action (#id) bring the user back to this section
+function freshports_PasskeySection(string $Heading, string $Id = '') : void {
+	echo "</td></tr>\n" . '<tr><td class="accent"' . ($Id === '' ? '' : ' id="' . htmlspecialchars($Id) . '"') . '>' . htmlspecialchars($Heading) . "</td></tr>\n" . '<tr><td class="textcontent">';
 }
 
 if ($NewCodes !== null) {
@@ -245,19 +250,25 @@ if (!freshports_PasskeyAvailable()) {
 		echo '<p>' . _('Passkeys are not available on this site yet.') . '</p>';
 	}
 } elseif (count($Passkeys) < PASSKEY_MAX_PER_USER) {
-	freshports_PasskeySection(_('Add a passkey'));
+	freshports_PasskeySection(_('Add a passkey'), 'add-passkey');
+	if ($UnlockError !== '') {
+		echo '<p><img src="/images/warning.gif" alt="Warning"> ' . htmlspecialchars($UnlockError) . '</p>';
+	}
+	if ($UnlockNotice !== '') {
+		echo '<p><b>' . htmlspecialchars($UnlockNotice) . '</b></p>';
+	}
 	echo '<p>' . sprintf(_('A passkey added here works only on %s.'), '<b>' . htmlspecialchars(freshports_PasskeyRpId()) . '</b>') . '</p>';
 	if (!freshports_SecondFactorRequired($db, $UserID)) {
 		echo '<p>' . _('When you add your first passkey, you will also get recovery codes, for logging in if you lose it.') . '</p>';
 	}
 	if (!freshports_SecondFactorUnlocked($db, $UserID)) {
-		echo freshports_SecondFactorUnlockForm($db, $UserID, '/passkey-setup.php', 'totp_code');
+		echo freshports_SecondFactorUnlockForm($db, $UserID, '/passkey-setup.php', 'totp_code', 'add-passkey');
 	} else {
 		echo '<form action="/passkey-setup.php" method="POST">' . freshports_CsrfField()
 		   . '<input type="hidden" name="action" value="register">'
 		   . freshports_PasskeyResponseField()
 		   . '<p><label>' . _('Name for this passkey, such as "YubiKey" or "work laptop":') . '<br>'
-		   . '<input type="text" name="name" size="25" maxlength="' . PASSKEY_NAME_MAX . '" required></label></p>'
+		   . '<input type="text" name="name" size="25" maxlength="' . PASSKEY_NAME_MAX . '" required' . ($UnlockNotice !== '' ? ' autofocus' : '') . '></label></p>'
 		   . '<p>' . freshports_PasskeyButton(_('Add a passkey'), 'create', '/passkey-setup.php', 'register-options', true) . '</p>'
 		   . '<noscript><p>' . _('Adding a passkey needs JavaScript.') . '</p></noscript>'
 		   . '</form>';

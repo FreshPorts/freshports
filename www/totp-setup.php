@@ -68,6 +68,11 @@
 	$Code    = (string) ($_POST['code']   ?? '');
 	$Error   = '';
 	$Notice  = '';
+	# the result of proving a second factor (action unlock): shown in the
+	# "Turn on two-factor authentication" section, where the user carries
+	# on, not at the top
+	$UnlockError  = '';
+	$UnlockNotice = '';
 	$NewCodes = null;   # recovery codes to show, once
 	$MoveSecret = null; # the new secret for a move, shown only right after a valid code
 
@@ -91,9 +96,9 @@
 			$Result = freshports_SecondFactorCheckPost($db, $UserID, 'code');
 			if (freshports_SecondFactorOK($Result)) {
 				freshports_SecondFactorUnlock($db, $UserID);
-				$Notice = _('Thank you. You can now turn on two-factor authentication, within 10 minutes.');
+				$UnlockNotice = _('Thank you. You can now turn on two-factor authentication, within 10 minutes.');
 			} else {
-				$Error = freshports_SecondFactorMessage($Result);
+				$UnlockError = freshports_SecondFactorMessage($Result);
 			}
 			break;
 
@@ -188,9 +193,10 @@ if (IsSet($_GET['recovery-used']) && $Enabled) {
 	echo '<p><b>' . _('You logged in with a recovery code. That code no longer works.') . '</b></p>';
 }
 
-# end the current section and start another, under its own banner
-function freshports_TotpSection(string $Heading, string $Class = '') : void {
-	echo "</td></tr>\n" . '<tr><td class="accent">' . htmlspecialchars($Heading) . "</td></tr>\n" . '<tr><td class="textcontent' . ($Class === '' ? '' : ' ' . $Class) . '">';
+# end the current section and start another, under its own banner; $Id
+# lets a form's action (#id) bring the user back to this section
+function freshports_TotpSection(string $Heading, string $Class = '', string $Id = '') : void {
+	echo "</td></tr>\n" . '<tr><td class="accent"' . ($Id === '' ? '' : ' id="' . htmlspecialchars($Id) . '"') . '>' . htmlspecialchars($Heading) . "</td></tr>\n" . '<tr><td class="textcontent' . ($Class === '' ? '' : ' ' . $Class) . '">';
 }
 
 if ($NewCodes !== null) {
@@ -260,14 +266,20 @@ if ($Enabled && $MoveSecret !== null) {
 
 } elseif (!freshports_SecondFactorUnlocked($db, $UserID)) {
 	# the user has passkeys: no key is shown until they prove one, or a recovery code
-	freshports_TotpSection(_('Turn on two-factor authentication'));
-	echo freshports_SecondFactorUnlockForm($db, $UserID, '/totp-setup.php', 'code');
+	freshports_TotpSection(_('Turn on two-factor authentication'), '', 'turn-on');
+	if ($UnlockError !== '') {
+		echo '<p><img src="/images/warning.gif" alt="Warning"> ' . htmlspecialchars($UnlockError) . '</p>';
+	}
+	echo freshports_SecondFactorUnlockForm($db, $UserID, '/totp-setup.php', 'code', 'turn-on');
 	echo freshports_PasskeyScript();
 
 } else {
 	$Secret = freshports_TotpStartSetup($db, $UserID);
 
-	freshports_TotpSection(_('Turn on two-factor authentication'));
+	freshports_TotpSection(_('Turn on two-factor authentication'), '', 'turn-on');
+	if ($UnlockNotice !== '') {
+		echo '<p><b>' . htmlspecialchars($UnlockNotice) . '</b></p>';
+	}
 	echo '<p>' . _('Two-factor authentication is off. Turn it on, and each time you log in you will be asked for a code from an authenticator app on your phone or computer, as well as your password.') . '</p>';
 
 	echo '<h3>' . _('1. Add FreshPorts to your authenticator app') . '</h3>';
@@ -276,7 +288,7 @@ if ($Enabled && $MoveSecret !== null) {
 	echo '<h3>' . _('2. Type the code your app shows') . '</h3>';
 	echo '<form action="/totp-setup.php" method="POST">' . freshports_CsrfField()
 	   . '<input type="hidden" name="action" value="confirm">'
-	   . $Field . ' <input type="submit" value="' . _('Turn on') . '"></form>';
+	   . ($UnlockNotice !== '' ? str_replace(' required>', ' required autofocus>', $Field) : $Field) . ' <input type="submit" value="' . _('Turn on') . '"></form>';
 }
 
 

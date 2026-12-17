@@ -127,7 +127,12 @@ function freshports_SecondFactorMessage(string $Result) : string {
 # The page must also echo freshports_PasskeyScript() once.  '' for a user
 # with no second factor.
 #
-function freshports_SecondFactorFields($db, int $UserID, string $CodeField = 'totp_code') : string {
+# $Submit: post the form as soon as the passkey has been used.  Only for a
+# form whose button does nothing more than prove it is them (the unlock
+# form below).  Forms which change something leave it false, so the user
+# presses that form's own button.
+#
+function freshports_SecondFactorFields($db, int $UserID, string $CodeField = 'totp_code', bool $Submit = false) : string {
 	$Totp     = freshports_TotpEnabled($db, $UserID);
 	$Passkeys = freshports_PasskeyCount($db, $UserID) > 0;
 	if (!$Totp && !$Passkeys) {
@@ -137,7 +142,7 @@ function freshports_SecondFactorFields($db, int $UserID, string $CodeField = 'to
 	$HTML = '';
 	if ($Passkeys) {
 		$HTML .= freshports_PasskeyResponseField()
-		       . freshports_PasskeyButton(_('Use a passkey'), 'get', '/passkey-setup.php', 'confirm-options', false) . '<br>';
+		       . freshports_PasskeyButton(_('Use a passkey'), 'get', '/passkey-setup.php', 'confirm-options', $Submit) . '<br>';
 	}
 
 	$Label = $Totp ? _('Authenticator code or recovery code:') : _('Or a recovery code:');
@@ -201,11 +206,19 @@ function freshports_SecondFactorUnlockUsed($db, int $UserID) : void {
 # with freshports_SecondFactorCheckPost().  The page must also echo
 # freshports_PasskeyScript() once.
 #
-function freshports_SecondFactorUnlockForm($db, int $UserID, string $Page, string $CodeField) : string {
-	return '<form action="' . htmlspecialchars($Page) . '" method="POST">' . freshports_CsrfField()
+# Using a passkey here posts the form at once: there is nothing else to fill
+# in, and a user who used the passkey and saw no change thought it had not
+# worked (dev, 2026-12-17).  $Anchor, the id of the page's section for
+# adding a factor, brings the user back to that section, where the page
+# shows the result and the next step.
+#
+function freshports_SecondFactorUnlockForm($db, int $UserID, string $Page, string $CodeField, string $Anchor = '') : string {
+	$Action = $Page . ($Anchor === '' ? '' : '#' . $Anchor);
+
+	return '<form action="' . htmlspecialchars($Action) . '" method="POST">' . freshports_CsrfField()
 	     . '<input type="hidden" name="action" value="unlock">'
 	     . '<p>' . _('You already have two-factor authentication. To add another way to log in, first prove it is you: use a passkey, or type a code.') . '</p>'
-	     . '<p>' . freshports_SecondFactorFields($db, $UserID, $CodeField) . '</p>'
+	     . '<p>' . freshports_SecondFactorFields($db, $UserID, $CodeField, true) . '</p>'
 	     . '<p><input type="submit" value="' . htmlspecialchars(_('Continue')) . '"></p>'
 	     . '</form>';
 }

@@ -267,7 +267,13 @@ function freshports_PasskeyButton(string $Label, string $Mode, string $Url, stri
 		'data-msg-working'         => _('Waiting for your passkey...'),
 		'data-msg-done'            => _('Passkey used. Now press the button below to save.'),
 		'data-msg-cancelled'       => _('The passkey was not used: it was cancelled, or it took too long. Please try again.'),
-		'data-msg-unknown'         => _('That passkey is not registered for this account, or it is already registered.'),
+		# the browser's InvalidStateError.  Adding: the passkey is already one
+		# of theirs (the options list them in excludeCredentials).  Using one:
+		# browsers report an unknown passkey as cancelled instead, but say
+		# something true if one ever does report it this way.
+		'data-msg-unknown'         => $Mode === 'create'
+		                              ? _('That passkey is already registered for this account. To add another, use a different security key, device or password manager.')
+		                              : _('That passkey is not registered for this account.'),
 		'data-msg-failed'          => _('Something went wrong with the passkey. Please try again.'),
 	);
 

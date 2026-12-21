@@ -486,7 +486,7 @@ input[type="image"], .watchlist-selector select {
   vertical-align: middle;
 }
 
-/* watch-list.php: the notes beside the list box, or under it when there is no room */
+/* watch-list.php: the notes beside the watch lists, or under them when there is no room */
 .watch-list-choose {
   display: flex;
   flex-wrap: wrap;

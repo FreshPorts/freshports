@@ -182,22 +182,28 @@ function AddElementToWatchLists($db, $UserID, $ElementID, $WatchListsIDs) {
 
 		echo $HTML;
 ?>
-<?php echo _('Please select the watch lists which should contain this port:'); ?>
+<?php
+		if ($Action == 'remove') {
+			echo _('Untick the watch lists from which this port should be removed:');
+		} else {
+			echo _('Please select the watch lists which should contain this port:');
+		}
+?>
 <blockquote>
 		<form action="<?php echo $PostURL; ?>" method="POST" NAME=f>
 		<?php
-		# The list box, with Update under it, and the notes which explain its
-		# + and * marks beside it; freshports.css puts the notes under the
-		# list box when there is no room beside it, e.g. on a phone.
+		# The watch lists, with Update under them, and the notes which explain
+		# their + and * marks beside them; freshports.css puts the notes under
+		# the lists when there is no room beside them, e.g. on a phone.
 		?>
 		<div class="watch-list-choose">
 		<div>
 		<?php
-		# when adding, start with the user's default lists selected, as the
+		# when adding, start with the user's default lists ticked, as the
 		# add icon does when it is not set to ask; Update then adds it there
-		echo freshports_WatchListDDLB($db, $User->id, '', 10, TRUE, TRUE, $Object, $Action == 'add');
+		echo freshports_WatchListCheckboxes($db, $User->id, $Object, $Action == 'add');
 		?>
-		<br><br>
+		<br>
 		<INPUT id=submit style="WIDTH: 85px; HEIGHT: 24px" type=submit size=29
 		   value="<?php echo htmlspecialchars($ButtonName); ?>" name="submit">
 		</div>

@@ -7,11 +7,9 @@
 
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/watch_lists.php');
 
-	function freshports_WatchListDDLB($dbh, $UserID, $selected = '', $size = 0, $multiple = 0, $show_active = 1, $element_id = 0, $select_defaults = false) {
+	function freshports_WatchListDDLB($dbh, $UserID, $selected = '', $size = 0, $multiple = 0, $show_active = 1) {
 		# return the HTML which crates a dropdown list box.
 		# optionally, select the item identified by $selected.
-		# with no $selected, the lists which contain $element_id are selected,
-		# and with $select_defaults, the user's default lists as well.
 	
 		$Debug = 0;
 	
@@ -31,7 +29,7 @@
 		$HTML .= ">\n";
 	
 		$WatchLists = new WatchLists($dbh);
-		$NumRows = $WatchLists->Fetch($UserID, $element_id);
+		$NumRows = $WatchLists->Fetch($UserID);
 	
 		if ($Debug) {
 			echo "$NumRows rows found!<br>";
@@ -42,21 +40,12 @@
 			for ($i = 0; $i < $NumRows; $i++) {
 				$WatchList = $WatchLists->FetchNth($i);
 				$HTML .= '<option value="' . htmlspecialchars($WatchList->id) . '"';
-				if ($selected == '') {
-					if (($element_id && $WatchList->watch_list_count > 0) || ($select_defaults && $WatchList->in_service == 't')) {
-						$HTML .= ' selected';
-					}
-				} else {
-					if ($WatchList->id == $selected) {
-						$HTML .= ' selected';
-					}
+				if ($selected != '' && $WatchList->id == $selected) {
+					$HTML .= ' selected';
 				}
 				$HTML .= '>' . htmlspecialchars($WatchList->name);
 				if ($show_active && $WatchList->in_service == 't') {
 					$HTML .= '*';
-				}
-				if ($element_id && $WatchList->watch_list_count) {
-					$HTML .= " +";
 				}
 				$HTML .= "</option>\n";
 			}
@@ -70,6 +59,47 @@
 	
 		return $HTML;
 	}
+
+function freshports_WatchListCheckboxes($dbh, $UserID, $element_id, $tick_defaults = false) {
+	#
+	# One checkbox for each of the user's watch lists, for choosing which of
+	# them should contain $element_id.  The lists which contain it now start
+	# out ticked, and with $tick_defaults, the user's default lists as well.
+	#
+	# This used to be a list box (<select multiple>).  A plain click does not
+	# deselect an entry there; it takes Ctrl-click, or Cmd-click on a Mac.  So
+	# someone removing a port left its list selected, and Update put the port
+	# straight back on that list.
+	#
+	$WatchLists = new WatchLists($dbh);
+	$NumRows = $WatchLists->Fetch($UserID, $element_id);
+
+	if ($NumRows <= 0) {
+		return '<h2>' . _('You have no watch lists.  You must <a href="watch-list-maintenance.php">create one</a>.') . '</h2>';
+	}
+
+	$HTML = '';
+	for ($i = 0; $i < $NumRows; $i++) {
+		$WatchList = $WatchLists->FetchNth($i);
+		$OnList    = $WatchList->watch_list_count > 0;
+		$IsDefault = $WatchList->in_service == 't';
+
+		$HTML .= '<label><input type="checkbox" name="wlid[]" value="' . htmlspecialchars($WatchList->id) . '"';
+		if ($OnList || ($tick_defaults && $IsDefault)) {
+			$HTML .= ' checked';
+		}
+		$HTML .= '> ' . htmlspecialchars($WatchList->name);
+		if ($IsDefault) {
+			$HTML .= '*';
+		}
+		if ($OnList) {
+			$HTML .= ' +';
+		}
+		$HTML .= "</label><br>\n";
+	}
+
+	return $HTML;
+}
 
 function freshports_WatchListSelectGoButton($name = 'watch_list_select') {
 	return '	<input type="image" name="' . $name . '" src="/images/go.gif" alt="' . htmlspecialchars(_('Go')) . '" title="' . htmlspecialchars(_('Display the selected watch list')) . '">';

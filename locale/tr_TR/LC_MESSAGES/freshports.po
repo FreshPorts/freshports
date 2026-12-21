@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-14 19:27+0000\n"
+"POT-Creation-Date: 2026-12-21 03:40+0000\n"
 "PO-Revision-Date: 2026-12-08 16:07+0300\n"
 "Last-Translator: Yusuf Yaman <nxjoseph@FreeBSD.org>\n"
 "Language-Team: Turkish\n"
@@ -19,12 +19,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.9\n"
 
-#: classes/display_commit.php:227 classes/port-display.php:1267
+#: classes/display_commit.php:231 classes/port-display.php:1267
 #: include/freshports.php:2208
 msgid "Author:"
 msgstr "Yazar:"
 
-#: classes/display_commit.php:459 classes/files-display.php:40
+#: classes/display_commit.php:467 classes/files-display.php:40
 #: www/commit.php:292
 msgid "Sorry, nothing found in the database...."
 msgstr "Üzgünüz, veritabanında bir şey bulunamadı..."
@@ -129,7 +129,7 @@ msgstr "depo derleme tarihi"
 msgid "nil"
 msgstr "boş"
 
-#: classes/port-display.php:945 www/passkey-setup.php:230
+#: classes/port-display.php:945 www/passkey-setup.php:235
 msgid "never"
 msgstr "hiçbir zaman"
 
@@ -709,6 +709,26 @@ msgstr "Çeşitler:"
 #: classes/port-display.php:2402
 msgid "there is no flavor information for this port."
 msgstr "bu port için herhangi bir çeşit bilgisi bulunmamaktadır."
+
+#: classes/sanity_test_failure.php:84
+msgid "Message truncated; see the full sanity test results"
+msgstr ""
+
+#: classes/sanity_test_failure.php:92
+#, php-format
+msgid "Show %d more line"
+msgid_plural "Show %d more lines"
+msgstr[0] ""
+msgstr[1] ""
+
+#: classes/sanity_test_failure.php:93
+msgid "Show fewer lines"
+msgstr ""
+
+#: classes/sanity_test_failures.php:226
+#, fuzzy
+msgid "Sanity test results:"
+msgstr "Sağlamlık Testi (Sanity Test) Sonuçları"
 
 #: classes/searches.php:38
 msgid "Search ports"
@@ -1760,7 +1780,7 @@ msgstr ""
 msgid "Manage two-factor authentication"
 msgstr ""
 
-#: include/new-user.php:84 www/totp-setup.php:263 www/totp-setup.php:270
+#: include/new-user.php:84 www/totp-setup.php:269 www/totp-setup.php:279
 msgid "Turn on two-factor authentication"
 msgstr ""
 
@@ -1768,11 +1788,11 @@ msgstr ""
 msgid "Passkeys:"
 msgstr ""
 
-#: include/new-user.php:88 www/passkey-setup.php:248 www/passkey-setup.php:261
+#: include/new-user.php:88 www/passkey-setup.php:253 www/passkey-setup.php:272
 msgid "Add a passkey"
 msgstr ""
 
-#: include/new-user.php:88 www/totp-setup.php:232
+#: include/new-user.php:88 www/totp-setup.php:238
 msgid "Manage passkeys"
 msgstr ""
 
@@ -1822,30 +1842,36 @@ msgid ""
 "again."
 msgstr ""
 
-#: include/passkey.php:270
+#: include/passkey.php:275
 msgid ""
-"That passkey is not registered for this account, or it is already registered."
+"That passkey is already registered for this account. To add another, use a "
+"different security key, device or password manager."
 msgstr ""
 
-#: include/passkey.php:271
+#: include/passkey.php:276
+#, fuzzy
+msgid "That passkey is not registered for this account."
+msgstr "Bu port için herhangi bir ana dağıtım sitesi bulunmamaktadır."
+
+#: include/passkey.php:277
 msgid "Something went wrong with the passkey. Please try again."
 msgstr ""
 
-#: include/passkey.php:392 www/passkey-setup.php:141
+#: include/passkey.php:398 www/passkey-setup.php:145
 msgid "Please give the passkey a name, such as \"YubiKey\" or \"work laptop\"."
 msgstr ""
 
-#: include/passkey.php:396 www/passkey-setup.php:68
+#: include/passkey.php:402 www/passkey-setup.php:68
 #, php-format
 msgid ""
 "You already have %d passkeys, which is the most allowed. Remove one first."
 msgstr ""
 
-#: include/passkey.php:399
+#: include/passkey.php:405
 msgid "That passkey could not be added. Please try again."
 msgstr ""
 
-#: include/passkey.php:428
+#: include/passkey.php:434
 msgid "That passkey is already registered."
 msgstr ""
 
@@ -1870,26 +1896,26 @@ msgstr ""
 msgid "Please use your passkey, or type a code."
 msgstr "Lütfen yeni şifrenizi iki kez girin."
 
-#: include/second-factor.php:140 www/login-totp.php:149
+#: include/second-factor.php:145 www/login-totp.php:149
 msgid "Use a passkey"
 msgstr ""
 
-#: include/second-factor.php:143
+#: include/second-factor.php:148
 msgid "Authenticator code or recovery code:"
 msgstr ""
 
-#: include/second-factor.php:143
+#: include/second-factor.php:148
 #, fuzzy
 msgid "Or a recovery code:"
 msgstr "Sizin şifre kurtarma URL'iniz:"
 
-#: include/second-factor.php:207
+#: include/second-factor.php:220
 msgid ""
 "You already have two-factor authentication. To add another way to log in, "
 "first prove it is you: use a passkey, or type a code."
 msgstr ""
 
-#: include/second-factor.php:209
+#: include/second-factor.php:222
 #, fuzzy
 msgid "Continue"
 msgstr "Aramaya devam edin"
@@ -2021,8 +2047,8 @@ msgstr "Seçilen takip listesini görüntüle"
 msgid "Go"
 msgstr "Git"
 
-#: rewrite/missing-category.php:23 www/passkey-setup.php:222
-#: www/passkey-setup.php:227
+#: rewrite/missing-category.php:23 www/passkey-setup.php:227
+#: www/passkey-setup.php:232
 msgid "Name"
 msgstr "Port Adı"
 
@@ -2649,7 +2675,7 @@ msgstr ""
 "%s adresindeki eski akışlar artık yukarıdaki akışlara yönlendirilmektedir. "
 "Lütfen aboneliklerinizi güncelleyin."
 
-#: www/backend/status.php:15 www/totp-setup.php:227
+#: www/backend/status.php:15 www/totp-setup.php:233
 msgid "Status"
 msgstr "Durum"
 
@@ -2806,7 +2832,7 @@ msgstr "Kategori"
 msgid "Count"
 msgstr "Sayı"
 
-#: www/categories.php:135 www/categories.php:137 www/faq.php:396
+#: www/categories.php:135 www/categories.php:137 www/faq.php:397
 #: www/report-subscriptions.php:180 www/vuxml.php:151 www/vuxml.php:355
 msgid "Description"
 msgstr "Açıklama"
@@ -3336,32 +3362,32 @@ msgstr "Kullanıcı Hesabını Düzenle"
 msgid "Access Code Failed!"
 msgstr "Erişim Kodu Hatası!"
 
-#: www/customize.php:206 www/new-user.php:198
+#: www/customize.php:205 www/new-user.php:198
 #: www/password-reset-via-token.php:119
 msgid ""
 "Some errors have occurred which must be corrected before your login can be "
 "created."
 msgstr "Hesabınızın oluşturulması için oluşan hataları düzeltmeniz gerekiyor."
 
-#: www/customize.php:210 www/delete-account.php:123 www/login.php:183
+#: www/customize.php:209 www/delete-account.php:123 www/login.php:183
 #: www/new-user.php:207 www/password-reset-via-token.php:123
 msgid "If you need help, please email postmaster@."
 msgstr ""
 "Eğer yardıma ihtiyacınız varsa, lütfen postmaster@ adresine e-posta gönderin."
 
-#: www/customize.php:215
+#: www/customize.php:214
 msgid "Account updated!"
 msgstr "Hesap güncellendi!"
 
-#: www/customize.php:216
+#: www/customize.php:215
 msgid "Your account details were successfully updated."
 msgstr "Kullanıcı hesabı detaylarınız başarıyla güncellendi."
 
-#: www/customize.php:221
+#: www/customize.php:220
 msgid "Customize"
 msgstr "Kişiselleştir"
 
-#: www/customize.php:226
+#: www/customize.php:225
 msgid ""
 "If you wish to change your password, first type your existing password, then "
 "your new password twice.  Otherwise, leave them all blank."
@@ -3889,20 +3915,27 @@ msgstr ""
 "Hataları Bul: Bu port için açık Sorun Bildirimlerini (meseleler/hatalar) "
 "aramanızı sağlayan bir bağlantı."
 
-#: www/faq.php:234
+#: www/faq.php:232
+#, php-format
+msgid ""
+"This search needs a Bugzilla account; see <a href=\"%s\">Why does Find Bugs "
+"say an account is required?</a>"
+msgstr ""
+
+#: www/faq.php:235
 msgid "New Bug: a link to open a new Problem Report (issue/bug) for this port."
 msgstr ""
 "Yeni Hata: Bu port için yeni bir Sorun Bildirimi (mesele/hata) açmaya "
 "yarayan bağlantı."
 
-#: www/faq.php:237
+#: www/faq.php:238
 msgid ""
 "New: This port has been recently added. A port is marked as new for 10 days."
 msgstr ""
 "Yeni: Bu port yakın zamanda eklendi. Bir port 10 gün kadar yeni olarak "
 "işaretlenir."
 
-#: www/faq.php:240
+#: www/faq.php:241
 #, php-format
 msgid ""
 "Forbidden: The port is marked as forbidden. If you view the port details, "
@@ -3915,7 +3948,7 @@ msgstr ""
 "Yasaklı bir porta ait paketler, paket derleyiciler tarafından derlenmez. Bu "
 "nedenle, %s çalışmayacaktır."
 
-#: www/faq.php:243
+#: www/faq.php:244
 #, php-format
 msgid ""
 "Broken: The port is marked as broken. Perhaps it won't compile. Maybe it "
@@ -3928,7 +3961,7 @@ msgstr ""
 "sebebini görebilirsiniz. Bozuk işaretlenen portlar için bir paket "
 "oluşturulmayacaktır. Bu yüzden, %s çalışmayacaktır."
 
-#: www/faq.php:246
+#: www/faq.php:247
 msgid ""
 "Deprecated: The port is marked as deprecated. Perhaps it has exceeded its "
 "lifetime or is obsolete."
@@ -3937,7 +3970,7 @@ msgstr ""
 "işaretlenmiştir. Muhtemelen kullanım ömrünü tamamlamıştır ya da artık "
 "geçerliliğini yitirmiştir."
 
-#: www/faq.php:249
+#: www/faq.php:250
 msgid ""
 "Expiration Date: The port has an expiration date. A port may be removed from "
 "the tree after this date. Often added in conjunction with Deprecated."
@@ -3946,7 +3979,7 @@ msgstr ""
 "söz konusu port ağaçtan kaldırılabilir. Genellikle \"kullanımdan "
 "kaldırılmış\" (deprecated) durumuyla birlikte eklenir."
 
-#: www/faq.php:252
+#: www/faq.php:253
 msgid ""
 "Expired: The port has passed the expiration date. A port may be removed from "
 "the tree after this date. Often added in conjunction with Deprecated."
@@ -3955,7 +3988,7 @@ msgstr ""
 "sonra port, ağaçtan (tree) kaldırılabilir. Genellikle \"kullanımdan "
 "kaldırılmış\" (Deprecated) durumuyla birlikte eklenir."
 
-#: www/faq.php:255
+#: www/faq.php:256
 #, php-format
 msgid ""
 "Ignore: The port is marked as ignore. It probably does not build. Packages "
@@ -3966,7 +3999,7 @@ msgstr ""
 "derlenemiyordur. \"Yoksay\" olarak işaretlenmiş portlara ait paketler, paket "
 "derleyiciler tarafından derlenmez. Bu nedenle, %s çalışmayacaktır."
 
-#: www/faq.php:258
+#: www/faq.php:259
 msgid ""
 "Files: If you click on this graphic, you will be taken to the list of files "
 "touched by the commit in question."
@@ -3974,7 +4007,7 @@ msgstr ""
 "Dosyalar: Bu grafiğe tıkladığınızda, söz konusu commit ile üzerinde "
 "değişiklik yapılan dosyaların listesine yönlendirilirsiniz."
 
-#: www/faq.php:261
+#: www/faq.php:262
 msgid ""
 "Refresh: The system is in the process of refreshing that port by inspecting "
 "the ports tree. You should rarely see this."
@@ -3982,7 +4015,7 @@ msgstr ""
 "Yenileme: Sistem, port ağacını inceleyerek ilgili portu yenileme "
 "sürecindedir. Bununla karşılaşma olasılığınız oldukça düşüktür."
 
-#: www/faq.php:262
+#: www/faq.php:263
 msgid ""
 "If you do see one, chances are that the port contains an error that prevents "
 "make(1) from running. For example:"
@@ -3990,7 +4023,7 @@ msgstr ""
 "Eğer bunlardan birini görürseniz, büyük olasılıkla port, make(1) komutunun "
 "çalışmasını engelleyen bir hata içeriyordur. Örneğin:"
 
-#: www/faq.php:271
+#: www/faq.php:272
 msgid ""
 "In such circumstances, the port committer is notified (if they have opted in "
 "to the FreshPorts Sanity Check Report) and they should fix the problem as "
@@ -4005,11 +4038,11 @@ msgstr ""
 "commitleri işleyip tamamladığında, yenileme simgeleri de ortadan "
 "kalkacaktır. Bu süreç birkaç saat sürebilir."
 
-#: www/faq.php:274
+#: www/faq.php:275
 msgid "Deleted: This port has been removed from the ports tree."
 msgstr "Silindi: Bu port, ports ağacından kaldırıldı."
 
-#: www/faq.php:277
+#: www/faq.php:278
 msgid ""
 "These icons are for older commits. At one time, FreshPorts parsed emails. "
 "This icon will appear alongside commits before the repo moved from <span "
@@ -4030,7 +4063,7 @@ msgstr ""
 "(FreshPorts'un \"message-id\" bilgisini saklamaya başladığı tarih) önceki "
 "commit mesajları için görüntülenmeyecektir."
 
-#: www/faq.php:280
+#: www/faq.php:281
 msgid ""
 "FreshPorts commit message: This will take you to the FreshPorts commit "
 "message and allow you to see all other ports which were affected by this "
@@ -4043,7 +4076,7 @@ msgstr ""
 "\"message-id\" verilerini saklamaya başladığı tarih) önceki commit mesajları "
 "için görüntülenmeyecektir."
 
-#: www/faq.php:283
+#: www/faq.php:284
 msgid ""
 "NOTE: This link has been made redundant by recent advances in the Files "
 "link. See next icon."
@@ -4051,7 +4084,7 @@ msgstr ""
 "NOT: Bu bağlantı, Dosyalar bağlantısındaki son gelişmeler sonucunda gereksiz "
 "hale gelmiştir. Bir sonraki simgeye bakın."
 
-#: www/faq.php:287
+#: www/faq.php:288
 msgid ""
 "Item is on one of your default watch lists: This port is on one of your "
 "default watch lists. Click this icon to remove the port from your default "
@@ -4062,7 +4095,7 @@ msgstr ""
 "listelerinizden kaldırmak için bu simgeye tıklayın. Bu simge yalnızca oturum "
 "açmış durumdaysanız görünür."
 
-#: www/faq.php:290
+#: www/faq.php:291
 msgid ""
 "Add item to your default watch lists: This port is not on any of your "
 "default watch lists. Click this icon to add the port to your default watch "
@@ -4072,7 +4105,7 @@ msgstr ""
 "listenizde değil. Portu varsayılan takip listenize eklemek için ikona "
 "tıklayın. Bu ikon sadece giriş yapmış olduğunuzda gözükür."
 
-#: www/faq.php:293
+#: www/faq.php:294
 msgid ""
 "Encoding Errors (some characters in this commit were removed): Some "
 "characters in this commit could not be stored, so FreshPorts removed them. "
@@ -4090,7 +4123,7 @@ msgstr ""
 "karakterler, commit e-postasının dönüştürülmesi sırasında kaybolan "
 "karakterlerdir."
 
-#: www/faq.php:296
+#: www/faq.php:297
 msgid ""
 "Watch List Count (WLC): This is the number of watch lists which are watching "
 "this port. This might give you an idea of the popularity of the port."
@@ -4098,7 +4131,7 @@ msgstr ""
 "Takip Listesi Sayısı (TLS): Bu, söz konusu portun takip edildiği listelerin "
 "sayısıdır. Bu değer, portun popülerliği hakkında size bir fikir verebilir."
 
-#: www/faq.php:299
+#: www/faq.php:300
 msgid ""
 "Git Repository: This link will take you to the Git Repository entry for this "
 "version of the file."
@@ -4106,7 +4139,7 @@ msgstr ""
 "Git Deposu: Bu bağlantı, dosyanın bu sürümüne ait Git Deposu kaydına "
 "yönlendirir."
 
-#: www/faq.php:302
+#: www/faq.php:303
 msgid ""
 "SVN Repository: This link will take you to the Subversion Repository entry "
 "for this version of the file."
@@ -4114,7 +4147,7 @@ msgstr ""
 "SVN Deposu: Bu bağlantı sizi Subversion Deposundaki dosyanın bu sürümüne "
 "götürür."
 
-#: www/faq.php:305
+#: www/faq.php:306
 msgid ""
 "CVS Repository: Deprecated, and historical. Probably does not appear much "
 "any more. This link will take you to the CVS Repository entry for this "
@@ -4124,7 +4157,7 @@ msgstr ""
 "rastlanmıyor olabilir. Bu bağlantı, dosyanın ilgili sürümü için CVS Deposu "
 "kaydına yönlendirir. Bu, çok daha eski commitler için geçerlidir."
 
-#: www/faq.php:308
+#: www/faq.php:309
 msgid ""
 "<a href=\"https://www.vuxml.org/freebsd/\">VuXML</a> vulnerability. Click "
 "icon for details."
@@ -4132,7 +4165,7 @@ msgstr ""
 "<a href=\"https://www.vuxml.org/freebsd/\">VuXML</a> güvenlik açıkları. Daha "
 "fazlası için ikona tıklayın."
 
-#: www/faq.php:311
+#: www/faq.php:312
 msgid ""
 "A past <a href=\"https://www.vuxml.org/freebsd/\">VuXML</a> vulnerability. "
 "Click icon for details. NOTE: A feature of security/vuxml is it names the "
@@ -4147,22 +4180,22 @@ msgstr ""
 "açıkları FreshPorts'ta görünmeyecektir. Bunun nedeni, FreshPorts'un geçmiş "
 "paket adlarını saklamamasıdır."
 
-#: www/faq.php:314
+#: www/faq.php:315
 msgid "This port has some restrictions on it."
 msgstr "Bu port için bazı kısıtlamalar var."
 
-#: www/faq.php:317
+#: www/faq.php:318
 msgid ""
 "This port has some restrictions with respect to being included on a CD-ROM."
 msgstr ""
 "Bu portun, bir CD-ROM'a dahil edilmesiyle ilgili bazı kısıtlamaları "
 "bulunmaktadır."
 
-#: www/faq.php:320
+#: www/faq.php:321
 msgid "This port will require interaction during installation."
 msgstr "Bu port, kurulum sırasında etkileşim gerektirecektir."
 
-#: www/faq.php:323
+#: www/faq.php:324
 msgid ""
 "Dependency Search: Action depends on context. Click on this icon to search "
 "for ports depending on the current port, ports maintained by the current "
@@ -4173,7 +4206,7 @@ msgstr ""
 "mevcut katkıcı tarafından yapılmış diğer commitleri aramak için bu simgeye "
 "tıklayın."
 
-#: www/faq.php:326
+#: www/faq.php:327
 msgid ""
 "Revision details. Click on the Files icon in the commit history and you'll "
 "see what files in this port were touched by this commit. Click on the "
@@ -4185,7 +4218,7 @@ msgstr ""
 "görebilirsiniz. İlgili commit ile bağlantılı dosya revizyonunu görüntülemek "
 "için Revizyon ayrıntıları seçeneğine tıklayın."
 
-#: www/faq.php:329
+#: www/faq.php:330
 msgid ""
 "Annotate: If you click on this graphic, you will be taken to a view of the "
 "file in question, with a listing of the commits that last changed each line."
@@ -4194,7 +4227,7 @@ msgstr ""
 "değişiklik yapan en son commitleri içeren listenin görünümüne "
 "yönlendirileceksiniz."
 
-#: www/faq.php:332
+#: www/faq.php:333
 msgid ""
 "Diff. Click on the Files icon in the commit history and you'll see what "
 "files in this port were touched by this commit. Click on the Diff icon to "
@@ -4205,7 +4238,7 @@ msgstr ""
 "görebilirsiniz. Dosyanın bu revizyonu ile bir önceki revizyonu arasındaki "
 "farkı görüntülemek için Fark (Diff) simgesine tıklayın."
 
-#: www/faq.php:335
+#: www/faq.php:336
 msgid ""
 "Sanity Test Failures. The maintainers and committers are good. But sometimes "
 "a mistake slips through. This records the mistake to make it easier for "
@@ -4218,7 +4251,7 @@ msgstr ""
 "amacıyla tutulur. Eğer bir commitin yanında bu simgeyi görüyorsanız, o "
 "commit bir Sağlamlık Testi'nden geçememiş demektir."
 
-#: www/faq.php:338
+#: www/faq.php:339
 msgid ""
 "Flagged Commit. This commit is on your list of flagged commits. Why would "
 "you flag a commit? Perhaps you want to review that commit. Perhaps you want "
@@ -4229,11 +4262,11 @@ msgstr ""
 "ya da daha sonra başka bir dala aktarmayı (MFC) planlıyorsunuzdur. Commiti "
 "işaretleme listenizden kaldırmak için bu simgeye tıklayın."
 
-#: www/faq.php:341
+#: www/faq.php:342
 msgid "Click on this icon to add the commit to your flagged list."
 msgstr "Commiti işaretli listenize eklemek için bu simgeye tıklayın."
 
-#: www/faq.php:344
+#: www/faq.php:345
 msgid ""
 "Ascending / Descending: These icons appear on particular tables and allow "
 "changing the order rows are sorted by."
@@ -4241,11 +4274,11 @@ msgstr ""
 "Artan / Azalan: Bu ikonlar belirli tablolarda gözüküp, satırların "
 "sıralamasını değiştirilebilmesini sağlayacaktır."
 
-#: www/faq.php:348
+#: www/faq.php:349
 msgid "Why don't my old bookmarks work?"
 msgstr "Eski yer imlerim neden çalışmıyor?"
 
-#: www/faq.php:353
+#: www/faq.php:354
 #, php-format
 msgid ""
 "Many things changed between FP1 and FP2. The most major change was in the "
@@ -4264,7 +4297,7 @@ msgstr ""
 "sonucunda, birçok dahili kimlik (ID) ve değer artık geçerliliğini yitirdi. "
 "Dolayısıyla, %s gibi URL'ler artık çalışmıyor."
 
-#: www/faq.php:356
+#: www/faq.php:357
 msgid ""
 "If it is any consolation, the new URLs are transparent and permanent. They "
 "are of the form &lt;category&gt;/&lt;port&gt;."
@@ -4272,21 +4305,21 @@ msgstr ""
 "Bir nebze teselli olacaksa, yeni URL'ler şeffaf ve kalıcıdır. Bunlar "
 "&lt;kategori&gt;/&lt;port&gt; biçimindedir."
 
-#: www/faq.php:360
+#: www/faq.php:361
 msgid "Do you have any news feeds?"
 msgstr "Haber akışınız var mı?"
 
-#: www/faq.php:365
+#: www/faq.php:366
 msgid "Yes. Read <a href=\"/backend/newsfeeds.php\">all about it</a>!"
 msgstr ""
 "Evet. Hakkındaki <a href=\"/backend/newsfeeds.php\">her şeyi</a> okuyun!"
 
-#: www/faq.php:369
+#: www/faq.php:370
 msgid "Can the main page load any faster?"
 msgstr "Anasayfa daha hızlı yüklenebilir mi?"
 
 #. TRANSLATORS: %s is a link to the FreshPorts home page URL.
-#: www/faq.php:376
+#: www/faq.php:377
 #, php-format
 msgid ""
 "%s is the main page of this website. It contains a lot of information. You "
@@ -4295,12 +4328,12 @@ msgstr ""
 "%s bu websitenin anasayfasıdır ve birçok bilgi içerir. Bu bilgilerin "
 "bazılarını kırpmak için parametreler kullanabilirsiniz."
 
-#: www/faq.php:379
+#: www/faq.php:380
 #, php-format
 msgid "Try this URL: %s"
 msgstr "Bu bağlantıyı deneyin: %s"
 
-#: www/faq.php:383
+#: www/faq.php:384
 msgid ""
 "<b>num</b> - number of ports to show (regardless of commits so the last "
 "commit may not list fully). The valid values are 10..100."
@@ -4309,7 +4342,7 @@ msgstr ""
 "son commit tam olarak listelenmeyebilir). Geçerli değerler 10 ile 100 "
 "arasındadır."
 
-#: www/faq.php:386
+#: www/faq.php:387
 msgid ""
 "<b>days</b> - number of summary days (in the right hand column) to display. "
 "The valid values are 0..9."
@@ -4317,7 +4350,7 @@ msgstr ""
 "<b>günlük</b> - (sağdaki sütunda) gösterilecek günlük özetlerin sayısı. "
 "Geçerli değerler: 0..9."
 
-#: www/faq.php:389
+#: www/faq.php:390
 msgid ""
 "<b>dailysummary</b> - similar to days, but displays a summary of the days "
 "instead of a link to a page of commits for that day."
@@ -4325,41 +4358,41 @@ msgstr ""
 "<b>günlüközet</b> - günlüğe benzer, ama o gün için commitleri göstermek "
 "yerine günlerin özetini gösterir."
 
-#: www/faq.php:392
+#: www/faq.php:393
 msgid "Here are a few examples:"
 msgstr "İşte birkaç örnek:"
 
-#: www/faq.php:397
+#: www/faq.php:398
 msgid "URL"
 msgstr "Bağlantı"
 
-#: www/faq.php:400
+#: www/faq.php:401
 msgid "The last ten ports"
 msgstr "Son 10 port"
 
-#: www/faq.php:404
+#: www/faq.php:405
 msgid "Same as above, but show only two days of previous commits"
 msgstr ""
 "Yukarıdakiyle aynı, ancak yalnızca önceki iki güne ait commitleri göster"
 
-#: www/faq.php:408
+#: www/faq.php:409
 msgid "Same as above, but show summaries instead of a link to another page"
 msgstr ""
 "Yukarıdakiyle aynı; ancak başka bir sayfaya bağlantı vermek yerine özetleri "
 "gösterin"
 
-#: www/faq.php:414
+#: www/faq.php:415
 msgid ""
 "<b>NOTE:</b> Effective 13 November 2003, these parameters are no longer "
 "available."
 msgstr ""
 "<b>NOT:</b> 13 Kasım 2003 itibariyle, bu parametreler artık kullanım dışıdır."
 
-#: www/faq.php:418
+#: www/faq.php:419
 msgid "How can I view the commits for a particular day?"
 msgstr "Belirli bir güne ait commitleri nasıl görüntüleyebilirim?"
 
-#: www/faq.php:423
+#: www/faq.php:424
 #, php-format
 msgid ""
 "Yes, you can. %s displays all the commits for today (relative to the current "
@@ -4368,7 +4401,7 @@ msgstr ""
 "Evet, yapabilirsiniz. %s, (mevcut sunucu saatine göre) bugüne ait tüm "
 "commitleri görüntüler."
 
-#: www/faq.php:426
+#: www/faq.php:427
 #, php-format
 msgid ""
 "You can also pass a parameter and view the commits for a given day. For "
@@ -4378,7 +4411,7 @@ msgstr ""
 "görüntüleyebilirsiniz. Örneğin, %s ifadesi 19 Kasım 2002 tarihindeki tüm "
 "commitleri gösterecektir"
 
-#: www/faq.php:429
+#: www/faq.php:430
 msgid ""
 "The date should be of the format YYYY/MM/DD but I'm sure different formats "
 "will work. If the code has trouble figuring out what date you mean, it will "
@@ -4388,12 +4421,12 @@ msgstr ""
 "çalışacağından eminim. Eğerki sitemiz sizin hangi tarihten bahsettiğinizi "
 "anlayamazsa, bir tahmin yapıp, tarihin değiştirildiğini bildirecektir."
 
-#: www/faq.php:432
+#: www/faq.php:433
 msgid "Why can't I add a port to my watch list?"
 msgstr "Neden takip listeme bir port ekleyemiyorum?"
 
 #. TRANSLATORS: %1$s is the 'add to watch list' icon, %2$s is the 'on your watch list' icon.
-#: www/faq.php:439
+#: www/faq.php:440
 #, php-format
 msgid ""
 "You have clicked on the %1$s icon and it doesn't change to a %2$s. Yes, I've "
@@ -4412,7 +4445,7 @@ msgstr ""
 "ardından Varsayılan Olarak Ayarla düğmesine tıklayın."
 
 #. TRANSLATORS: %1$s is the 'on your watch list' icon, %2$s is the 'add to watch list' icon.
-#: www/faq.php:444
+#: www/faq.php:445
 #, php-format
 msgid ""
 "NOTE: The %1$s will only appear beside a port that is on one of your default "
@@ -4428,19 +4461,19 @@ msgstr ""
 "maintenance.php\">takip listesi ayarlarınız</a> üzerinden varsayılan takip "
 "listelerinizi belirlemeyi deneyin."
 
-#: www/faq.php:447
+#: www/faq.php:448
 msgid "Why doesn't this port appear on my watch list?"
 msgstr "Bu port neden takip listemde gözükmüyor?"
 
-#: www/faq.php:452
+#: www/faq.php:453
 msgid "Please refer to the above question."
 msgstr "Lütfen yukarıdaki soruya bakınız."
 
-#: www/faq.php:455
+#: www/faq.php:456
 msgid "What are Port Moves?"
 msgstr "Port taşınması nedir?"
 
-#: www/faq.php:460
+#: www/faq.php:461
 #, php-format
 msgid ""
 "Some ports (for example <a href=\"/net/\">net</a>/<a href=\"/net/gift/"
@@ -4451,11 +4484,11 @@ msgstr ""
 "a>), \"Port Taşınmaları\" başlıklı bir bölüme sahiptir. FreshPorts, "
 "portlarla ilgili bilgileri %s üzerindeki commitlerden elde eder."
 
-#: www/faq.php:460
+#: www/faq.php:461
 msgid "repository"
 msgstr "paket deposu"
 
-#: www/faq.php:462
+#: www/faq.php:463
 msgid ""
 "With <span class=\"cmd\">subversion</span>, there could be a manual change "
 "to the repository, not creating a commit email. Such moves were often "
@@ -4470,7 +4503,7 @@ msgstr ""
 "taşınmasını sağlıyor olabiliyordu. Böyle bir değişiklik, port geçmişinin "
 "korunmasını sağlamak amacıyla yapılıyordu."
 
-#: www/faq.php:464
+#: www/faq.php:465
 msgid ""
 "With <span class=\"cmd\">git</span>, <i>repo-copies</i> do not occur; the "
 "changes are accomplished via commits."
@@ -4478,7 +4511,7 @@ msgstr ""
 "<span class=\"cmd\">git</span> ile <i>depo kopyaları</i> (repo-copies) "
 "oluşmaz; değişiklikler commitler aracılığıyla gerçekleştirilir."
 
-#: www/faq.php:467
+#: www/faq.php:468
 msgid ""
 "Such moves/commits are documented in <a href=\"/MOVED\">/usr/ports/MOVED</"
 "a>. FreshPorts parses this file and records these changes in its database."
@@ -4487,21 +4520,21 @@ msgstr ""
 "dosyasında belgelenir. FreshPorts bu dosyayı işler ve değişiklikleri "
 "veritabanına kaydeder."
 
-#: www/faq.php:470
+#: www/faq.php:471
 msgid "This new feature was added on 31 December 2003."
 msgstr "Bu yeni özellik 31 Aralık 2003 tarihinde eklendi."
 
-#: www/faq.php:474
+#: www/faq.php:475
 msgid "What is /usr/ports/UPDATING?"
 msgstr "/usr/ports/UPDATING nedir?"
 
-#: www/faq.php:479
+#: www/faq.php:480
 #, php-format
 msgid "%1$s is similar to %2$s, but for ports, not for the source tree."
 msgstr ""
 "%1$s ile %2$s benziyor, ama portlar için, kaynak kodu (src) ağacı için değil."
 
-#: www/faq.php:482
+#: www/faq.php:483
 msgid ""
 "FreshPorts parses this file and attempts to relate the entries to any ports "
 "it can find. Such relations are not always possible. We do the best we can. "
@@ -4514,11 +4547,11 @@ msgstr ""
 "openldap22-client/\">net/openldap22-client</a> portu, ne beklenebileceğine "
 "dair iyi bir örnektir."
 
-#: www/faq.php:486
+#: www/faq.php:487
 msgid "What are Master/Slave ports?"
 msgstr "Ana/türeme (Master/Slave) portlar nelerdir?"
 
-#: www/faq.php:491
+#: www/faq.php:492
 #, php-format
 msgid ""
 "Some ports are so similar to another port that it makes sense to maintain "
@@ -4529,7 +4562,7 @@ msgstr ""
 "diğerindeki farklılıkları ayrıca belirtmek mantıklı olabilir. Bu durum, %1$s "
 "ile %2$s arasındaki ilişkiye kısmen benzer."
 
-#: www/faq.php:494
+#: www/faq.php:495
 msgid ""
 "A good example is <a href=\"/www/\">www</a>/<a href=\"/www/"
 "mod_php4\">mod_php4</a>. You can see that the <b>master port</b> for that is "
@@ -4543,11 +4576,11 @@ msgstr ""
 "görebilirsiniz. Buna karşılık, <a href=\"/lang/\">lang</a>/<a href=\"/lang/"
 "php4/\">php4</a> ise çeşitli <b>türeme portları</b> (slave ports) listeler."
 
-#: www/faq.php:497
+#: www/faq.php:498
 msgid "The ability to add this feature is because of this patch:"
 msgstr "Bu özelliğin eklenebilmesi, söz konusu yama sayesindedir:"
 
-#: www/faq.php:522
+#: www/faq.php:523
 msgid ""
 "The FreeBSD tree has no defined method for handling master/slave ports. It "
 "is because of this that FreshPorts never attempted to refresh slave ports "
@@ -4560,7 +4593,7 @@ msgstr ""
 "çalışmamıştır. Artık büyük ölçüde güvenilir bir yönteme sahip olduğumuzdan, "
 "bir ana port güncellendiğinde tüm türeme portlar da yenilenmektedir."
 
-#: www/faq.php:525
+#: www/faq.php:526
 msgid ""
 "This method works for all but 40 ports which are involved in a master/slave "
 "relationship. It is hoped that those 40 are fixed soon. It is also hoped "
@@ -4571,11 +4604,11 @@ msgstr ""
 "sorunun kısa süre içinde giderilmesi umulmaktadır. Ayrıca, yukarıdaki "
 "yamanın da Ports ağacına dahil edilmesi beklenmektedir."
 
-#: www/faq.php:529
+#: www/faq.php:530
 msgid "What is this \"to add the package\" stuff?"
 msgstr "Bu \"paketi ekleme\" olayı da ne?"
 
-#: www/faq.php:534
+#: www/faq.php:535
 msgid ""
 "Included within the port description is the instruction for adding the "
 "package. This information can be important when the package name does not "
@@ -4589,7 +4622,7 @@ msgstr ""
 "clients/\">XFree86-4-clients</a>'tir. Bu paketi eklemek için kullanılan "
 "komut şöyledir:"
 
-#: www/faq.php:541
+#: www/faq.php:542
 msgid ""
 "This normally isn't a problem, but for the 1900 or so ports which are "
 "different, this information is very useful."
@@ -4597,7 +4630,7 @@ msgstr ""
 "Bu normalde bir sorun teşkil etmez; ancak farklı olan yaklaşık 1900 port "
 "için bu bilgi oldukça faydalıdır."
 
-#: www/faq.php:544
+#: www/faq.php:545
 #, php-format
 msgid ""
 "If the %1$s information does not appear, you'll be told why there is no "
@@ -4607,7 +4640,7 @@ msgstr ""
 "bildirilecektir. Bu durum, portun Makefile dosyasındaki %2$s değişkeni "
 "tarafından kontrol edilir."
 
-#: www/faq.php:547
+#: www/faq.php:548
 #, php-format
 msgid ""
 "Broken, ignored, and forbidden ports are not built by the package cluster. "
@@ -4616,11 +4649,11 @@ msgstr ""
 "Bozuk, yoksayılan ve yasaklanan portlar için bir paket derlenmez. Bu yüzden, "
 "%s için kullanılabilecek bir paket yok."
 
-#: www/faq.php:550
+#: www/faq.php:551
 msgid "Why does the search page use GET and not POST?"
 msgstr "Arama sayfası neden POST yerine GET kullanıyor?"
 
-#: www/faq.php:555
+#: www/faq.php:556
 #, php-format
 msgid ""
 "If you visit the <a href=\"/search.php\">search</a> page, and you run a "
@@ -4629,11 +4662,11 @@ msgstr ""
 "<a href=\"/search.php\">Arama</a> sayfasını ziyaret edip bir arama "
 "gerçekleştirdiğinizde, URL'nin oldukça uzadığını göreceksiniz. Örneğin: %s."
 
-#: www/faq.php:555
+#: www/faq.php:556
 msgid "this really long link"
 msgstr "bu çok uzun bağlantı"
 
-#: www/faq.php:557
+#: www/faq.php:558
 msgid ""
 "Long URLs occur like that because the search form uses a GET. A long URL "
 "would not occur if it was using a POST. The long URLs are useful because "
@@ -4645,7 +4678,7 @@ msgstr ""
 "favori aramalarınızı yer imlerine eklemenize olanak tanıdığı için "
 "kullanışlıdır. İşte bu yüzden POST yerine GET yöntemi tercih edilir."
 
-#: www/faq.php:560
+#: www/faq.php:561
 msgid ""
 "It also makes it easier to <a href=\"https://validator.w3.org/\">validate "
 "the HTML</a> if you can provide a URL that exercises all the options that "
@@ -4655,11 +4688,11 @@ msgstr ""
 "sağlayabilirseniz, <a href=\"https://validator.w3.org/\">HTML doğrulama</a> "
 "işlemi de kolaylaşır."
 
-#: www/faq.php:563
+#: www/faq.php:564
 msgid "What are all those fields I can search on?"
 msgstr "Arama yapabileceğim tüm o alanlar nelerdir?"
 
-#: www/faq.php:568
+#: www/faq.php:569
 msgid ""
 "For those familiar with the FreeBSD ports structure, the following fields "
 "indicate their origin:"
@@ -4667,64 +4700,64 @@ msgstr ""
 "FreeBSD ports yapısına aşina olanlar için, aşağıdaki alanlar bunların "
 "kökenini belirtir:"
 
-#: www/faq.php:572
+#: www/faq.php:573
 msgid "Field"
 msgstr "Alan"
 
-#: www/faq.php:572
+#: www/faq.php:573
 msgid "Origin"
 msgstr "Köken"
 
-#: www/faq.php:573 www/search.php:1237
+#: www/faq.php:574 www/search.php:1237
 msgid "Port Name"
 msgstr "Port Adı"
 
-#: www/faq.php:574 www/search.php:1234
+#: www/faq.php:575 www/search.php:1234
 msgid "Package Name"
 msgstr "Paket Adı"
 
-#: www/faq.php:575
+#: www/faq.php:576
 msgid "Latest Link"
 msgstr "En yeni bağlantı"
 
-#: www/faq.php:576 www/ports-conflicts.php:37 www/search.php:1230
+#: www/faq.php:577 www/ports-conflicts.php:37 www/search.php:1230
 msgid "Maintainer"
 msgstr "Sorumlu"
 
-#: www/faq.php:577 www/search.php:1238
+#: www/faq.php:578 www/search.php:1238
 msgid "Short Description"
 msgstr "Kısa Açıklama"
 
-#: www/faq.php:578 www/search.php:1229
+#: www/faq.php:579 www/search.php:1229
 msgid "Long Description"
 msgstr "Uzun Açıklama"
 
-#: www/faq.php:579 www/search.php:1223
+#: www/faq.php:580 www/search.php:1223
 msgid "Depends Build"
 msgstr "Derleme Bağımlılıkları"
 
-#: www/faq.php:580 www/search.php:1224
+#: www/faq.php:581 www/search.php:1224
 msgid "Depends Lib"
 msgstr "Kütüphane Bağımlılıkları"
 
-#: www/faq.php:581 www/search.php:1225
+#: www/faq.php:582 www/search.php:1225
 msgid "Depends Run"
 msgstr "Çalıştırma Bağımlılıkları"
 
-#: www/faq.php:582 www/search.php:1233
+#: www/faq.php:583 www/search.php:1233
 msgid "Message ID"
 msgstr "Mesaj NO"
 
-#: www/faq.php:582
+#: www/faq.php:583
 msgid "The message id in the original commit email"
 msgstr "Orijinal commit e-postasındaki mesaj numarası"
 
-#: www/faq.php:583 www/faq.php:584
+#: www/faq.php:584 www/faq.php:585
 #, php-format
 msgid "output from %s"
 msgstr "%s çıktısı"
 
-#: www/faq.php:587
+#: www/faq.php:588
 #, php-format
 msgid ""
 "For all of the above origins, you can obtain the value using %s. For example:"
@@ -4732,18 +4765,18 @@ msgstr ""
 "Yukarıdaki tüm kaynaklar için, %s kullanarak değeri elde edebilirsiniz. "
 "Örneğin:"
 
-#: www/faq.php:596
+#: www/faq.php:597
 #, php-format
 msgid ""
 "This value is obtained from a file in the port directory. For example %s."
 msgstr "Bu değer, port dizinindeki bir dosyadan elde edilir. Örneğin: %s."
 
-#: www/faq.php:599
+#: www/faq.php:600
 msgid ""
 "Where did this \"People watching this port, also watch\" feature come from?"
 msgstr "\"Bu portu izleyenler şunları da izliyor\" özelliği nereden çıktı?"
 
-#: www/faq.php:604
+#: www/faq.php:605
 msgid ""
 "Like many FreshPorts features, this idea came from someone else. Florent "
 "Thoumie mentioned something about extending the ports system to include "
@@ -4758,7 +4791,7 @@ msgstr ""
 "kullanıcıya beraberinde linuxflashplugin'i de kurmasını önerebilmesine "
 "olanak tanırdı."
 
-#: www/faq.php:607
+#: www/faq.php:608
 msgid ""
 "It was from this concept that I came up with \"People watching this port..."
 "\". This information is obtained by:"
@@ -4766,31 +4799,31 @@ msgstr ""
 "İşte bu kavramdan yola çıkarak \"Bu portu izleyen kişiler...\" ifadesini "
 "ortaya çıkardım. Bu bilgi şununla elde edilir:"
 
-#: www/faq.php:609
+#: www/faq.php:610
 msgid "FreshPorts takes the port you are looking at"
 msgstr "FreshPorts, incelemekte olduğunuz portu alır"
 
-#: www/faq.php:610
+#: www/faq.php:611
 msgid "It finds all the watch lists that this port appears on"
 msgstr "Bu portun yer aldığı tüm takip listelerini bulur"
 
-#: www/faq.php:611
+#: www/faq.php:612
 msgid "It finds the top 5 most popular ports on those lists"
 msgstr "Bu listelerdeki en popüler 5 portu bulur"
 
-#: www/faq.php:612
+#: www/faq.php:613
 msgid "FreshPorts shows you the results"
 msgstr "FreshPorts sonuçları size gösterir"
 
-#: www/faq.php:616
+#: www/faq.php:617
 msgid "All of this takes about 55ms."
 msgstr "Tüm bunlar yaklaşık 55 milisaniye sürer."
 
-#: www/faq.php:619
+#: www/faq.php:620
 msgid "What do you mean, the master port has been updated?"
 msgstr "\"Ana (master) port güncellendi\" de ne demek?"
 
-#: www/faq.php:624
+#: www/faq.php:625
 msgid ""
 "For some slave ports, you may see a message like this, just above the "
 "<b>Commit History</b>:"
@@ -4798,7 +4831,7 @@ msgstr ""
 "Bazı türeme (slave) portlar için, <b>Commit Geçmişi</b> kısmının hemen "
 "üzerinde şuna benzer bir mesaj görebilirsiniz:"
 
-#: www/faq.php:627
+#: www/faq.php:628
 msgid ""
 "NOTE: This slave port may no longer be vulnerable to issues shown below "
 "because the master port has been updated."
@@ -4806,7 +4839,7 @@ msgstr ""
 "NOT: Ana port güncellendiği için, bu ikincil (slave) port artık aşağıda "
 "gösterilen sorunlara karşı savunmasız olmayabilir."
 
-#: www/faq.php:631
+#: www/faq.php:632
 msgid ""
 "Slave ports can be updated with a commit against the master port. A commit "
 "against the master port will affect any slave ports. If a <a href=\"https://"
@@ -4823,7 +4856,7 @@ msgstr ""
 "commit türeme portun kayıtlarında görünmeyeceğinden, türeme portun hâlâ "
 "savunmasız olduğu yönünde yanlış bir izlenim oluşabilir."
 
-#: www/faq.php:634
+#: www/faq.php:635
 msgid ""
 "The above notice serves as a reminder that the slave port may no longer be "
 "vulnerable."
@@ -4831,11 +4864,11 @@ msgstr ""
 "Yukarıdaki bildirim, türeme portun (slave port) artık savunmasız durumda "
 "olmayabileceğini hatırlatmak amacı taşımaktadır."
 
-#: www/faq.php:637
+#: www/faq.php:638
 msgid "How does FreshPorts determine the master sites?"
 msgstr "FreshPorts, ana siteleri nasıl belirler?"
 
-#: www/faq.php:642
+#: www/faq.php:643
 msgid ""
 "Each port displays the master sites from which its distfiles can be "
 "downloaded. This information is obtained from \"make master-sites-all\". "
@@ -4849,7 +4882,7 @@ msgstr ""
 "Edwin Groothuis, bu konuyu söz konusu <a href=\"https://docs.freebsd.org/cgi/"
 "mid.cgi?20041219204057.GE63708\">e-postada</a> açıklamaktadır."
 
-#: www/faq.php:645
+#: www/faq.php:646
 msgid ""
 "In short, FreshPorts displays the list of master sites that should contain "
 "all the distfiles. That is why we use that value, and not one of the other "
@@ -4859,11 +4892,11 @@ msgstr ""
 "sitelerin listesini görüntüler. İşte bu yüzden, diğer seçenekler yerine bu "
 "değeri kullanıyoruz."
 
-#: www/faq.php:648
+#: www/faq.php:649
 msgid "Why don't you obscure email addresses?"
 msgstr "E-posta adreslerini neden gizlemiyorsunuz?"
 
-#: www/faq.php:653
+#: www/faq.php:654
 msgid ""
 "FreshPorts used to obscure email addresses, but we don't any more. We "
 "realised that every email address on FreshPorts is already somewhere else "
@@ -4873,19 +4906,19 @@ msgstr ""
 "yapmıyoruz. FreshPorts'ta yer alan her bir e-posta adresinin aslında zaten "
 "başka bir yerde mevcut olduğunu fark ettik. Örneğin:"
 
-#: www/faq.php:656
+#: www/faq.php:657
 msgid "www/ports pages"
 msgstr "www/ports sayfaları"
 
-#: www/faq.php:658
+#: www/faq.php:659
 msgid "fenner's output"
 msgstr "fenner'in çıktısı"
 
-#: www/faq.php:660
+#: www/faq.php:661
 msgid "cvsweb (now deprecated)"
 msgstr "cvsweb (artık tarihi geçti)"
 
-#: www/faq.php:661
+#: www/faq.php:662
 msgid ""
 "<span class=\"cmd\">subversion</span> (still online, but replaced by <span "
 "class=\"cmd\">git</span>)"
@@ -4893,7 +4926,7 @@ msgstr ""
 "<span class=\"cmd\">subversion</span> (hala çalışıyor, ama yerini <span "
 "class=\"cmd\">git</span> aldı)"
 
-#: www/faq.php:666
+#: www/faq.php:667
 msgid ""
 "In short, it doesn't make sense to obscure that which is freely available "
 "elsewhere."
@@ -4901,7 +4934,7 @@ msgstr ""
 "Kısacası, başka yerlerde serbestçe erişilebilen bir şeyi gizlemenin bir "
 "anlamı yoktur."
 
-#: www/faq.php:670
+#: www/faq.php:671
 msgid ""
 "Similarly, we do not entertain requests to remove information from our "
 "website. We only report upon what exists elsewhere."
@@ -4910,17 +4943,17 @@ msgstr ""
 "dikkate almıyoruz. Biz yalnızca başka yerlerde hâlihazırda mevcut olan "
 "bilgileri aktarıyoruz."
 
-#: www/faq.php:675
+#: www/faq.php:676
 msgid ""
 "Why does the PORTVERSION at the top of page differ from that of the first "
 "commit?"
 msgstr "Sayfanın en üstündeki PORTVERSION, neden ilk committekinden farklı?"
 
-#: www/faq.php:680
+#: www/faq.php:681
 msgid "This question refers to a port page."
 msgstr "Bu soru, bir port sayfasıyla ilgilidir."
 
-#: www/faq.php:683
+#: www/faq.php:684
 msgid ""
 "This situation usually occurs with MASTER/SLAVE ports. The Master port is "
 "updated with a new REVISION. No commit is done against the Slave port. "
@@ -4938,21 +4971,21 @@ msgstr ""
 "yükseltilmişken türeme (slave) portu kurmanız durumunda elde edeceğiniz "
 "REVISION (revizyon) değerini yansıtır."
 
-#: www/faq.php:686
+#: www/faq.php:687
 msgid "What HTML anchors exist?"
 msgstr "Hangi HTML çapaları mevcuttur?"
 
-#: www/faq.php:690
+#: www/faq.php:691
 msgid "Anchors in port pages include:"
 msgstr "Port sayfalarındaki bağlantı çapaları şunları içerir:"
 
-#: www/faq.php:730
+#: www/faq.php:731
 msgid "Anchors make it easier to link to sections within pages."
 msgstr ""
 "Bağlantı çapaları, sayfalardaki belirli kısımlara bağlantı oluşturmayı "
 "kolaylaştırır."
 
-#: www/faq.php:733
+#: www/faq.php:734
 #, php-format
 msgid ""
 "For example, this link – note the %s at its tail – takes you to the commit "
@@ -4961,7 +4994,7 @@ msgstr ""
 "Örneğin, şu bağlantı – sonundaki %s kısmına dikkat edin – sizi security/"
 "acme.sh için commit geçmişine götürür:"
 
-#: www/faq.php:739
+#: www/faq.php:740
 #, php-format
 msgid ""
 "Each of these sections has a %s link beside its heading. Click it, or copy "
@@ -4971,19 +5004,19 @@ msgstr ""
 "konusu bölüme giden bir bağlantı elde etmek için bu bağlantıya tıklayın veya "
 "onu kopyalayın."
 
-#: www/faq.php:742
+#: www/faq.php:743
 msgid "Enjoy. We can add more anchors upon request."
 msgstr "Keyfini çıkarın. Talep üzerine daha fazla çapa ekleyebiliriz."
 
-#: www/faq.php:746
+#: www/faq.php:747
 msgid "Can I get alerts for new packages?"
 msgstr "Yeni paketler için bildirim alabilir miyim?"
 
-#: www/faq.php:750
+#: www/faq.php:751
 msgid "Yes, yes, you can."
 msgstr "Evet, evet, yapabilirsiniz."
 
-#: www/faq.php:752
+#: www/faq.php:753
 msgid ""
 "Not only can FreshPorts email you when one of your watched ports is updated, "
 "it can also email you when the package is ready to install."
@@ -4992,7 +5025,7 @@ msgstr ""
 "posta göndermekle kalmaz; aynı zamanda paket kuruluma hazır hale geldiğinde "
 "de size e-posta gönderebilir."
 
-#: www/faq.php:754
+#: www/faq.php:755
 msgid ""
 "FreshPorts polls the available FreeBSD repo builds on an hourly basis. It "
 "uses that information to display the packages available under various ABI "
@@ -5009,11 +5042,11 @@ msgstr ""
 "yapılmamaktadır. FreshPorts, desteklenen FreeBSD sürümleri listesinden hangi "
 "ana sürümün \"CURRENT\" olduğunu bilir."
 
-#: www/faq.php:756
+#: www/faq.php:757
 msgid "To get new package notifications, follow these steps:"
 msgstr "Yeni paket bildirimleri almak için şu adımları izleyin:"
 
-#: www/faq.php:759
+#: www/faq.php:760
 msgid ""
 "Click on <a href=\"/report-subscriptions.php\">Report Subscriptions</a>, "
 "under <i>Watch Lists</i> in the right hand column"
@@ -5021,15 +5054,15 @@ msgstr ""
 "Sağ taraftaki sütunda bulunan <i>Takip Listeleri</i>nin altındaki <a href=\"/"
 "report-subscriptions.php\">Rapor Abonelikleri</a>ne tıklayın"
 
-#: www/faq.php:760
+#: www/faq.php:761
 msgid "Check the <i>New Package Notification</i> box"
 msgstr "<i>Yeni Paket Bildirimi</i> kutusunu işaretleyin"
 
-#: www/faq.php:761
+#: www/faq.php:762
 msgid "click on Update"
 msgstr "güncelle'ye tıkla"
 
-#: www/faq.php:762
+#: www/faq.php:763
 msgid ""
 "Again under <i>Watch Lists</i>, this time, click on <a href=\"/report-"
 "package-notifications.php\">ABI Package Subscriptions</a> to select the ABI "
@@ -5039,41 +5072,41 @@ msgstr ""
 "almak istediğiniz ABI'yı seçmek için <a href=\"/report-package-"
 "notifications.php\">ABI Paket Abonelikleri</a>ne tıklayın"
 
-#: www/faq.php:763
+#: www/faq.php:764
 msgid ""
 "On this page, select one or more items from each of the first three boxes:"
 msgstr "Bu sayfada, ilk üç kutunun her birinden bir veya daha fazla öğe seçin:"
 
-#: www/faq.php:765
+#: www/faq.php:766
 msgid "watch lists (first box)"
 msgstr "takip listeleri (ilk kutu)"
 
-#: www/faq.php:766
+#: www/faq.php:767
 msgid "ABI (second box)"
 msgstr "ABI (ikinci kutu)"
 
-#: www/faq.php:767
+#: www/faq.php:768
 msgid "one or both of quarterly and latest (third box)"
 msgstr "üç aylık ve/veya en güncel olan (üçüncü kutu)"
 
-#: www/faq.php:769
+#: www/faq.php:770
 msgid "and click on <i>Add</i>"
 msgstr "ve <i>Ekle</i>ye tıklayın"
 
-#: www/faq.php:773
+#: www/faq.php:774
 msgid "When the next updates arrive, you'll get an email."
 msgstr "Bir sonraki güncellemeler geldiğinde bir e-posta alacaksınız."
 
-#: www/faq.php:777
+#: www/faq.php:778
 msgid "Why is a particular ABI not listed at FreshPorts?"
 msgstr "Belirli bir ABI neden FreshPorts'ta listelenmiyor?"
 
-#: www/faq.php:781
+#: www/faq.php:782
 #, php-format
 msgid "FreshPorts covers the ABIs published at %s."
 msgstr "FreshPorts, %s adresinde yayımlanan ABI'leri kapsar."
 
-#: www/faq.php:783
+#: www/faq.php:784
 msgid ""
 "In general, the FreeBSD Project does not build quarterly branches for "
 "whatever branch is CURRENT."
@@ -5081,7 +5114,7 @@ msgstr ""
 "Genel olarak, FreeBSD Projesi, o anki CURRENT dalı için üç aylık (quarterly) "
 "dallar oluşturmaz."
 
-#: www/faq.php:785
+#: www/faq.php:786
 msgid ""
 "Some ABIs on that page are marked <i>(only pkgbase is updated)</i>. Only the "
 "base system is built for them, not the ports tree, so there are no packages "
@@ -5091,7 +5124,7 @@ msgstr ""
 "sadece ana sistem derlenir, ports ağacı değil, bu yüzden FreshPorts'un "
 "gösterebileceği bir paket yok. Bu ABI'ler atlanır."
 
-#: www/faq.php:787
+#: www/faq.php:788
 #, php-format
 msgid ""
 "At the time of writing (%s), the code to extract those ABIs and the current "
@@ -5099,6 +5132,44 @@ msgid ""
 msgstr ""
 "Bu yazının yazıldığı zamanda (%s), şu ABI'ların ve güncel ABI'ın "
 "çıkartılması için kullanılan kod:"
+
+#: www/faq.php:816
+msgid "Why does Find Bugs say an account is required?"
+msgstr ""
+
+#: www/faq.php:820
+#, php-format
+msgid ""
+"The Find Bugs icon %1$s on a port page links to a search in the <a "
+"href=\"%2$s\">FreeBSD Bugzilla</a>. FreshPorts does not run Bugzilla."
+msgstr ""
+
+#: www/faq.php:822
+#, php-format
+msgid ""
+"At the time of writing (%1$s), Bugzilla allows that search only for people "
+"who are logged in. Anyone else gets this response from Bugzilla:"
+msgstr ""
+
+#: www/faq.php:826
+msgid ""
+"That is a Bugzilla account, not a FreshPorts account. You do not need a "
+"FreshPorts account to use any of the links on a port page."
+msgstr ""
+
+#: www/faq.php:828
+#, php-format
+msgid ""
+"To see the results, log in to <a href=\"%s\">Bugzilla</a> (it has a link for "
+"creating an account), then click the Find Bugs icon again."
+msgstr ""
+
+#: www/faq.php:830
+#, php-format
+msgid ""
+"The New Bug icon %s also takes you to Bugzilla. Reporting a bug has always "
+"needed a Bugzilla account."
+msgstr ""
 
 #: www/filter.php:52
 msgid "watch list categories"
@@ -5115,7 +5186,7 @@ msgstr[1] "en yeni %d commit (tüm zaman dilimleri UTC'dir)"
 msgid "A port is marked as new for 10 days."
 msgstr "Yeni bir port 10 gün boyunca yeni olarak kalır."
 
-#: www/filter.php:177 www/index.php:221 www/sanity_test_failures.php:244
+#: www/filter.php:177 www/index.php:221 www/sanity_test_failures.php:245
 msgid "Previous days"
 msgstr "Önceki günler"
 
@@ -5751,8 +5822,8 @@ msgstr "Bu bağlantı artık çalışmıyor, İnternet Arşivindeki bu kopyayı 
 msgid "Your login has expired. Please log in again."
 msgstr ""
 
-#: www/login-totp.php:49 www/passkey-setup.php:75 www/passkey-setup.php:148
-#: www/passkey-setup.php:240
+#: www/login-totp.php:49 www/passkey-setup.php:75 www/passkey-setup.php:152
+#: www/passkey-setup.php:245
 #, fuzzy
 msgid "You have no passkeys."
 msgstr "Hiç takip listeniz yok."
@@ -5761,7 +5832,7 @@ msgstr "Hiç takip listeniz yok."
 msgid "NOTICE"
 msgstr "UYARI"
 
-#: www/login-totp.php:140 www/totp-setup.php:164
+#: www/login-totp.php:140 www/totp-setup.php:169
 msgid "Two-factor authentication"
 msgstr ""
 
@@ -5789,7 +5860,7 @@ msgid ""
 "once."
 msgstr ""
 
-#: www/login-totp.php:159 www/totp-setup.php:202
+#: www/login-totp.php:159 www/totp-setup.php:208
 msgid "Code:"
 msgstr ""
 
@@ -6050,152 +6121,152 @@ msgstr "isminde '%2$s' geçen portlar %1$s."
 msgid "I have no idea what I should be doing"
 msgstr "Ne yapmam gerektiği hakkında bir fikrim yok"
 
-#: www/passkey-setup.php:65 www/passkey-setup.php:120 www/passkey-setup.php:245
+#: www/passkey-setup.php:65 www/passkey-setup.php:124 www/passkey-setup.php:250
 msgid "Passkeys are not available on this site yet."
 msgstr ""
 
-#: www/passkey-setup.php:72 www/passkey-setup.php:122
+#: www/passkey-setup.php:72 www/passkey-setup.php:126
 msgid "Please prove it is you first, then add the passkey within 10 minutes."
 msgstr ""
 
-#: www/passkey-setup.php:110
+#: www/passkey-setup.php:114
 msgid "Thank you. You can now add a passkey, within 10 minutes."
 msgstr ""
 
-#: www/passkey-setup.php:128
+#: www/passkey-setup.php:132
 msgid ""
 "Your passkey has been added. From now on, you can use it when you log in, "
 "after your password."
 msgstr ""
 
-#: www/passkey-setup.php:131 www/totp-setup.php:111
+#: www/passkey-setup.php:135 www/totp-setup.php:116
 msgid "You have been logged out on any other browsers or devices."
 msgstr ""
 
-#: www/passkey-setup.php:139
+#: www/passkey-setup.php:143
 #, fuzzy
 msgid "The passkey has been renamed."
 msgstr "Bu port silinmiştir."
 
-#: www/passkey-setup.php:151 www/totp-setup.php:150
+#: www/passkey-setup.php:155 www/totp-setup.php:155
 msgid "Your old recovery codes no longer work. Here are your new ones."
 msgstr ""
 
-#: www/passkey-setup.php:164
+#: www/passkey-setup.php:168
 #, fuzzy
 msgid "The passkey has been removed."
 msgstr "Bu port silinmiştir."
 
-#: www/passkey-setup.php:165
+#: www/passkey-setup.php:169
 msgid ""
 "The passkey has been removed. You have no second factor now, so you will log "
 "in with your password alone, and your recovery codes no longer work."
 msgstr ""
 
-#: www/passkey-setup.php:167
+#: www/passkey-setup.php:171
 #, fuzzy
 msgid "That passkey was not found."
 msgstr "Hiçbir port bulunmadı."
 
-#: www/passkey-setup.php:177
+#: www/passkey-setup.php:181
 msgid "Passkeys"
 msgstr ""
 
-#: www/passkey-setup.php:190 www/totp-setup.php:177
+#: www/passkey-setup.php:194 www/totp-setup.php:182
 #, fuzzy
 msgid "Back to your account settings"
 msgstr "Hesabınızın durumu hakkında bir fikrim yok."
 
-#: www/passkey-setup.php:201 www/totp-setup.php:188
+#: www/passkey-setup.php:205 www/totp-setup.php:193
 msgid "You logged in with a recovery code. That code no longer works."
 msgstr ""
 
-#: www/passkey-setup.php:204
+#: www/passkey-setup.php:208
 msgid ""
 "A passkey is a security key such as a YubiKey, your phone or computer (Touch "
 "ID, Windows Hello), or a passkey saved in your password manager. Once you "
 "add one, you will be asked for it each time you log in, after your password."
 msgstr ""
 
-#: www/passkey-setup.php:212 www/totp-setup.php:197
+#: www/passkey-setup.php:217 www/totp-setup.php:203
 #, fuzzy
 msgid "Your recovery codes"
 msgstr "Sizin şifre kurtarma URL'iniz:"
 
-#: www/passkey-setup.php:213
+#: www/passkey-setup.php:218
 msgid ""
 "Keep these recovery codes somewhere safe, away from your passkeys. Each one "
 "lets you log in once if you lose your passkeys. This is the only time they "
 "are shown."
 msgstr ""
 
-#: www/passkey-setup.php:217
+#: www/passkey-setup.php:222
 msgid "Your passkeys"
 msgstr ""
 
-#: www/passkey-setup.php:222
+#: www/passkey-setup.php:227
 #, fuzzy
 msgid "Added (UTC)"
 msgstr "Eklendi"
 
-#: www/passkey-setup.php:222
+#: www/passkey-setup.php:227
 msgid "Last used (UTC)"
 msgstr ""
 
-#: www/passkey-setup.php:228 www/watch-list-maintenance.php:93
+#: www/passkey-setup.php:233 www/watch-list-maintenance.php:93
 msgid "Rename"
 msgstr "Yeniden Adlandır"
 
-#: www/passkey-setup.php:234 www/totp-setup.php:230
+#: www/passkey-setup.php:239 www/totp-setup.php:236
 #, php-format
 msgid "You have %d recovery code left."
 msgid_plural "You have %d recovery codes left."
 msgstr[0] ""
 msgstr[1] ""
 
-#: www/passkey-setup.php:236 www/passkey-setup.php:268
-#: www/passkey-setup.php:273 www/totp-setup.php:242 www/totp-setup.php:246
+#: www/passkey-setup.php:241 www/passkey-setup.php:279
+#: www/passkey-setup.php:284 www/totp-setup.php:248 www/totp-setup.php:252
 msgid "Make new recovery codes"
 msgstr ""
 
-#: www/passkey-setup.php:249
+#: www/passkey-setup.php:260
 #, php-format
 msgid "A passkey added here works only on %s."
 msgstr ""
 
-#: www/passkey-setup.php:251
+#: www/passkey-setup.php:262
 msgid ""
 "When you add your first passkey, you will also get recovery codes, for "
 "logging in if you lose it."
 msgstr ""
 
-#: www/passkey-setup.php:259
+#: www/passkey-setup.php:270
 msgid "Name for this passkey, such as \"YubiKey\" or \"work laptop\":"
 msgstr ""
 
-#: www/passkey-setup.php:262
+#: www/passkey-setup.php:273
 msgid "Adding a passkey needs JavaScript."
 msgstr ""
 
-#: www/passkey-setup.php:271
+#: www/passkey-setup.php:282
 msgid ""
 "Your old recovery codes will stop working. Use a passkey, or type a recovery "
 "code."
 msgstr ""
 
-#: www/passkey-setup.php:278
+#: www/passkey-setup.php:289
 msgid "Remove a passkey"
 msgstr ""
 
-#: www/passkey-setup.php:281
+#: www/passkey-setup.php:292
 msgid "Passkey:"
 msgstr ""
 
-#: www/passkey-setup.php:286
+#: www/passkey-setup.php:297
 msgid "To prove it is you, use a passkey, or type a code."
 msgstr ""
 
-#: www/passkey-setup.php:288
+#: www/passkey-setup.php:299
 #, fuzzy
 msgid "Remove"
 msgstr "Kaldırıldı"
@@ -7071,166 +7142,166 @@ msgstr ""
 "da yer alabilir. Yaptığınız çalışmaları ve sunduğunuz bulguları burada "
 "belirtmekten memnuniyet duyarım."
 
-#: www/totp-setup.php:79
+#: www/totp-setup.php:84
 msgid "Scan this QR code with your authenticator app:"
 msgstr ""
 
-#: www/totp-setup.php:81
+#: www/totp-setup.php:86
 msgid "Or type this key into the app:"
 msgstr ""
 
-#: www/totp-setup.php:83
+#: www/totp-setup.php:88
 msgid "Type this key into your authenticator app:"
 msgstr ""
 
-#: www/totp-setup.php:86
+#: www/totp-setup.php:91
 #, php-format
 msgid "It is a time-based key: %d digits, every %d seconds."
 msgstr ""
 
-#: www/totp-setup.php:94
+#: www/totp-setup.php:99
 msgid ""
 "Thank you. You can now turn on two-factor authentication, within 10 minutes."
 msgstr ""
 
-#: www/totp-setup.php:105
+#: www/totp-setup.php:110
 msgid ""
 "Please prove it is you first, then turn on two-factor authentication within "
 "10 minutes."
 msgstr ""
 
-#: www/totp-setup.php:108
+#: www/totp-setup.php:113
 msgid ""
 "Two-factor authentication is now on. From now on, you will be asked for a "
 "code each time you log in."
 msgstr ""
 
-#: www/totp-setup.php:117
+#: www/totp-setup.php:122
 #, fuzzy
 msgid "Your recovery codes have not changed."
 msgstr "Sizin şifre kurtarma URL'iniz:"
 
-#: www/totp-setup.php:127
+#: www/totp-setup.php:132
 msgid ""
 "Your new authenticator app is now in use. Codes from the old one no longer "
 "work, so you can remove FreshPorts from it. Your recovery codes have not "
 "changed."
 msgstr ""
 
-#: www/totp-setup.php:144
+#: www/totp-setup.php:149
 msgid ""
 "Your authenticator app is no longer used. You can remove FreshPorts from it. "
 "Your passkeys and recovery codes still work."
 msgstr ""
 
-#: www/totp-setup.php:145
+#: www/totp-setup.php:150
 msgid ""
 "Two-factor authentication is now off. You can remove FreshPorts from your "
 "authenticator app."
 msgstr ""
 
-#: www/totp-setup.php:198
+#: www/totp-setup.php:204
 msgid ""
 "Keep these recovery codes somewhere safe, away from your authenticator. Each "
 "one lets you log in once if you lose your authenticator. This is the only "
 "time they are shown."
 msgstr ""
 
-#: www/totp-setup.php:206
+#: www/totp-setup.php:212
 msgid ""
 "Type a code from your authenticator app or a recovery code, or use a passkey."
 msgstr ""
 
-#: www/totp-setup.php:207
+#: www/totp-setup.php:213
 msgid "Type a code from your authenticator app, or a recovery code."
 msgstr ""
 
-#: www/totp-setup.php:211 www/totp-setup.php:236
+#: www/totp-setup.php:217 www/totp-setup.php:242
 msgid "Move to a new authenticator app"
 msgstr ""
 
-#: www/totp-setup.php:212
+#: www/totp-setup.php:218
 #, php-format
 msgid "Your old app keeps working until you finish this, within %d minutes."
 msgstr ""
 
-#: www/totp-setup.php:214
+#: www/totp-setup.php:220
 msgid "1. Add FreshPorts to your new authenticator app"
 msgstr ""
 
-#: www/totp-setup.php:217
+#: www/totp-setup.php:223
 msgid "2. Type the code your new app shows"
 msgstr ""
 
-#: www/totp-setup.php:220
+#: www/totp-setup.php:226
 #, fuzzy
 msgid "Use the new app"
 msgstr "Haberlerde"
 
-#: www/totp-setup.php:222
+#: www/totp-setup.php:228
 msgid "Cancel: keep using your old app"
 msgstr ""
 
-#: www/totp-setup.php:229
+#: www/totp-setup.php:235
 msgid "Two-factor authentication is on for this account."
 msgstr ""
 
-#: www/totp-setup.php:232
+#: www/totp-setup.php:238
 #, php-format
 msgid "You also have %d passkey."
 msgid_plural "You also have %d passkeys."
 msgstr[0] ""
 msgstr[1] ""
 
-#: www/totp-setup.php:237
+#: www/totp-setup.php:243
 msgid ""
 "For a new phone, or another app. Two-factor authentication stays on, and "
 "your recovery codes do not change."
 msgstr ""
 
-#: www/totp-setup.php:240
+#: www/totp-setup.php:246
 msgid "Show a new key"
 msgstr ""
 
-#: www/totp-setup.php:243
+#: www/totp-setup.php:249
 #, fuzzy
 msgid "Your old recovery codes will stop working."
 msgstr "Sizin şifre kurtarma URL'iniz:"
 
-#: www/totp-setup.php:248
+#: www/totp-setup.php:254
 msgid "Turn off two-factor authentication"
 msgstr ""
 
-#: www/totp-setup.php:250
+#: www/totp-setup.php:256
 msgid ""
 "You will still be asked for a passkey when you log in, and your recovery "
 "codes keep working."
 msgstr ""
 
-#: www/totp-setup.php:255
+#: www/totp-setup.php:261
 msgid "Turn off"
 msgstr ""
 
-#: www/totp-setup.php:259
+#: www/totp-setup.php:265
 msgid "Two-factor authentication is not available on this site yet."
 msgstr ""
 
-#: www/totp-setup.php:271
+#: www/totp-setup.php:283
 msgid ""
 "Two-factor authentication is off. Turn it on, and each time you log in you "
 "will be asked for a code from an authenticator app on your phone or "
 "computer, as well as your password."
 msgstr ""
 
-#: www/totp-setup.php:273
+#: www/totp-setup.php:285
 msgid "1. Add FreshPorts to your authenticator app"
 msgstr ""
 
-#: www/totp-setup.php:276
+#: www/totp-setup.php:288
 msgid "2. Type the code your app shows"
 msgstr ""
 
-#: www/totp-setup.php:279
+#: www/totp-setup.php:291
 msgid "Turn on"
 msgstr ""
 

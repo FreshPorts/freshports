@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: freshports\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-14 19:27+0000\n"
+"POT-Creation-Date: 2026-12-21 03:40+0000\n"
 "PO-Revision-Date: 2026-11-19 22:47+0800\n"
 "Last-Translator: ykla <yklaxds@gmail.com>\n"
 "Language-Team: ykla <yklaxds@gmail.com>\n"
@@ -15,12 +15,12 @@ msgstr ""
 "X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: .\n"
 
-#: classes/display_commit.php:227 classes/port-display.php:1267
+#: classes/display_commit.php:231 classes/port-display.php:1267
 #: include/freshports.php:2208
 msgid "Author:"
 msgstr "作者："
 
-#: classes/display_commit.php:459 classes/files-display.php:40
+#: classes/display_commit.php:467 classes/files-display.php:40
 #: www/commit.php:292
 msgid "Sorry, nothing found in the database...."
 msgstr "抱歉，在数据库中找不到任何内容……"
@@ -124,7 +124,7 @@ msgstr "仓库构建日期"
 msgid "nil"
 msgstr "无"
 
-#: classes/port-display.php:945 www/passkey-setup.php:230
+#: classes/port-display.php:945 www/passkey-setup.php:235
 msgid "never"
 msgstr "从未"
 
@@ -676,6 +676,25 @@ msgstr "Flavors："
 #: classes/port-display.php:2402
 msgid "there is no flavor information for this port."
 msgstr "此 Port 没有 flavor 信息。"
+
+#: classes/sanity_test_failure.php:84
+msgid "Message truncated; see the full sanity test results"
+msgstr ""
+
+#: classes/sanity_test_failure.php:92
+#, php-format
+msgid "Show %d more line"
+msgid_plural "Show %d more lines"
+msgstr[0] ""
+
+#: classes/sanity_test_failure.php:93
+msgid "Show fewer lines"
+msgstr ""
+
+#: classes/sanity_test_failures.php:226
+#, fuzzy
+msgid "Sanity test results:"
+msgstr "健全性测试结果"
 
 #: classes/searches.php:38
 msgid "Search ports"
@@ -1678,7 +1697,7 @@ msgstr ""
 msgid "Manage two-factor authentication"
 msgstr ""
 
-#: include/new-user.php:84 www/totp-setup.php:263 www/totp-setup.php:270
+#: include/new-user.php:84 www/totp-setup.php:269 www/totp-setup.php:279
 msgid "Turn on two-factor authentication"
 msgstr ""
 
@@ -1686,11 +1705,11 @@ msgstr ""
 msgid "Passkeys:"
 msgstr ""
 
-#: include/new-user.php:88 www/passkey-setup.php:248 www/passkey-setup.php:261
+#: include/new-user.php:88 www/passkey-setup.php:253 www/passkey-setup.php:272
 msgid "Add a passkey"
 msgstr ""
 
-#: include/new-user.php:88 www/totp-setup.php:232
+#: include/new-user.php:88 www/totp-setup.php:238
 msgid "Manage passkeys"
 msgstr ""
 
@@ -1739,30 +1758,36 @@ msgid ""
 "again."
 msgstr ""
 
-#: include/passkey.php:270
+#: include/passkey.php:275
 msgid ""
-"That passkey is not registered for this account, or it is already registered."
+"That passkey is already registered for this account. To add another, use a "
+"different security key, device or password manager."
 msgstr ""
 
-#: include/passkey.php:271
+#: include/passkey.php:276
+#, fuzzy
+msgid "That passkey is not registered for this account."
+msgstr "此 Port 没有主站点。"
+
+#: include/passkey.php:277
 msgid "Something went wrong with the passkey. Please try again."
 msgstr ""
 
-#: include/passkey.php:392 www/passkey-setup.php:141
+#: include/passkey.php:398 www/passkey-setup.php:145
 msgid "Please give the passkey a name, such as \"YubiKey\" or \"work laptop\"."
 msgstr ""
 
-#: include/passkey.php:396 www/passkey-setup.php:68
+#: include/passkey.php:402 www/passkey-setup.php:68
 #, php-format
 msgid ""
 "You already have %d passkeys, which is the most allowed. Remove one first."
 msgstr ""
 
-#: include/passkey.php:399
+#: include/passkey.php:405
 msgid "That passkey could not be added. Please try again."
 msgstr ""
 
-#: include/passkey.php:428
+#: include/passkey.php:434
 msgid "That passkey is already registered."
 msgstr ""
 
@@ -1787,26 +1812,26 @@ msgstr ""
 msgid "Please use your passkey, or type a code."
 msgstr "请输入两次新密码。"
 
-#: include/second-factor.php:140 www/login-totp.php:149
+#: include/second-factor.php:145 www/login-totp.php:149
 msgid "Use a passkey"
 msgstr ""
 
-#: include/second-factor.php:143
+#: include/second-factor.php:148
 msgid "Authenticator code or recovery code:"
 msgstr ""
 
-#: include/second-factor.php:143
+#: include/second-factor.php:148
 #, fuzzy
 msgid "Or a recovery code:"
 msgstr "您的密码重置 URL 是："
 
-#: include/second-factor.php:207
+#: include/second-factor.php:220
 msgid ""
 "You already have two-factor authentication. To add another way to log in, "
 "first prove it is you: use a passkey, or type a code."
 msgstr ""
 
-#: include/second-factor.php:209
+#: include/second-factor.php:222
 msgid "Continue"
 msgstr ""
 
@@ -1932,8 +1957,8 @@ msgstr "显示所选关注列表"
 msgid "Go"
 msgstr "前往"
 
-#: rewrite/missing-category.php:23 www/passkey-setup.php:222
-#: www/passkey-setup.php:227
+#: rewrite/missing-category.php:23 www/passkey-setup.php:227
+#: www/passkey-setup.php:232
 msgid "Name"
 msgstr "名称"
 
@@ -2508,7 +2533,7 @@ msgid ""
 "subscriptions."
 msgstr "这些较旧的订阅源仍然可用，但会跳转到上方的订阅源。请更新您的订阅。"
 
-#: www/backend/status.php:15 www/totp-setup.php:227
+#: www/backend/status.php:15 www/totp-setup.php:233
 msgid "Status"
 msgstr "状态"
 
@@ -2654,7 +2679,7 @@ msgstr "分类"
 msgid "Count"
 msgstr "数量"
 
-#: www/categories.php:135 www/categories.php:137 www/faq.php:396
+#: www/categories.php:135 www/categories.php:137 www/faq.php:397
 #: www/report-subscriptions.php:180 www/vuxml.php:151 www/vuxml.php:355
 msgid "Description"
 msgstr "描述"
@@ -3135,31 +3160,31 @@ msgstr "自定义用户账户"
 msgid "Access Code Failed!"
 msgstr "验证码校验失败！"
 
-#: www/customize.php:206 www/new-user.php:198
+#: www/customize.php:205 www/new-user.php:198
 #: www/password-reset-via-token.php:119
 msgid ""
 "Some errors have occurred which must be corrected before your login can be "
 "created."
 msgstr "出现了一些错误，必须先纠正，才能创建您的登录账户。"
 
-#: www/customize.php:210 www/delete-account.php:123 www/login.php:183
+#: www/customize.php:209 www/delete-account.php:123 www/login.php:183
 #: www/new-user.php:207 www/password-reset-via-token.php:123
 msgid "If you need help, please email postmaster@."
 msgstr "如需帮助，请发送邮件至 postmaster@。"
 
-#: www/customize.php:215
+#: www/customize.php:214
 msgid "Account updated!"
 msgstr "账户更新完成！"
 
-#: www/customize.php:216
+#: www/customize.php:215
 msgid "Your account details were successfully updated."
 msgstr "您的账户信息更新成功。"
 
-#: www/customize.php:221
+#: www/customize.php:220
 msgid "Customize"
 msgstr "自定义"
 
-#: www/customize.php:226
+#: www/customize.php:225
 msgid ""
 "If you wish to change your password, first type your existing password, then "
 "your new password twice.  Otherwise, leave them all blank."
@@ -3644,16 +3669,23 @@ msgid ""
 "port."
 msgstr "查找 Bug：用于搜索该 Port 未解决问题报告（issue/bug）的链接。"
 
-#: www/faq.php:234
+#: www/faq.php:232
+#, php-format
+msgid ""
+"This search needs a Bugzilla account; see <a href=\"%s\">Why does Find Bugs "
+"say an account is required?</a>"
+msgstr ""
+
+#: www/faq.php:235
 msgid "New Bug: a link to open a new Problem Report (issue/bug) for this port."
 msgstr "新建 Bug：用于为该 Port 提交新问题报告（issue/bug）的链接。"
 
-#: www/faq.php:237
+#: www/faq.php:238
 msgid ""
 "New: This port has been recently added. A port is marked as new for 10 days."
 msgstr "新增：该 Port 是最近添加的。Port 会被标记为“新的”，为期 10 天。"
 
-#: www/faq.php:240
+#: www/faq.php:241
 #, php-format
 msgid ""
 "Forbidden: The port is marked as forbidden. If you view the port details, "
@@ -3665,7 +3697,7 @@ msgstr ""
 "可被利用的安全漏洞。软件包集群不会为已禁止的 Port 构建软件包，因此 %s 将无法"
 "工作。"
 
-#: www/faq.php:243
+#: www/faq.php:244
 #, php-format
 msgid ""
 "Broken: The port is marked as broken. Perhaps it won't compile. Maybe it "
@@ -3677,13 +3709,13 @@ msgstr ""
 "工作。查看 Port 详情即可看到原因。软件包集群不会为已损坏的 Port 构建软件包，"
 "因此 %s 将无法工作。"
 
-#: www/faq.php:246
+#: www/faq.php:247
 msgid ""
 "Deprecated: The port is marked as deprecated. Perhaps it has exceeded its "
 "lifetime or is obsolete."
 msgstr "已弃用：该 Port 被标记为弃用。也许是它已超过使用寿命，或者已经过时。"
 
-#: www/faq.php:249
+#: www/faq.php:250
 msgid ""
 "Expiration Date: The port has an expiration date. A port may be removed from "
 "the tree after this date. Often added in conjunction with Deprecated."
@@ -3691,7 +3723,7 @@ msgstr ""
 "到期日期：该 Port 设有到期日期。超过此日期后，Port 可能会从 Ports 树中移除。"
 "此标记常与“已弃用”一同添加。"
 
-#: www/faq.php:252
+#: www/faq.php:253
 msgid ""
 "Expired: The port has passed the expiration date. A port may be removed from "
 "the tree after this date. Often added in conjunction with Deprecated."
@@ -3699,7 +3731,7 @@ msgstr ""
 "已过期：该 Port 已超过到期日期。超过此日期后，Port 可能会从 Ports 树中移除。"
 "此标记常与“已弃用”一同添加。"
 
-#: www/faq.php:255
+#: www/faq.php:256
 #, php-format
 msgid ""
 "Ignore: The port is marked as ignore. It probably does not build. Packages "
@@ -3709,26 +3741,26 @@ msgstr ""
 "已忽略：该 Port 被标记为已忽略。它很可能无法构建。软件包集群不会为被忽略的 "
 "Port 构建软件包，因此 %s 将无法工作。"
 
-#: www/faq.php:258
+#: www/faq.php:259
 msgid ""
 "Files: If you click on this graphic, you will be taken to the list of files "
 "touched by the commit in question."
 msgstr "文件：点击此图标后，您会看到此次提交所改动文件的列表。"
 
-#: www/faq.php:261
+#: www/faq.php:262
 msgid ""
 "Refresh: The system is in the process of refreshing that port by inspecting "
 "the ports tree. You should rarely see this."
 msgstr "刷新：系统正在检查 Ports 树，刷新该 Port。您很少会看到这个图标。"
 
-#: www/faq.php:262
+#: www/faq.php:263
 msgid ""
 "If you do see one, chances are that the port contains an error that prevents "
 "make(1) from running. For example:"
 msgstr ""
 "如果您确实看到了，很可能是因为该 Port 存在错误，导致 make(1) 无法运行。例如："
 
-#: www/faq.php:271
+#: www/faq.php:272
 msgid ""
 "In such circumstances, the port committer is notified (if they have opted in "
 "to the FreshPorts Sanity Check Report) and they should fix the problem as "
@@ -3740,11 +3772,11 @@ msgstr ""
 "查报告），并应尽快修复问题。一旦您看到更新的提交没有刷新图标，就说明问题已经"
 "修复。等 FreshPorts 处理完旧提交后，刷新图标就会消失，这可能需要几个小时。"
 
-#: www/faq.php:274
+#: www/faq.php:275
 msgid "Deleted: This port has been removed from the ports tree."
 msgstr "已删除：该 Port 已从 Ports 树中移除。"
 
-#: www/faq.php:277
+#: www/faq.php:278
 msgid ""
 "These icons are for older commits. At one time, FreshPorts parsed emails. "
 "This icon will appear alongside commits before the repo moved from <span "
@@ -3762,7 +3794,7 @@ msgstr ""
 "2002 年 3 月 3 日之前的提交消息不会显示此链接（FreshPorts 正是从那一天开始保"
 "存 message-id 的）。"
 
-#: www/faq.php:280
+#: www/faq.php:281
 msgid ""
 "FreshPorts commit message: This will take you to the FreshPorts commit "
 "message and allow you to see all other ports which were affected by this "
@@ -3773,13 +3805,13 @@ msgstr ""
 "交影响的所有其他 Port。2002 年 3 月 3 日之前的提交消息不会显示此链接"
 "（FreshPorts 正是从那一天开始保存 message-id 的）。"
 
-#: www/faq.php:283
+#: www/faq.php:284
 msgid ""
 "NOTE: This link has been made redundant by recent advances in the Files "
 "link. See next icon."
 msgstr "注意：随着“文件”链接近期的改进，此链接已属多余。请参见下一个图标。"
 
-#: www/faq.php:287
+#: www/faq.php:288
 msgid ""
 "Item is on one of your default watch lists: This port is on one of your "
 "default watch lists. Click this icon to remove the port from your default "
@@ -3788,7 +3820,7 @@ msgstr ""
 "条目已在您的某个默认关注列表中：该 Port 位于您的某个默认关注列表上。点击此图"
 "标可将该 Port 从您的默认关注列表中移除。此图标仅在您已登录时才会显示。"
 
-#: www/faq.php:290
+#: www/faq.php:291
 msgid ""
 "Add item to your default watch lists: This port is not on any of your "
 "default watch lists. Click this icon to add the port to your default watch "
@@ -3797,7 +3829,7 @@ msgstr ""
 "将条目添加到您的默认关注列表：该 Port 尚不在您的任何默认关注列表上。点击此图"
 "标可将该 Port 添加到您的默认关注列表。此图标仅在您已登录时才会显示。"
 
-#: www/faq.php:293
+#: www/faq.php:294
 msgid ""
 "Encoding Errors (some characters in this commit were removed): Some "
 "characters in this commit could not be stored, so FreshPorts removed them. "
@@ -3811,7 +3843,7 @@ msgstr ""
 "同。对于 git 提交，这些是控制字符，例如从终端输出粘贴时带来的 Ctrl-Z。对于较"
 "旧的 CVS 提交，它们是在转换提交邮件时丢失的字符。"
 
-#: www/faq.php:296
+#: www/faq.php:297
 msgid ""
 "Watch List Count (WLC): This is the number of watch lists which are watching "
 "this port. This might give you an idea of the popularity of the port."
@@ -3819,19 +3851,19 @@ msgstr ""
 "关注列表计数（WLC）：这是关注此 Port 的关注列表数量，可以让您大致了解该 Port "
 "的受欢迎程度。"
 
-#: www/faq.php:299
+#: www/faq.php:300
 msgid ""
 "Git Repository: This link will take you to the Git Repository entry for this "
 "version of the file."
 msgstr "Git 仓库：此链接会带您前往该文件此版本在 Git 仓库中的条目。"
 
-#: www/faq.php:302
+#: www/faq.php:303
 msgid ""
 "SVN Repository: This link will take you to the Subversion Repository entry "
 "for this version of the file."
 msgstr "SVN 仓库：此链接会带您前往该文件此版本在 Subversion 仓库中的条目。"
 
-#: www/faq.php:305
+#: www/faq.php:306
 msgid ""
 "CVS Repository: Deprecated, and historical. Probably does not appear much "
 "any more. This link will take you to the CVS Repository entry for this "
@@ -3840,7 +3872,7 @@ msgstr ""
 "CVS 仓库：已弃用，属于历史遗留，现在应该很少出现了。此链接会带您前往该文件此"
 "版本在 CVS 仓库中的条目，适用于更早期的提交。"
 
-#: www/faq.php:308
+#: www/faq.php:309
 msgid ""
 "<a href=\"https://www.vuxml.org/freebsd/\">VuXML</a> vulnerability. Click "
 "icon for details."
@@ -3848,7 +3880,7 @@ msgstr ""
 "存在 <a href=\"https://www.vuxml.org/freebsd/\">VuXML</a> 漏洞。点击图标查看"
 "详情。"
 
-#: www/faq.php:311
+#: www/faq.php:312
 msgid ""
 "A past <a href=\"https://www.vuxml.org/freebsd/\">VuXML</a> vulnerability. "
 "Click icon for details. NOTE: A feature of security/vuxml is it names the "
@@ -3861,20 +3893,20 @@ msgstr ""
 "Port 更改了软件包名称，过去的漏洞将不会显示在 FreshPorts 中，因为 FreshPorts "
 "不保存历史软件包名称。"
 
-#: www/faq.php:314
+#: www/faq.php:315
 msgid "This port has some restrictions on it."
 msgstr "该 Port 受到一些限制。"
 
-#: www/faq.php:317
+#: www/faq.php:318
 msgid ""
 "This port has some restrictions with respect to being included on a CD-ROM."
 msgstr "该 Port 在收录到 CD-ROM 时存在限制。"
 
-#: www/faq.php:320
+#: www/faq.php:321
 msgid "This port will require interaction during installation."
 msgstr "该 Port 在安装过程中需要交互。"
 
-#: www/faq.php:323
+#: www/faq.php:324
 msgid ""
 "Dependency Search: Action depends on context. Click on this icon to search "
 "for ports depending on the current port, ports maintained by the current "
@@ -3883,7 +3915,7 @@ msgstr ""
 "依赖搜索：具体作用取决于上下文。点击此图标可以搜索依赖于当前 Port 的 Port、当"
 "前维护者所维护的 Port，或当前提交者的其他提交。"
 
-#: www/faq.php:326
+#: www/faq.php:327
 msgid ""
 "Revision details. Click on the Files icon in the commit history and you'll "
 "see what files in this port were touched by this commit. Click on the "
@@ -3893,7 +3925,7 @@ msgstr ""
 "修订版详情。在提交历史中点击“文件”图标，就能看到此次提交改动了该 Port 中的哪"
 "些文件。点击“修订版详情”可查看与此次提交相关联的文件修订版。"
 
-#: www/faq.php:329
+#: www/faq.php:330
 msgid ""
 "Annotate: If you click on this graphic, you will be taken to a view of the "
 "file in question, with a listing of the commits that last changed each line."
@@ -3901,7 +3933,7 @@ msgstr ""
 "注解：点击此图标后，您会看到相关文件的视图，其中列出了最后修改每一行的各次提"
 "交。"
 
-#: www/faq.php:332
+#: www/faq.php:333
 msgid ""
 "Diff. Click on the Files icon in the commit history and you'll see what "
 "files in this port were touched by this commit. Click on the Diff icon to "
@@ -3910,7 +3942,7 @@ msgstr ""
 "差异。在提交历史中点击“文件”图标，就能看到此次提交改动了该 Port 中的哪些文"
 "件。点击“差异”图标可查看该文件此修订版与上一修订版之间的差异。"
 
-#: www/faq.php:335
+#: www/faq.php:336
 msgid ""
 "Sanity Test Failures. The maintainers and committers are good. But sometimes "
 "a mistake slips through. This records the mistake to make it easier for "
@@ -3921,7 +3953,7 @@ msgstr ""
 "漏，这样即使问题未被察觉，其他人也更容易纠正。如果您在某个提交旁看到此图标，"
 "说明该提交未通过健全性测试。"
 
-#: www/faq.php:338
+#: www/faq.php:339
 msgid ""
 "Flagged Commit. This commit is on your list of flagged commits. Why would "
 "you flag a commit? Perhaps you want to review that commit. Perhaps you want "
@@ -3930,21 +3962,21 @@ msgstr ""
 "已标记的提交。该提交在您的已标记提交列表中。为什么要标记一个提交？也许您想审"
 "阅该提交，也许您想稍后进行 MFC。点击此图标可将该提交从您的标记列表中移除。"
 
-#: www/faq.php:341
+#: www/faq.php:342
 msgid "Click on this icon to add the commit to your flagged list."
 msgstr "点击此图标可将该提交添加到您的已标记列表中。"
 
-#: www/faq.php:344
+#: www/faq.php:345
 msgid ""
 "Ascending / Descending: These icons appear on particular tables and allow "
 "changing the order rows are sorted by."
 msgstr "升序 / 降序：这些图标会出现在某些表格上，用于更改行的排序顺序。"
 
-#: www/faq.php:348
+#: www/faq.php:349
 msgid "Why don't my old bookmarks work?"
 msgstr "为什么我的旧书签失效了？"
 
-#: www/faq.php:353
+#: www/faq.php:354
 #, php-format
 msgid ""
 "Many things changed between FP1 and FP2. The most major change was in the "
@@ -3961,39 +3993,39 @@ msgstr ""
 "式做了重大调整。受这些变化影响，许多内部 ID 和值已不再有效，因此像 %s 这样的 "
 "URL 已无法使用。"
 
-#: www/faq.php:356
+#: www/faq.php:357
 msgid ""
 "If it is any consolation, the new URLs are transparent and permanent. They "
 "are of the form &lt;category&gt;/&lt;port&gt;."
 msgstr ""
 "聊以慰藉的是，新的 URL 透明且永久，其形式为 &lt;category&gt;/&lt;port&gt;。"
 
-#: www/faq.php:360
+#: www/faq.php:361
 msgid "Do you have any news feeds?"
 msgstr "你们有新闻源吗？"
 
-#: www/faq.php:365
+#: www/faq.php:366
 msgid "Yes. Read <a href=\"/backend/newsfeeds.php\">all about it</a>!"
 msgstr "有。请阅读<a href=\"/backend/newsfeeds.php\">详细介绍</a>！"
 
-#: www/faq.php:369
+#: www/faq.php:370
 msgid "Can the main page load any faster?"
 msgstr "主页还能加载得更快吗？"
 
 #. TRANSLATORS: %s is a link to the FreshPorts home page URL.
-#: www/faq.php:376
+#: www/faq.php:377
 #, php-format
 msgid ""
 "%s is the main page of this website. It contains a lot of information. You "
 "can trim this information by using parameters."
 msgstr "%s 是本网站的主页，其中包含大量信息。您可以使用参数来精简这些信息。"
 
-#: www/faq.php:379
+#: www/faq.php:380
 #, php-format
 msgid "Try this URL: %s"
 msgstr "试试这个 URL：%s"
 
-#: www/faq.php:383
+#: www/faq.php:384
 msgid ""
 "<b>num</b> - number of ports to show (regardless of commits so the last "
 "commit may not list fully). The valid values are 10..100."
@@ -4001,13 +4033,13 @@ msgstr ""
 "<b>num</b>：要显示的 Port 数量（与提交数无关，因此最后一次提交可能不会完整列"
 "出）。有效取值为 10..100。"
 
-#: www/faq.php:386
+#: www/faq.php:387
 msgid ""
 "<b>days</b> - number of summary days (in the right hand column) to display. "
 "The valid values are 0..9."
 msgstr "<b>days</b>：要显示的汇总天数（显示在右栏）。有效取值为 0..9。"
 
-#: www/faq.php:389
+#: www/faq.php:390
 msgid ""
 "<b>dailysummary</b> - similar to days, but displays a summary of the days "
 "instead of a link to a page of commits for that day."
@@ -4015,44 +4047,44 @@ msgstr ""
 "<b>dailysummary</b>：与 days 类似，但显示的是各天的摘要，而不是指向当天提交页"
 "面的链接。"
 
-#: www/faq.php:392
+#: www/faq.php:393
 msgid "Here are a few examples:"
 msgstr "下面举几个例子："
 
-#: www/faq.php:397
+#: www/faq.php:398
 msgid "URL"
 msgstr "URL"
 
-#: www/faq.php:400
+#: www/faq.php:401
 msgid "The last ten ports"
 msgstr "最近的 10 个 Port"
 
-#: www/faq.php:404
+#: www/faq.php:405
 msgid "Same as above, but show only two days of previous commits"
 msgstr "与上相同，但只显示前两天的提交"
 
-#: www/faq.php:408
+#: www/faq.php:409
 msgid "Same as above, but show summaries instead of a link to another page"
 msgstr "与上相同，但显示摘要而不是指向另一页面的链接"
 
-#: www/faq.php:414
+#: www/faq.php:415
 msgid ""
 "<b>NOTE:</b> Effective 13 November 2003, these parameters are no longer "
 "available."
 msgstr "<b>注意：</b>自 2003 年 11 月 13 日起，这些参数已不再可用。"
 
-#: www/faq.php:418
+#: www/faq.php:419
 msgid "How can I view the commits for a particular day?"
 msgstr "如何查看某一天的提交？"
 
-#: www/faq.php:423
+#: www/faq.php:424
 #, php-format
 msgid ""
 "Yes, you can. %s displays all the commits for today (relative to the current "
 "server time)."
 msgstr "可以。%s 会显示今天的全部提交（以当前服务器时间为准）。"
 
-#: www/faq.php:426
+#: www/faq.php:427
 #, php-format
 msgid ""
 "You can also pass a parameter and view the commits for a given day. For "
@@ -4061,7 +4093,7 @@ msgstr ""
 "您也可以传入参数来查看指定日期的提交。例如，%s 会显示 2002 年 11 月 19 日的全"
 "部提交"
 
-#: www/faq.php:429
+#: www/faq.php:430
 msgid ""
 "The date should be of the format YYYY/MM/DD but I'm sure different formats "
 "will work. If the code has trouble figuring out what date you mean, it will "
@@ -4070,12 +4102,12 @@ msgstr ""
 "日期格式应为 YYYY/MM/DD，不过我相信其他格式也能用。如果代码无法确定您指的是哪"
 "个日期，它会自行猜测，并告知您日期已作调整。"
 
-#: www/faq.php:432
+#: www/faq.php:433
 msgid "Why can't I add a port to my watch list?"
 msgstr "为什么我无法把 Port 加入关注列表？"
 
 #. TRANSLATORS: %1$s is the 'add to watch list' icon, %2$s is the 'on your watch list' icon.
-#: www/faq.php:439
+#: www/faq.php:440
 #, php-format
 msgid ""
 "You have clicked on the %1$s icon and it doesn't change to a %2$s. Yes, I've "
@@ -4091,7 +4123,7 @@ msgstr ""
 "为默认，请先在列表中选中它，再点击“设为默认”按钮。"
 
 #. TRANSLATORS: %1$s is the 'on your watch list' icon, %2$s is the 'add to watch list' icon.
-#: www/faq.php:444
+#: www/faq.php:445
 #, php-format
 msgid ""
 "NOTE: The %1$s will only appear beside a port that is on one of your default "
@@ -4104,19 +4136,19 @@ msgstr ""
 "个非默认关注列表上，则会改为显示 %2$s 图标。如果看到的与预期不符，请尝试在<a "
 "href=\"/watch-list-maintenance.php\">关注列表设置</a>中设置默认关注列表。"
 
-#: www/faq.php:447
+#: www/faq.php:448
 msgid "Why doesn't this port appear on my watch list?"
 msgstr "为什么这个 Port 没有出现在我的关注列表上？"
 
-#: www/faq.php:452
+#: www/faq.php:453
 msgid "Please refer to the above question."
 msgstr "请参阅上面的问题。"
 
-#: www/faq.php:455
+#: www/faq.php:456
 msgid "What are Port Moves?"
 msgstr "什么是 Port Moves（Port 迁移）？"
 
-#: www/faq.php:460
+#: www/faq.php:461
 #, php-format
 msgid ""
 "Some ports (for example <a href=\"/net/\">net</a>/<a href=\"/net/gift/"
@@ -4126,11 +4158,11 @@ msgstr ""
 "有些 Port（例如 <a href=\"/net/\">net</a>/<a href=\"/net/gift/\">gift</a>）会"
 "有标题为“Port Moves”的小节。FreshPorts 从发往 %s 的提交中获取 Port 信息。"
 
-#: www/faq.php:460
+#: www/faq.php:461
 msgid "repository"
 msgstr "仓库"
 
-#: www/faq.php:462
+#: www/faq.php:463
 msgid ""
 "With <span class=\"cmd\">subversion</span>, there could be a manual change "
 "to the repository, not creating a commit email. Such moves were often "
@@ -4142,7 +4174,7 @@ msgstr ""
 "邮件。这类迁移通常被称为 <i>repo-copy</i>，可能会把某个 Port 从一个分类移动到"
 "另一个分类。之所以这样做，是为了保留 Port 的历史记录。"
 
-#: www/faq.php:464
+#: www/faq.php:465
 msgid ""
 "With <span class=\"cmd\">git</span>, <i>repo-copies</i> do not occur; the "
 "changes are accomplished via commits."
@@ -4150,7 +4182,7 @@ msgstr ""
 "使用 <span class=\"cmd\">git</span> 时则不会出现 <i>repo-copies</i>，这类变更"
 "都通过提交来完成。"
 
-#: www/faq.php:467
+#: www/faq.php:468
 msgid ""
 "Such moves/commits are documented in <a href=\"/MOVED\">/usr/ports/MOVED</"
 "a>. FreshPorts parses this file and records these changes in its database."
@@ -4158,20 +4190,20 @@ msgstr ""
 "这类迁移/提交都记录在 <a href=\"/MOVED\">/usr/ports/MOVED</a> 中。FreshPorts "
 "会解析这个文件，并将这些变更记录到自己的数据库中。"
 
-#: www/faq.php:470
+#: www/faq.php:471
 msgid "This new feature was added on 31 December 2003."
 msgstr "这项新功能于 2003 年 12 月 31 日加入。"
 
-#: www/faq.php:474
+#: www/faq.php:475
 msgid "What is /usr/ports/UPDATING?"
 msgstr "什么是 /usr/ports/UPDATING？"
 
-#: www/faq.php:479
+#: www/faq.php:480
 #, php-format
 msgid "%1$s is similar to %2$s, but for ports, not for the source tree."
 msgstr "%1$s 与 %2$s 类似，但面向的是 Port，而非源代码树。"
 
-#: www/faq.php:482
+#: www/faq.php:483
 msgid ""
 "FreshPorts parses this file and attempts to relate the entries to any ports "
 "it can find. Such relations are not always possible. We do the best we can. "
@@ -4182,11 +4214,11 @@ msgstr ""
 "联并非总能实现，我们只能尽力而为。<a href=\"/net/openldap22-client/\">net/"
 "openldap22-client</a> 这个 Port 就是很好的例子。"
 
-#: www/faq.php:486
+#: www/faq.php:487
 msgid "What are Master/Slave ports?"
 msgstr "什么是 Master/Slave Port？"
 
-#: www/faq.php:491
+#: www/faq.php:492
 #, php-format
 msgid ""
 "Some ports are so similar to another port that it makes sense to maintain "
@@ -4196,7 +4228,7 @@ msgstr ""
 "有些 Port 与另一个 Port 极为相似，因此只需维护其中一个 Port，并在另一个 Port "
 "中写明差异。这有点类似于 %1$s 与 %2$s 之间的关系。"
 
-#: www/faq.php:494
+#: www/faq.php:495
 msgid ""
 "A good example is <a href=\"/www/\">www</a>/<a href=\"/www/"
 "mod_php4\">mod_php4</a>. You can see that the <b>master port</b> for that is "
@@ -4209,11 +4241,11 @@ msgstr ""
 "a>/<a href=\"/lang/php4/\">php4</a>。反过来，<a href=\"/lang/\">lang</a>/<a "
 "href=\"/lang/php4/\">php4</a> 则列出了多个 <b>从属 Port（slave port）</b>。"
 
-#: www/faq.php:497
+#: www/faq.php:498
 msgid "The ability to add this feature is because of this patch:"
 msgstr "这项功能之所以能够加入，要归功于这个补丁："
 
-#: www/faq.php:522
+#: www/faq.php:523
 msgid ""
 "The FreeBSD tree has no defined method for handling master/slave ports. It "
 "is because of this that FreshPorts never attempted to refresh slave ports "
@@ -4224,7 +4256,7 @@ msgstr ""
 "新时，FreshPorts 从不尝试刷新从属 Port。如今我们的方法已经基本可靠，主 Port "
 "更新时，所有从属 Port 都会被刷新。"
 
-#: www/faq.php:525
+#: www/faq.php:526
 msgid ""
 "This method works for all but 40 ports which are involved in a master/slave "
 "relationship. It is hoped that those 40 are fixed soon. It is also hoped "
@@ -4233,11 +4265,11 @@ msgstr ""
 "除 40 个 Port 外，这一方法对所有存在 master/slave 关系的 Port 都有效。希望这 "
 "40 个 Port 能尽快修复，也希望上述补丁能提交到树中。"
 
-#: www/faq.php:529
+#: www/faq.php:530
 msgid "What is this \"to add the package\" stuff?"
 msgstr "这个“to add the package”（添加软件包）是怎么回事？"
 
-#: www/faq.php:534
+#: www/faq.php:535
 msgid ""
 "Included within the port description is the instruction for adding the "
 "package. This information can be important when the package name does not "
@@ -4249,14 +4281,14 @@ msgstr ""
 "可能非常重要。很好的例子是 <a href=\"/x11/\">x11</a>/<a href=\"/x11/"
 "XFree86-4-clients/\">XFree86-4-clients</a>。添加该软件包的命令是："
 
-#: www/faq.php:541
+#: www/faq.php:542
 msgid ""
 "This normally isn't a problem, but for the 1900 or so ports which are "
 "different, this information is very useful."
 msgstr ""
 "这通常不成问题，但对于那约 1900 个名称不同的 Port 来说，这条信息非常有用。"
 
-#: www/faq.php:544
+#: www/faq.php:545
 #, php-format
 msgid ""
 "If the %1$s information does not appear, you'll be told why there is no "
@@ -4265,7 +4297,7 @@ msgstr ""
 "如果没有显示 %1$s 信息，则会告诉您为什么没有相应的软件包。这由 Port 的 "
 "Makefile 中的 %2$s 变量控制。"
 
-#: www/faq.php:547
+#: www/faq.php:548
 #, php-format
 msgid ""
 "Broken, ignored, and forbidden ports are not built by the package cluster. "
@@ -4274,11 +4306,11 @@ msgstr ""
 "软件包集群不会为已损坏、被忽略和已禁止的 Port 构建软件包，因此 %s 没有软件包"
 "可用。"
 
-#: www/faq.php:550
+#: www/faq.php:551
 msgid "Why does the search page use GET and not POST?"
 msgstr "搜索页面为什么使用 GET 而不是 POST？"
 
-#: www/faq.php:555
+#: www/faq.php:556
 #, php-format
 msgid ""
 "If you visit the <a href=\"/search.php\">search</a> page, and you run a "
@@ -4287,11 +4319,11 @@ msgstr ""
 "如果您访问<a href=\"/search.php\">搜索</a>页面并执行一次搜索，就会发现 URL 变"
 "得很长。例如：%s。"
 
-#: www/faq.php:555
+#: www/faq.php:556
 msgid "this really long link"
 msgstr "这个超长链接"
 
-#: www/faq.php:557
+#: www/faq.php:558
 msgid ""
 "Long URLs occur like that because the search form uses a GET. A long URL "
 "would not occur if it was using a POST. The long URLs are useful because "
@@ -4302,7 +4334,7 @@ msgstr ""
 "URL。长 URL 很有用，因为您可以把惯用的搜索收藏为书签。这正是我们用 GET 而不"
 "用 POST 的原因。"
 
-#: www/faq.php:560
+#: www/faq.php:561
 msgid ""
 "It also makes it easier to <a href=\"https://validator.w3.org/\">validate "
 "the HTML</a> if you can provide a URL that exercises all the options that "
@@ -4311,91 +4343,91 @@ msgstr ""
 "只要提供的 URL 能覆盖所有需要测试的选项，<a href=\"https://validator.w3.org/"
 "\">验证 HTML</a> 也会更容易。"
 
-#: www/faq.php:563
+#: www/faq.php:564
 msgid "What are all those fields I can search on?"
 msgstr "那些可供搜索的字段都是什么？"
 
-#: www/faq.php:568
+#: www/faq.php:569
 msgid ""
 "For those familiar with the FreeBSD ports structure, the following fields "
 "indicate their origin:"
 msgstr "对熟悉 FreeBSD Ports 结构的用户来说，以下字段标明了各自数据的来源："
 
-#: www/faq.php:572
+#: www/faq.php:573
 msgid "Field"
 msgstr "字段"
 
-#: www/faq.php:572
+#: www/faq.php:573
 msgid "Origin"
 msgstr "来源"
 
-#: www/faq.php:573 www/search.php:1237
+#: www/faq.php:574 www/search.php:1237
 msgid "Port Name"
 msgstr "Port 名称"
 
-#: www/faq.php:574 www/search.php:1234
+#: www/faq.php:575 www/search.php:1234
 msgid "Package Name"
 msgstr "软件包名称"
 
-#: www/faq.php:575
+#: www/faq.php:576
 msgid "Latest Link"
 msgstr "最新链接"
 
-#: www/faq.php:576 www/ports-conflicts.php:37 www/search.php:1230
+#: www/faq.php:577 www/ports-conflicts.php:37 www/search.php:1230
 msgid "Maintainer"
 msgstr "维护者"
 
-#: www/faq.php:577 www/search.php:1238
+#: www/faq.php:578 www/search.php:1238
 msgid "Short Description"
 msgstr "简短描述"
 
-#: www/faq.php:578 www/search.php:1229
+#: www/faq.php:579 www/search.php:1229
 msgid "Long Description"
 msgstr "详细描述"
 
-#: www/faq.php:579 www/search.php:1223
+#: www/faq.php:580 www/search.php:1223
 msgid "Depends Build"
 msgstr "构建依赖"
 
-#: www/faq.php:580 www/search.php:1224
+#: www/faq.php:581 www/search.php:1224
 msgid "Depends Lib"
 msgstr "库依赖"
 
-#: www/faq.php:581 www/search.php:1225
+#: www/faq.php:582 www/search.php:1225
 msgid "Depends Run"
 msgstr "运行依赖"
 
-#: www/faq.php:582 www/search.php:1233
+#: www/faq.php:583 www/search.php:1233
 msgid "Message ID"
 msgstr "消息 ID"
 
-#: www/faq.php:582
+#: www/faq.php:583
 msgid "The message id in the original commit email"
 msgstr "原始提交邮件中的消息 ID"
 
-#: www/faq.php:583 www/faq.php:584
+#: www/faq.php:584 www/faq.php:585
 #, php-format
 msgid "output from %s"
 msgstr "%s 的输出"
 
-#: www/faq.php:587
+#: www/faq.php:588
 #, php-format
 msgid ""
 "For all of the above origins, you can obtain the value using %s. For example:"
 msgstr "对上述所有来源，您都可以用 %s 取得相应的值。例如："
 
-#: www/faq.php:596
+#: www/faq.php:597
 #, php-format
 msgid ""
 "This value is obtained from a file in the port directory. For example %s."
 msgstr "这个值取自 Port 目录下的某个文件。例如 %s。"
 
-#: www/faq.php:599
+#: www/faq.php:600
 msgid ""
 "Where did this \"People watching this port, also watch\" feature come from?"
 msgstr "这个“关注此 Port 的人还关注”功能是从哪儿来的？"
 
-#: www/faq.php:604
+#: www/faq.php:605
 msgid ""
 "Like many FreshPorts features, this idea came from someone else. Florent "
 "Thoumie mentioned something about extending the ports system to include "
@@ -4407,7 +4439,7 @@ msgstr ""
 "展 Ports 系统、加入维护者/提交者推荐的想法。有了这样的功能，提交者/维护者便可"
 "以建议：比如说，您装了 Firefox，最好也装上 linuxflashplugin。"
 
-#: www/faq.php:607
+#: www/faq.php:608
 msgid ""
 "It was from this concept that I came up with \"People watching this port..."
 "\". This information is obtained by:"
@@ -4415,44 +4447,44 @@ msgstr ""
 "正是从这个概念出发，我想出了“关注此 Port 的人……”这一功能。这些信息按如下方式"
 "获得："
 
-#: www/faq.php:609
+#: www/faq.php:610
 msgid "FreshPorts takes the port you are looking at"
 msgstr "FreshPorts 取出您正在查看的 Port"
 
-#: www/faq.php:610
+#: www/faq.php:611
 msgid "It finds all the watch lists that this port appears on"
 msgstr "找出包含该 Port 的所有关注列表"
 
-#: www/faq.php:611
+#: www/faq.php:612
 msgid "It finds the top 5 most popular ports on those lists"
 msgstr "在这些列表中找出最受欢迎的前 5 个 Port"
 
-#: www/faq.php:612
+#: www/faq.php:613
 msgid "FreshPorts shows you the results"
 msgstr "FreshPorts 把结果显示给您"
 
-#: www/faq.php:616
+#: www/faq.php:617
 msgid "All of this takes about 55ms."
 msgstr "这一切只需大约 55 毫秒。"
 
-#: www/faq.php:619
+#: www/faq.php:620
 msgid "What do you mean, the master port has been updated?"
 msgstr "什么叫“主 Port 已更新”？"
 
-#: www/faq.php:624
+#: www/faq.php:625
 msgid ""
 "For some slave ports, you may see a message like this, just above the "
 "<b>Commit History</b>:"
 msgstr "对于某些从属 Port，您可能会在 <b>提交历史</b> 上方看到类似这样的消息："
 
-#: www/faq.php:627
+#: www/faq.php:628
 msgid ""
 "NOTE: This slave port may no longer be vulnerable to issues shown below "
 "because the master port has been updated."
 msgstr ""
 "注意：由于主 Port 已经更新，此从属 Port 可能已不再受下方所示问题的影响。"
 
-#: www/faq.php:631
+#: www/faq.php:632
 msgid ""
 "Slave ports can be updated with a commit against the master port. A commit "
 "against the master port will affect any slave ports. If a <a href=\"https://"
@@ -4466,17 +4498,17 @@ msgstr ""
 "\">VuXML</a> 漏洞，任何修复都会应用到主 Port 上。然而，针对主 Port 的提交不会"
 "出现在从属 Port 页面之下，从而让人误以为该从属 Port 仍然存在漏洞。"
 
-#: www/faq.php:634
+#: www/faq.php:635
 msgid ""
 "The above notice serves as a reminder that the slave port may no longer be "
 "vulnerable."
 msgstr "上面这则提示是提醒您：该从属 Port 可能已不再存在漏洞。"
 
-#: www/faq.php:637
+#: www/faq.php:638
 msgid "How does FreshPorts determine the master sites?"
 msgstr "FreshPorts 是如何确定主站点的？"
 
-#: www/faq.php:642
+#: www/faq.php:643
 msgid ""
 "Each port displays the master sites from which its distfiles can be "
 "downloaded. This information is obtained from \"make master-sites-all\". "
@@ -4489,7 +4521,7 @@ msgstr ""
 "Groothuis 在这封<a href=\"https://docs.freebsd.org/cgi/mid.cgi?"
 "20041219204057.GE63708\">邮件</a>中做了解释。"
 
-#: www/faq.php:645
+#: www/faq.php:646
 msgid ""
 "In short, FreshPorts displays the list of master sites that should contain "
 "all the distfiles. That is why we use that value, and not one of the other "
@@ -4498,11 +4530,11 @@ msgstr ""
 "简而言之，FreshPorts 显示的是应当包含全部 distfiles 的那份主站点列表。这正是"
 "我们选用该值而非其他选项的原因。"
 
-#: www/faq.php:648
+#: www/faq.php:649
 msgid "Why don't you obscure email addresses?"
 msgstr "你们为什么不把电子邮件地址做模糊处理？"
 
-#: www/faq.php:653
+#: www/faq.php:654
 msgid ""
 "FreshPorts used to obscure email addresses, but we don't any more. We "
 "realised that every email address on FreshPorts is already somewhere else "
@@ -4511,19 +4543,19 @@ msgstr ""
 "FreshPorts 曾对电子邮件地址做模糊处理，但现在不这么做了。我们意识到，"
 "FreshPorts 上的每个电子邮件地址都早已出现在其他地方。例如："
 
-#: www/faq.php:656
+#: www/faq.php:657
 msgid "www/ports pages"
 msgstr "www/ports 页面"
 
-#: www/faq.php:658
+#: www/faq.php:659
 msgid "fenner's output"
 msgstr "fenner 的输出"
 
-#: www/faq.php:660
+#: www/faq.php:661
 msgid "cvsweb (now deprecated)"
 msgstr "cvsweb（现已弃用）"
 
-#: www/faq.php:661
+#: www/faq.php:662
 msgid ""
 "<span class=\"cmd\">subversion</span> (still online, but replaced by <span "
 "class=\"cmd\">git</span>)"
@@ -4531,29 +4563,29 @@ msgstr ""
 "<span class=\"cmd\">subversion</span>（仍在线，但已被 <span "
 "class=\"cmd\">git</span> 取代）"
 
-#: www/faq.php:666
+#: www/faq.php:667
 msgid ""
 "In short, it doesn't make sense to obscure that which is freely available "
 "elsewhere."
 msgstr "简而言之，把别处唾手可得的信息遮起来，实在没有意义。"
 
-#: www/faq.php:670
+#: www/faq.php:671
 msgid ""
 "Similarly, we do not entertain requests to remove information from our "
 "website. We only report upon what exists elsewhere."
 msgstr "同样，我们也不受理从本网站删除信息的请求。我们只报道别处已有的内容。"
 
-#: www/faq.php:675
+#: www/faq.php:676
 msgid ""
 "Why does the PORTVERSION at the top of page differ from that of the first "
 "commit?"
 msgstr "为什么页面顶部的 PORTVERSION 与第一条提交中的不一样？"
 
-#: www/faq.php:680
+#: www/faq.php:681
 msgid "This question refers to a port page."
 msgstr "这个问题针对的是 Port 页面。"
 
-#: www/faq.php:683
+#: www/faq.php:684
 msgid ""
 "This situation usually occurs with MASTER/SLAVE ports. The Master port is "
 "updated with a new REVISION. No commit is done against the Slave port. "
@@ -4567,19 +4599,19 @@ msgstr ""
 "当刷新从属 Port。这次刷新会更新页面顶部的 PORTVERSION。它反映的是：既然主 "
 "Port 已经升级，此时安装从属 Port 会得到的修订版。"
 
-#: www/faq.php:686
+#: www/faq.php:687
 msgid "What HTML anchors exist?"
 msgstr "有哪些 HTML 锚点？"
 
-#: www/faq.php:690
+#: www/faq.php:691
 msgid "Anchors in port pages include:"
 msgstr "Port 页面中的锚点包括："
 
-#: www/faq.php:730
+#: www/faq.php:731
 msgid "Anchors make it easier to link to sections within pages."
 msgstr "锚点让链接到页面内的各个小节变得更方便。"
 
-#: www/faq.php:733
+#: www/faq.php:734
 #, php-format
 msgid ""
 "For example, this link – note the %s at its tail – takes you to the commit "
@@ -4587,7 +4619,7 @@ msgid ""
 msgstr ""
 "例如，这个链接——注意其末尾的 %s——会带您前往 security/acme.sh 的提交历史："
 
-#: www/faq.php:739
+#: www/faq.php:740
 #, php-format
 msgid ""
 "Each of these sections has a %s link beside its heading. Click it, or copy "
@@ -4595,19 +4627,19 @@ msgid ""
 msgstr ""
 "每个小节的标题旁都有一个 %s 链接。点击或复制它，即可得到指向该小节的链接。"
 
-#: www/faq.php:742
+#: www/faq.php:743
 msgid "Enjoy. We can add more anchors upon request."
 msgstr "祝您用得开心。如有需要，我们可以应要求添加更多锚点。"
 
-#: www/faq.php:746
+#: www/faq.php:747
 msgid "Can I get alerts for new packages?"
 msgstr "我能收到新软件包的提醒吗？"
 
-#: www/faq.php:750
+#: www/faq.php:751
 msgid "Yes, yes, you can."
 msgstr "能，当然能。"
 
-#: www/faq.php:752
+#: www/faq.php:753
 msgid ""
 "Not only can FreshPorts email you when one of your watched ports is updated, "
 "it can also email you when the package is ready to install."
@@ -4615,7 +4647,7 @@ msgstr ""
 "FreshPorts 不仅能在您关注的某个 Port 更新时给您发邮件，还能在相应软件包可以安"
 "装时再给您发一封。"
 
-#: www/faq.php:754
+#: www/faq.php:755
 #, fuzzy
 msgid ""
 "FreshPorts polls the available FreeBSD repo builds on an hourly basis. It "
@@ -4631,11 +4663,11 @@ msgstr ""
 "您可能会在某些页面上看到 CURRENT/quarterly 的字样——比起随时追踪哪个分支是 "
 "CURRENT，这样列出更省事。"
 
-#: www/faq.php:756
+#: www/faq.php:757
 msgid "To get new package notifications, follow these steps:"
 msgstr "要接收新软件包通知，请按以下步骤操作："
 
-#: www/faq.php:759
+#: www/faq.php:760
 msgid ""
 "Click on <a href=\"/report-subscriptions.php\">Report Subscriptions</a>, "
 "under <i>Watch Lists</i> in the right hand column"
@@ -4643,15 +4675,15 @@ msgstr ""
 "点击 <a href=\"/report-subscriptions.php\">报告订阅</a>，就在右侧栏 <i>关注列"
 "表</i> 的下方"
 
-#: www/faq.php:760
+#: www/faq.php:761
 msgid "Check the <i>New Package Notification</i> box"
 msgstr "勾选 <i>新软件包通知</i> 复选框"
 
-#: www/faq.php:761
+#: www/faq.php:762
 msgid "click on Update"
 msgstr "点击“更新”"
 
-#: www/faq.php:762
+#: www/faq.php:763
 msgid ""
 "Again under <i>Watch Lists</i>, this time, click on <a href=\"/report-"
 "package-notifications.php\">ABI Package Subscriptions</a> to select the ABI "
@@ -4660,48 +4692,48 @@ msgstr ""
 "同样在 <i>关注列表</i> 下，这一次点击 <a href=\"/report-package-"
 "notifications.php\">ABI 软件包订阅</a>，选择您希望接收通知的 ABI"
 
-#: www/faq.php:763
+#: www/faq.php:764
 msgid ""
 "On this page, select one or more items from each of the first three boxes:"
 msgstr "在此页面上，从前三个框中各选择一项或多项："
 
-#: www/faq.php:765
+#: www/faq.php:766
 msgid "watch lists (first box)"
 msgstr "关注列表（第一个框）"
 
-#: www/faq.php:766
+#: www/faq.php:767
 msgid "ABI (second box)"
 msgstr "ABI（第二个框）"
 
-#: www/faq.php:767
+#: www/faq.php:768
 msgid "one or both of quarterly and latest (third box)"
 msgstr "quarterly 与 latest 中的一个或两者（第三个框）"
 
-#: www/faq.php:769
+#: www/faq.php:770
 msgid "and click on <i>Add</i>"
 msgstr "然后点击 <i>添加</i>"
 
-#: www/faq.php:773
+#: www/faq.php:774
 msgid "When the next updates arrive, you'll get an email."
 msgstr "下一批更新到来时，您就会收到电子邮件。"
 
-#: www/faq.php:777
+#: www/faq.php:778
 msgid "Why is a particular ABI not listed at FreshPorts?"
 msgstr "为什么 FreshPorts 上没有列出某个特定的 ABI？"
 
-#: www/faq.php:781
+#: www/faq.php:782
 #, php-format
 msgid "FreshPorts covers the ABIs published at %s."
 msgstr "FreshPorts 覆盖 %s 上发布的所有 ABI。"
 
-#: www/faq.php:783
+#: www/faq.php:784
 msgid ""
 "In general, the FreeBSD Project does not build quarterly branches for "
 "whatever branch is CURRENT."
 msgstr ""
 "一般而言，无论哪个分支是 CURRENT，FreeBSD 项目都不会为其构建 quarterly 分支。"
 
-#: www/faq.php:785
+#: www/faq.php:786
 msgid ""
 "Some ABIs on that page are marked <i>(only pkgbase is updated)</i>. Only the "
 "base system is built for them, not the ports tree, so there are no packages "
@@ -4710,12 +4742,50 @@ msgstr ""
 "该页面上有些 ABI 标注为 <i>（仅更新 pkgbase）</i>。这些 ABI 只构建基本系统，"
 "不构建 ports 树，因此 FreshPorts 没有可显示的包。这些 ABI 会被跳过。"
 
-#: www/faq.php:787
+#: www/faq.php:788
 #, php-format
 msgid ""
 "At the time of writing (%s), the code to extract those ABIs and the current "
 "ABI list was:"
 msgstr "撰写本文时（%s），用于提取这些 ABI 的代码以及当时的 ABI 列表如下："
+
+#: www/faq.php:816
+msgid "Why does Find Bugs say an account is required?"
+msgstr ""
+
+#: www/faq.php:820
+#, php-format
+msgid ""
+"The Find Bugs icon %1$s on a port page links to a search in the <a "
+"href=\"%2$s\">FreeBSD Bugzilla</a>. FreshPorts does not run Bugzilla."
+msgstr ""
+
+#: www/faq.php:822
+#, php-format
+msgid ""
+"At the time of writing (%1$s), Bugzilla allows that search only for people "
+"who are logged in. Anyone else gets this response from Bugzilla:"
+msgstr ""
+
+#: www/faq.php:826
+msgid ""
+"That is a Bugzilla account, not a FreshPorts account. You do not need a "
+"FreshPorts account to use any of the links on a port page."
+msgstr ""
+
+#: www/faq.php:828
+#, php-format
+msgid ""
+"To see the results, log in to <a href=\"%s\">Bugzilla</a> (it has a link for "
+"creating an account), then click the Find Bugs icon again."
+msgstr ""
+
+#: www/faq.php:830
+#, php-format
+msgid ""
+"The New Bug icon %s also takes you to Bugzilla. Reporting a bug has always "
+"needed a Bugzilla account."
+msgstr ""
 
 #: www/filter.php:52
 msgid "watch list categories"
@@ -4731,7 +4801,7 @@ msgstr[0] "最近的 %d 条提交（所有时间戳均为 UTC）"
 msgid "A port is marked as new for 10 days."
 msgstr "Port 会被标记为“新”，为期 10 天。"
 
-#: www/filter.php:177 www/index.php:221 www/sanity_test_failures.php:244
+#: www/filter.php:177 www/index.php:221 www/sanity_test_failures.php:245
 msgid "Previous days"
 msgstr "前几天"
 
@@ -5314,8 +5384,8 @@ msgstr "该链接已失效，请改看互联网档案馆（Internet Archive）�
 msgid "Your login has expired. Please log in again."
 msgstr ""
 
-#: www/login-totp.php:49 www/passkey-setup.php:75 www/passkey-setup.php:148
-#: www/passkey-setup.php:240
+#: www/login-totp.php:49 www/passkey-setup.php:75 www/passkey-setup.php:152
+#: www/passkey-setup.php:245
 #, fuzzy
 msgid "You have no passkeys."
 msgstr "您还没有关注列表。"
@@ -5324,7 +5394,7 @@ msgstr "您还没有关注列表。"
 msgid "NOTICE"
 msgstr "注意"
 
-#: www/login-totp.php:140 www/totp-setup.php:164
+#: www/login-totp.php:140 www/totp-setup.php:169
 msgid "Two-factor authentication"
 msgstr ""
 
@@ -5352,7 +5422,7 @@ msgid ""
 "once."
 msgstr ""
 
-#: www/login-totp.php:159 www/totp-setup.php:202
+#: www/login-totp.php:159 www/totp-setup.php:208
 msgid "Code:"
 msgstr ""
 
@@ -5582,151 +5652,151 @@ msgstr "点击 %1$s 查找名称中包含“%2$s”的 Port。"
 msgid "I have no idea what I should be doing"
 msgstr "我不知道自己该干什么"
 
-#: www/passkey-setup.php:65 www/passkey-setup.php:120 www/passkey-setup.php:245
+#: www/passkey-setup.php:65 www/passkey-setup.php:124 www/passkey-setup.php:250
 msgid "Passkeys are not available on this site yet."
 msgstr ""
 
-#: www/passkey-setup.php:72 www/passkey-setup.php:122
+#: www/passkey-setup.php:72 www/passkey-setup.php:126
 msgid "Please prove it is you first, then add the passkey within 10 minutes."
 msgstr ""
 
-#: www/passkey-setup.php:110
+#: www/passkey-setup.php:114
 msgid "Thank you. You can now add a passkey, within 10 minutes."
 msgstr ""
 
-#: www/passkey-setup.php:128
+#: www/passkey-setup.php:132
 msgid ""
 "Your passkey has been added. From now on, you can use it when you log in, "
 "after your password."
 msgstr ""
 
-#: www/passkey-setup.php:131 www/totp-setup.php:111
+#: www/passkey-setup.php:135 www/totp-setup.php:116
 msgid "You have been logged out on any other browsers or devices."
 msgstr ""
 
-#: www/passkey-setup.php:139
+#: www/passkey-setup.php:143
 #, fuzzy
 msgid "The passkey has been renamed."
 msgstr "此 Port 已删除。"
 
-#: www/passkey-setup.php:151 www/totp-setup.php:150
+#: www/passkey-setup.php:155 www/totp-setup.php:155
 msgid "Your old recovery codes no longer work. Here are your new ones."
 msgstr ""
 
-#: www/passkey-setup.php:164
+#: www/passkey-setup.php:168
 #, fuzzy
 msgid "The passkey has been removed."
 msgstr "此 Port 已删除。"
 
-#: www/passkey-setup.php:165
+#: www/passkey-setup.php:169
 msgid ""
 "The passkey has been removed. You have no second factor now, so you will log "
 "in with your password alone, and your recovery codes no longer work."
 msgstr ""
 
-#: www/passkey-setup.php:167
+#: www/passkey-setup.php:171
 #, fuzzy
 msgid "That passkey was not found."
 msgstr "未找到的 Port。"
 
-#: www/passkey-setup.php:177
+#: www/passkey-setup.php:181
 msgid "Passkeys"
 msgstr ""
 
-#: www/passkey-setup.php:190 www/totp-setup.php:177
+#: www/passkey-setup.php:194 www/totp-setup.php:182
 #, fuzzy
 msgid "Back to your account settings"
 msgstr "我不知道您的账户处于什么状态。"
 
-#: www/passkey-setup.php:201 www/totp-setup.php:188
+#: www/passkey-setup.php:205 www/totp-setup.php:193
 msgid "You logged in with a recovery code. That code no longer works."
 msgstr ""
 
-#: www/passkey-setup.php:204
+#: www/passkey-setup.php:208
 msgid ""
 "A passkey is a security key such as a YubiKey, your phone or computer (Touch "
 "ID, Windows Hello), or a passkey saved in your password manager. Once you "
 "add one, you will be asked for it each time you log in, after your password."
 msgstr ""
 
-#: www/passkey-setup.php:212 www/totp-setup.php:197
+#: www/passkey-setup.php:217 www/totp-setup.php:203
 #, fuzzy
 msgid "Your recovery codes"
 msgstr "您的密码重置 URL 是："
 
-#: www/passkey-setup.php:213
+#: www/passkey-setup.php:218
 msgid ""
 "Keep these recovery codes somewhere safe, away from your passkeys. Each one "
 "lets you log in once if you lose your passkeys. This is the only time they "
 "are shown."
 msgstr ""
 
-#: www/passkey-setup.php:217
+#: www/passkey-setup.php:222
 msgid "Your passkeys"
 msgstr ""
 
-#: www/passkey-setup.php:222
+#: www/passkey-setup.php:227
 #, fuzzy
 msgid "Added (UTC)"
 msgstr "已添加"
 
-#: www/passkey-setup.php:222
+#: www/passkey-setup.php:227
 msgid "Last used (UTC)"
 msgstr ""
 
-#: www/passkey-setup.php:228 www/watch-list-maintenance.php:93
+#: www/passkey-setup.php:233 www/watch-list-maintenance.php:93
 msgid "Rename"
 msgstr "重命名"
 
-#: www/passkey-setup.php:234 www/totp-setup.php:230
+#: www/passkey-setup.php:239 www/totp-setup.php:236
 #, php-format
 msgid "You have %d recovery code left."
 msgid_plural "You have %d recovery codes left."
 msgstr[0] ""
 
-#: www/passkey-setup.php:236 www/passkey-setup.php:268
-#: www/passkey-setup.php:273 www/totp-setup.php:242 www/totp-setup.php:246
+#: www/passkey-setup.php:241 www/passkey-setup.php:279
+#: www/passkey-setup.php:284 www/totp-setup.php:248 www/totp-setup.php:252
 msgid "Make new recovery codes"
 msgstr ""
 
-#: www/passkey-setup.php:249
+#: www/passkey-setup.php:260
 #, php-format
 msgid "A passkey added here works only on %s."
 msgstr ""
 
-#: www/passkey-setup.php:251
+#: www/passkey-setup.php:262
 msgid ""
 "When you add your first passkey, you will also get recovery codes, for "
 "logging in if you lose it."
 msgstr ""
 
-#: www/passkey-setup.php:259
+#: www/passkey-setup.php:270
 msgid "Name for this passkey, such as \"YubiKey\" or \"work laptop\":"
 msgstr ""
 
-#: www/passkey-setup.php:262
+#: www/passkey-setup.php:273
 msgid "Adding a passkey needs JavaScript."
 msgstr ""
 
-#: www/passkey-setup.php:271
+#: www/passkey-setup.php:282
 msgid ""
 "Your old recovery codes will stop working. Use a passkey, or type a recovery "
 "code."
 msgstr ""
 
-#: www/passkey-setup.php:278
+#: www/passkey-setup.php:289
 msgid "Remove a passkey"
 msgstr ""
 
-#: www/passkey-setup.php:281
+#: www/passkey-setup.php:292
 msgid "Passkey:"
 msgstr ""
 
-#: www/passkey-setup.php:286
+#: www/passkey-setup.php:297
 msgid "To prove it is you, use a passkey, or type a code."
 msgstr ""
 
-#: www/passkey-setup.php:288
+#: www/passkey-setup.php:299
 #, fuzzy
 msgid "Remove"
 msgstr "已移除"
@@ -6539,165 +6609,165 @@ msgstr ""
 "有鉴于此，请不要指望靠本网站的悬赏奖金谋生。在征得您同意的前提下，我会在此列"
 "出您的贡献；如果您愿意，也可以匿名。我很乐意为您的付出与发现致谢。"
 
-#: www/totp-setup.php:79
+#: www/totp-setup.php:84
 msgid "Scan this QR code with your authenticator app:"
 msgstr ""
 
-#: www/totp-setup.php:81
+#: www/totp-setup.php:86
 msgid "Or type this key into the app:"
 msgstr ""
 
-#: www/totp-setup.php:83
+#: www/totp-setup.php:88
 msgid "Type this key into your authenticator app:"
 msgstr ""
 
-#: www/totp-setup.php:86
+#: www/totp-setup.php:91
 #, php-format
 msgid "It is a time-based key: %d digits, every %d seconds."
 msgstr ""
 
-#: www/totp-setup.php:94
+#: www/totp-setup.php:99
 msgid ""
 "Thank you. You can now turn on two-factor authentication, within 10 minutes."
 msgstr ""
 
-#: www/totp-setup.php:105
+#: www/totp-setup.php:110
 msgid ""
 "Please prove it is you first, then turn on two-factor authentication within "
 "10 minutes."
 msgstr ""
 
-#: www/totp-setup.php:108
+#: www/totp-setup.php:113
 msgid ""
 "Two-factor authentication is now on. From now on, you will be asked for a "
 "code each time you log in."
 msgstr ""
 
-#: www/totp-setup.php:117
+#: www/totp-setup.php:122
 #, fuzzy
 msgid "Your recovery codes have not changed."
 msgstr "您的密码重置 URL 是："
 
-#: www/totp-setup.php:127
+#: www/totp-setup.php:132
 msgid ""
 "Your new authenticator app is now in use. Codes from the old one no longer "
 "work, so you can remove FreshPorts from it. Your recovery codes have not "
 "changed."
 msgstr ""
 
-#: www/totp-setup.php:144
+#: www/totp-setup.php:149
 msgid ""
 "Your authenticator app is no longer used. You can remove FreshPorts from it. "
 "Your passkeys and recovery codes still work."
 msgstr ""
 
-#: www/totp-setup.php:145
+#: www/totp-setup.php:150
 msgid ""
 "Two-factor authentication is now off. You can remove FreshPorts from your "
 "authenticator app."
 msgstr ""
 
-#: www/totp-setup.php:198
+#: www/totp-setup.php:204
 msgid ""
 "Keep these recovery codes somewhere safe, away from your authenticator. Each "
 "one lets you log in once if you lose your authenticator. This is the only "
 "time they are shown."
 msgstr ""
 
-#: www/totp-setup.php:206
+#: www/totp-setup.php:212
 msgid ""
 "Type a code from your authenticator app or a recovery code, or use a passkey."
 msgstr ""
 
-#: www/totp-setup.php:207
+#: www/totp-setup.php:213
 msgid "Type a code from your authenticator app, or a recovery code."
 msgstr ""
 
-#: www/totp-setup.php:211 www/totp-setup.php:236
+#: www/totp-setup.php:217 www/totp-setup.php:242
 msgid "Move to a new authenticator app"
 msgstr ""
 
-#: www/totp-setup.php:212
+#: www/totp-setup.php:218
 #, php-format
 msgid "Your old app keeps working until you finish this, within %d minutes."
 msgstr ""
 
-#: www/totp-setup.php:214
+#: www/totp-setup.php:220
 msgid "1. Add FreshPorts to your new authenticator app"
 msgstr ""
 
-#: www/totp-setup.php:217
+#: www/totp-setup.php:223
 msgid "2. Type the code your new app shows"
 msgstr ""
 
-#: www/totp-setup.php:220
+#: www/totp-setup.php:226
 #, fuzzy
 msgid "Use the new app"
 msgstr "媒体报道"
 
-#: www/totp-setup.php:222
+#: www/totp-setup.php:228
 msgid "Cancel: keep using your old app"
 msgstr ""
 
-#: www/totp-setup.php:229
+#: www/totp-setup.php:235
 msgid "Two-factor authentication is on for this account."
 msgstr ""
 
-#: www/totp-setup.php:232
+#: www/totp-setup.php:238
 #, php-format
 msgid "You also have %d passkey."
 msgid_plural "You also have %d passkeys."
 msgstr[0] ""
 
-#: www/totp-setup.php:237
+#: www/totp-setup.php:243
 msgid ""
 "For a new phone, or another app. Two-factor authentication stays on, and "
 "your recovery codes do not change."
 msgstr ""
 
-#: www/totp-setup.php:240
+#: www/totp-setup.php:246
 msgid "Show a new key"
 msgstr ""
 
-#: www/totp-setup.php:243
+#: www/totp-setup.php:249
 #, fuzzy
 msgid "Your old recovery codes will stop working."
 msgstr "您的密码重置 URL 是："
 
-#: www/totp-setup.php:248
+#: www/totp-setup.php:254
 msgid "Turn off two-factor authentication"
 msgstr ""
 
-#: www/totp-setup.php:250
+#: www/totp-setup.php:256
 msgid ""
 "You will still be asked for a passkey when you log in, and your recovery "
 "codes keep working."
 msgstr ""
 
-#: www/totp-setup.php:255
+#: www/totp-setup.php:261
 msgid "Turn off"
 msgstr ""
 
-#: www/totp-setup.php:259
+#: www/totp-setup.php:265
 msgid "Two-factor authentication is not available on this site yet."
 msgstr ""
 
-#: www/totp-setup.php:271
+#: www/totp-setup.php:283
 msgid ""
 "Two-factor authentication is off. Turn it on, and each time you log in you "
 "will be asked for a code from an authenticator app on your phone or "
 "computer, as well as your password."
 msgstr ""
 
-#: www/totp-setup.php:273
+#: www/totp-setup.php:285
 msgid "1. Add FreshPorts to your authenticator app"
 msgstr ""
 
-#: www/totp-setup.php:276
+#: www/totp-setup.php:288
 msgid "2. Type the code your app shows"
 msgstr ""
 
-#: www/totp-setup.php:279
+#: www/totp-setup.php:291
 msgid "Turn on"
 msgstr ""
 

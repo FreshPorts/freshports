@@ -36,6 +36,10 @@ class DisplayCommit
 
 	var $ShowLinkToSanityTestFailure = FALSE;
 
+	# HTML to show after a commit's message, keyed by commit_log_id.
+	# sanity_test_failures.php puts each commit's sanity test message here.
+	var $HTMLAfterCommitMessage = array();
+
 	#
 	# Show the watch-list add/remove icon beside each port.  Off by default:
 	# the icon depends on who is looking, so only a page whose cache is kept
@@ -388,6 +392,10 @@ GROUP BY WLE.element_id';
 			freshports_MoreCommitMsgToShow($mycommit->message_id, $Lines));
 		# close off the previous commit first
 		$HTML .= "\n</blockquote>\n";
+
+		if (isset($this->HTMLAfterCommitMessage[$mycommit->commit_log_id])) {
+			$HTML .= $this->HTMLAfterCommitMessage[$mycommit->commit_log_id];
+		}
 
 
 		# display a link to the old mailing list

@@ -200,18 +200,19 @@ if ($message_id == '') {
 		$HTML .= $PageLinksHTML;
 
 		if ($message_id != '') {
-			# when displaying for one commit, we need to pull the sanity test message out and display it.
-			# when displaying all sanity test failures, we do not display the failure messages, but instead, show a list
-			# commits, each with a link to show the message.
+			# when displaying for one commit, we need to pull the sanity test message out and display it in full.
+			# when displaying all sanity test failures, each commit shows only the first lines of its message
+			# (see SanityTestFailures::_MessagesHTML()) and links here for the rest.
 
 			# note also, the object we create below is singular, whereas the object we created above is plural.
 			$HTML .= '<tr><td>';
 			$SanityTestFailure = new SanityTestFailure($db);
 			if ($SanityTestFailure->FetchByMessageID($message_id) != -1) {
 				$HTML .= "\n<h2>" . _('Sanity Test Results') . "</h2>\n";
-				$HTML .= "\n<blockquote>\n<pre>";
-				$HTML .=  $SanityTestFailure->message;
-				$HTML .= "</pre>\n</blockquote>\n";
+				# escaped, unlike before: a message can quote Makefile text with < and &
+				$HTML .= "\n<blockquote>\n";
+				$HTML .= SanityTestFailure::MessageHTML($SanityTestFailure->message);
+				$HTML .= "</blockquote>\n";
 			}
 			$HTML .= '</td></tr>';
 		}

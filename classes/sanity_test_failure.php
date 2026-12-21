@@ -55,4 +55,52 @@ SELECT STF.id,
 		return $id;
 	}
 
+	#
+	# Returns a sanity test message as HTML, escaped for display.
+	# With $MaxLines > 0, only that many lines are shown, followed by a
+	# <details> element holding the whole message.  When the visitor opens
+	# it, CSS hides the shortened copy, so the message reads as one block
+	# instead of being split at line $MaxLines (see .sanity-test-short in
+	# freshports.css).  The list of failures on sanity_test_failures.php
+	# uses 20; the page for one commit shows it all.
+	#
+	# With $MaxLinesOpen > 0, at most that many lines are included at all.
+	# A message cut short there, or one the caller says is $Truncated
+	# (fetched only in part), ends with a link to $FullURL, the page that
+	# shows the whole message.  Some messages are megabytes long (e.g.
+	# commit_log_id 683102, 1.9 MB), too much to put in a list page.
+	#
+	static function MessageHTML($message, $MaxLines = 0, $MaxLinesOpen = 0, $FullURL = '', $Truncated = false) {
+		$lines = explode("\n", rtrim(str_replace("\r", '', $message ?? '')));
+
+		if ($MaxLinesOpen > 0 && count($lines) > $MaxLinesOpen) {
+			$lines     = array_slice($lines, 0, $MaxLinesOpen);
+			$Truncated = true;
+		}
+
+		$TruncatedHTML = '';
+		if ($Truncated && $FullURL != '') {
+			$TruncatedHTML = '<p class="sanity-test-truncated"><a href="' . htmlspecialchars($FullURL) . '">'
+			               . _('Message truncated; see the full sanity test results') . "</a></p>\n";
+		}
+
+		$HTML = '';
+		if ($MaxLines > 0 && count($lines) > $MaxLines) {
+			$hidden = count($lines) - $MaxLines;
+			$HTML .= '<pre class="description sanity-test-short">' . _forDisplay(implode("\n", array_slice($lines, 0, $MaxLines))) . "</pre>\n";
+			$HTML .= '<details class="sanity-test-full"><summary>';
+			$HTML .= '<span class="when-closed">' . sprintf(ngettext('Show %d more line', 'Show %d more lines', $hidden), $hidden) . '</span>';
+			$HTML .= '<span class="when-open">' . _('Show fewer lines') . '</span>';
+			$HTML .= "</summary>\n";
+			$HTML .= '<pre class="description">' . _forDisplay(implode("\n", $lines)) . "</pre>\n";
+			$HTML .= $TruncatedHTML;
+			$HTML .= "</details>\n";
+		} else {
+			$HTML .= '<pre class="description">' . _forDisplay(implode("\n", $lines)) . "</pre>\n";
+			$HTML .= $TruncatedHTML;
+		}
+
+		return $HTML;
+	}
+
 }

@@ -8,6 +8,7 @@
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/constants.php');
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/commit_record.php');
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/display_commit.php');
+	require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/sanity_test_failure.php');
 
 // base class for keeping statistics on page rendering issues
 class SanityTestFailures {
@@ -157,6 +158,7 @@ SELECT S.*, 1 as stf_message' . $WatchColumn . '
 		$DisplayCommit->SetShowWatchListStatus($WatchColumn != '');
 		if ($this->MessageID == '') {
 			$DisplayCommit->ShowLinkToSanityTestFailure = true;
+			$DisplayCommit->HTMLAfterCommitMessage = $this->_MessagesHTML($result);
 		}
 
 		$RetVal = $DisplayCommit->CreateHTML();
@@ -165,5 +167,67 @@ SELECT S.*, 1 as stf_message' . $WatchColumn . '
 
 		return $RetVal;
 
+	}
+
+	#
+	# The list shows the first lines of each commit's sanity test message
+	# under the commit message; the icon still links to the whole message.
+	# The query above returns one row per port and does not carry the
+	# message (see stf_message), so fetch the messages for this page's
+	# commits here, in one query.  Returns HTML keyed by commit_log_id.
+	#
+	# A message shows 20 lines, and opens to at most 200; a longer one
+	# ends with a link to its own page.  Only the first $MaxBytes of each
+	# message are fetched: some are megabytes long (commit_log_id 683102
+	# is 1.9 MB) and the list never shows more than 200 lines of them.
+	#
+	function _MessagesHTML($result) {
+		$MaxLines     = 20;
+		$MaxLinesOpen = 200;
+		$MaxBytes     = 50000;
+		$HTML         = array();
+
+		if (pg_num_rows($result) == 0) {
+			return $HTML;
+		}
+
+		# commit_log_id => message_id, for the link to the full message
+		$MessageIDs = array();
+		while ($myrow = pg_fetch_array($result)) {
+			$MessageIDs[intval($myrow['commit_log_id'])] = $myrow['message_id'];
+		}
+		pg_result_seek($result, 0);	# DisplayCommit reads the rows by number, but leave the result as we found it
+
+		# a commit can have more than one sanity_test_failures row; show them in the order they were saved
+		$sql = "-- " . __FILE__ . '::' . __FUNCTION__ . "
+SELECT commit_log_id,
+       left(message, $2)    AS message,
+       length(message) > $2 AS truncated
+  FROM sanity_test_failures
+ WHERE commit_log_id = ANY($1::integer[])
+ ORDER BY commit_log_id, id";
+
+		$messages = pg_query_params($this->dbh, $sql, array('{' . implode(',', array_keys($MessageIDs)) . '}', $MaxBytes));
+		if (!$messages) {
+			die("read from database failed");
+		}
+
+		$text      = array();
+		$truncated = array();
+		while ($myrow = pg_fetch_array($messages)) {
+			$id = $myrow['commit_log_id'];
+			$text[$id]      = isset($text[$id]) ? $text[$id] . "\n" . $myrow['message'] : $myrow['message'];
+			$truncated[$id] = !empty($truncated[$id]) || $myrow['truncated'] == 't';
+		}
+
+		foreach ($text as $id => $message) {
+			$FullURL = '/sanity_test_failures.php?message_id=' . urlencode($MessageIDs[$id]);
+			$HTML[$id] = '<blockquote class="sanity-test-message">' . "\n"
+			           . '<p class="sanity-test-heading">' . freshports_SanityTestFailure_Icon() . ' ' . _('Sanity test results:') . "</p>\n"
+			           . SanityTestFailure::MessageHTML($message, $MaxLines, $MaxLinesOpen, $FullURL, $truncated[$id])
+			           . "</blockquote>\n";
+		}
+
+		return $HTML;
 	}
 }

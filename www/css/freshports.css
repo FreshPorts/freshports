@@ -14,6 +14,9 @@
   --version-hover-text: white;
   --input-background: white;
   --input-border: #767676;
+  /* sanity test messages on sanity_test_failures.php: Okabe-Ito orange, i.e. warning */
+  --stf-border: #e69f00;
+  --stf-background: #fff6e0;
   color-scheme: light dark;
 }
 
@@ -36,6 +39,7 @@
     --version-hover-text: var(--body-text);
     --input-background: #3b3b3b;
     --input-border: #858585;
+    --stf-background: #2b2210;
   }
 
   a:link {
@@ -766,6 +770,50 @@ pre.description {
     /* wrap long lines, e.g. URLs, instead of overflowing - see issue #674 */
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+}
+
+/*
+ * sanity_test_failures.php: a long sanity test message shows its first
+ * lines (.sanity-test-short), then a <details> holding the whole message.
+ * Once opened, hide the short copy so the message reads as one block, and
+ * swap the summary's label.  A browser without :has() shows both copies.
+ */
+blockquote.sanity-test-message:has(details.sanity-test-full[open]) pre.sanity-test-short,
+details.sanity-test-full[open] .when-closed,
+details.sanity-test-full:not([open]) .when-open {
+    display: none;
+}
+
+/*
+ * Set the sanity test message apart from the commit message above it,
+ * which is a plain blockquote with a grey bar: an orange bar, a tinted
+ * panel, and a heading with the sanity test icon, so it does not rely on
+ * colour alone.
+ */
+blockquote.sanity-test-message {
+    border-left: 5px solid var(--stf-border);
+    background-color: var(--stf-background);
+    padding: 0.25em 1em 0.25em 15px;
+}
+
+blockquote.sanity-test-message .sanity-test-heading {
+    font-weight: bold;
+    margin: 0.5em 0;
+}
+
+blockquote.sanity-test-message .sanity-test-heading img.icon {
+    vertical-align: middle;
+}
+
+/* the link to the whole message, after one cut short in the list */
+blockquote.sanity-test-message .sanity-test-truncated {
+    font-style: italic;
+    margin: 0.5em 0;
+}
+
+/* the summary is the control that opens and closes the message */
+details.sanity-test-full > summary {
+    cursor: pointer;
 }
 
 html {

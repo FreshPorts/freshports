@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-21 03:40+0000\n"
+"POT-Creation-Date: 2026-12-21 22:45+0000\n"
 "PO-Revision-Date: 2026-11-18 14:15+0100\n"
 "Last-Translator: Pedro Flores\n"
 "Language-Team: Spanish\n"
@@ -2014,11 +2014,12 @@ msgid ""
 "used only once."
 msgstr ""
 
-#: include/watch-lists.php:23 www/report-package-notifications.php:41
+#: include/watch-lists.php:21 www/report-package-notifications.php:41
 msgid "Select a watch list"
 msgstr "Selecciona una lista de seguimiento"
 
-#: include/watch-lists.php:68 www/report-package-notifications.php:69
+#: include/watch-lists.php:57 include/watch-lists.php:78
+#: www/report-package-notifications.php:69
 msgid ""
 "You have no watch lists.  You must <a href=\"watch-list-"
 "maintenance.php\">create one</a>."
@@ -2026,11 +2027,11 @@ msgstr ""
 "No tienes listas de seguimiento.  Tienes que <a href=\"watch-list-"
 "maintenance.php\">crear una</a>."
 
-#: include/watch-lists.php:75
+#: include/watch-lists.php:105
 msgid "Display the selected watch list"
 msgstr "Mostrar la lista de seguimiento seleccionada"
 
-#: include/watch-lists.php:75
+#: include/watch-lists.php:105
 msgid "Go"
 msgstr "Ir"
 
@@ -7581,30 +7582,34 @@ msgstr ""
 "escribir <b>%1$s</b> en el cuadro de arriba para que se complete la acción). "
 "Se distingue entre mayúsculas y minúsculas."
 
-#: www/watch-list.php:185
+#: www/watch-list.php:187
+msgid "Untick the watch lists from which this port should be removed:"
+msgstr ""
+
+#: www/watch-list.php:189
 msgid "Please select the watch lists which should contain this port:"
 msgstr "Selecciona las listas de seguimiento que deben contener este port:"
 
-#: www/watch-list.php:209
+#: www/watch-list.php:215
 msgid "NOTES"
 msgstr "NOTAS"
 
-#: www/watch-list.php:211
+#: www/watch-list.php:217
 msgid "'+' indicates that the port is on this watch list."
 msgstr "'+' indica que el port está en esta lista de seguimiento."
 
-#: www/watch-list.php:212
+#: www/watch-list.php:218
 msgid "'*' indicates a default watch list."
 msgstr "'*' indica una lista de seguimiento predeterminada."
 
-#: www/watch-list.php:216
+#: www/watch-list.php:222
 msgid ""
 "the watch lists which are selected are those upon which the port appears"
 msgstr ""
 "las listas de seguimiento seleccionadas son aquellas en las que aparece el "
 "port"
 
-#: www/watch-list.php:220
+#: www/watch-list.php:226
 msgid ""
 "the watch lists which are selected are your default watch lists, and any "
 "which already contain the port"

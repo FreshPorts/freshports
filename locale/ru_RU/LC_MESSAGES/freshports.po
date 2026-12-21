@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-21 03:40+0000\n"
+"POT-Creation-Date: 2026-12-21 22:45+0000\n"
 "PO-Revision-Date: 2026-10-24 00:37+0300\n"
 "Last-Translator: Vladlen Popolitov <vladlen@freebsd.org>\n"
 "Language-Team: Russian <vladlen@FreeBSD.org>\n"
@@ -2032,11 +2032,12 @@ msgstr ""
 "Неверный код. Коды меняются каждые 30 секунд. Каждый код можно использовать "
 "только один раз."
 
-#: include/watch-lists.php:23 www/report-package-notifications.php:41
+#: include/watch-lists.php:21 www/report-package-notifications.php:41
 msgid "Select a watch list"
 msgstr "Выберите список отслеживания"
 
-#: include/watch-lists.php:68 www/report-package-notifications.php:69
+#: include/watch-lists.php:57 include/watch-lists.php:78
+#: www/report-package-notifications.php:69
 msgid ""
 "You have no watch lists.  You must <a href=\"watch-list-"
 "maintenance.php\">create one</a>."
@@ -2044,11 +2045,11 @@ msgstr ""
 "У вас нет списков отслеживания. Вы должны <a href=\"watch-list-"
 "maintenance.php\">создать один</a>."
 
-#: include/watch-lists.php:75
+#: include/watch-lists.php:105
 msgid "Display the selected watch list"
 msgstr "Отобразить выбранный список отслеживания"
 
-#: include/watch-lists.php:75
+#: include/watch-lists.php:105
 msgid "Go"
 msgstr "Перейти"
 
@@ -7651,30 +7652,34 @@ msgstr ""
 "нажимаете <b>%1$s</b>, вы должны ввести <b>%1$s</b> в поле выше, чтобы "
 "действие было выполнено). Это чувствительно к регистру."
 
-#: www/watch-list.php:185
+#: www/watch-list.php:187
+msgid "Untick the watch lists from which this port should be removed:"
+msgstr ""
+
+#: www/watch-list.php:189
 msgid "Please select the watch lists which should contain this port:"
 msgstr ""
 "Пожалуйста, выберите списки отслеживания, которые должны содержать этот порт:"
 
-#: www/watch-list.php:209
+#: www/watch-list.php:215
 msgid "NOTES"
 msgstr "ПРИМЕЧАНИЯ"
 
-#: www/watch-list.php:211
+#: www/watch-list.php:217
 msgid "'+' indicates that the port is on this watch list."
 msgstr "«+» обозначает, что порт находится в этом списке отслеживания."
 
-#: www/watch-list.php:212
+#: www/watch-list.php:218
 msgid "'*' indicates a default watch list."
 msgstr "«*» обозначает список отслеживания по умолчанию."
 
-#: www/watch-list.php:216
+#: www/watch-list.php:222
 msgid ""
 "the watch lists which are selected are those upon which the port appears"
 msgstr ""
 "выбранными являются те списки отслеживания, в которых присутствует порт"
 
-#: www/watch-list.php:220
+#: www/watch-list.php:226
 msgid ""
 "the watch lists which are selected are your default watch lists, and any "
 "which already contain the port"

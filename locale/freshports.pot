@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-21 03:40+0000\n"
+"POT-Creation-Date: 2026-12-21 22:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1916,21 +1916,22 @@ msgid ""
 "used only once."
 msgstr ""
 
-#: include/watch-lists.php:23 www/report-package-notifications.php:41
+#: include/watch-lists.php:21 www/report-package-notifications.php:41
 msgid "Select a watch list"
 msgstr ""
 
-#: include/watch-lists.php:68 www/report-package-notifications.php:69
+#: include/watch-lists.php:57 include/watch-lists.php:78
+#: www/report-package-notifications.php:69
 msgid ""
 "You have no watch lists.  You must <a href=\"watch-list-"
 "maintenance.php\">create one</a>."
 msgstr ""
 
-#: include/watch-lists.php:75
+#: include/watch-lists.php:105
 msgid "Display the selected watch list"
 msgstr ""
 
-#: include/watch-lists.php:75
+#: include/watch-lists.php:105
 msgid "Go"
 msgstr ""
 
@@ -6639,28 +6640,32 @@ msgid ""
 "action to be completed). This is case sensitive."
 msgstr ""
 
-#: www/watch-list.php:185
+#: www/watch-list.php:187
+msgid "Untick the watch lists from which this port should be removed:"
+msgstr ""
+
+#: www/watch-list.php:189
 msgid "Please select the watch lists which should contain this port:"
 msgstr ""
 
-#: www/watch-list.php:209
+#: www/watch-list.php:215
 msgid "NOTES"
 msgstr ""
 
-#: www/watch-list.php:211
+#: www/watch-list.php:217
 msgid "'+' indicates that the port is on this watch list."
 msgstr ""
 
-#: www/watch-list.php:212
+#: www/watch-list.php:218
 msgid "'*' indicates a default watch list."
 msgstr ""
 
-#: www/watch-list.php:216
+#: www/watch-list.php:222
 msgid ""
 "the watch lists which are selected are those upon which the port appears"
 msgstr ""
 
-#: www/watch-list.php:220
+#: www/watch-list.php:226
 msgid ""
 "the watch lists which are selected are your default watch lists, and any "
 "which already contain the port"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: freshports\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-21 03:40+0000\n"
+"POT-Creation-Date: 2026-12-21 22:45+0000\n"
 "PO-Revision-Date: 2026-11-19 22:47+0800\n"
 "Last-Translator: ykla <yklaxds@gmail.com>\n"
 "Language-Team: ykla <yklaxds@gmail.com>\n"
@@ -1938,22 +1938,23 @@ msgid ""
 "used only once."
 msgstr ""
 
-#: include/watch-lists.php:23 www/report-package-notifications.php:41
+#: include/watch-lists.php:21 www/report-package-notifications.php:41
 msgid "Select a watch list"
 msgstr "选择关注列表"
 
-#: include/watch-lists.php:68 www/report-package-notifications.php:69
+#: include/watch-lists.php:57 include/watch-lists.php:78
+#: www/report-package-notifications.php:69
 msgid ""
 "You have no watch lists.  You must <a href=\"watch-list-"
 "maintenance.php\">create one</a>."
 msgstr ""
 "您还没有关注列表。您必须<a href=\"watch-list-maintenance.php\">创建一个</a>。"
 
-#: include/watch-lists.php:75
+#: include/watch-lists.php:105
 msgid "Display the selected watch list"
 msgstr "显示所选关注列表"
 
-#: include/watch-lists.php:75
+#: include/watch-lists.php:105
 msgid "Go"
 msgstr "前往"
 
@@ -7080,28 +7081,32 @@ msgstr ""
 "（比如，如果您点击了<b>%1$s</b>，就必须在上方输入框中输入<b>%1$s</b>，操作才"
 "会完成）。此项区分大小写。"
 
-#: www/watch-list.php:185
+#: www/watch-list.php:187
+msgid "Untick the watch lists from which this port should be removed:"
+msgstr ""
+
+#: www/watch-list.php:189
 msgid "Please select the watch lists which should contain this port:"
 msgstr "请选择应包含此 Port 的关注列表："
 
-#: www/watch-list.php:209
+#: www/watch-list.php:215
 msgid "NOTES"
 msgstr "备注"
 
-#: www/watch-list.php:211
+#: www/watch-list.php:217
 msgid "'+' indicates that the port is on this watch list."
 msgstr "“+”表示该 Port 在此关注列表中。"
 
-#: www/watch-list.php:212
+#: www/watch-list.php:218
 msgid "'*' indicates a default watch list."
 msgstr "“*”表示默认关注列表。"
 
-#: www/watch-list.php:216
+#: www/watch-list.php:222
 msgid ""
 "the watch lists which are selected are those upon which the port appears"
 msgstr "勾选的关注列表即为该 Port 所在的列表"
 
-#: www/watch-list.php:220
+#: www/watch-list.php:226
 msgid ""
 "the watch lists which are selected are your default watch lists, and any "
 "which already contain the port"

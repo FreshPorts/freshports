@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
 "POT-Creation-Date: 2026-12-21 22:45+0000\n"
-"PO-Revision-Date: 2026-12-11 17:12+0100\n"
+"PO-Revision-Date: 2026-12-22 01:21+0100\n"
 "Last-Translator: Max <maxnix.bsd@gmail.com>\n"
 "Language-Team: Italian <tp@lists.linux.it>\n"
 "Language: it\n"
@@ -710,24 +710,22 @@ msgstr "non c'è alcuna informazione di variante per questo port."
 
 #: classes/sanity_test_failure.php:84
 msgid "Message truncated; see the full sanity test results"
-msgstr ""
+msgstr "Messaggio troncato; consulta i risultati completi del test di coerenza"
 
 #: classes/sanity_test_failure.php:92
 #, php-format
 msgid "Show %d more line"
 msgid_plural "Show %d more lines"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Mostra %d riga in più"
+msgstr[1] "Mostra %d righe in più"
 
 #: classes/sanity_test_failure.php:93
-#, fuzzy
 msgid "Show fewer lines"
-msgstr "Mostra una nuova chiave"
+msgstr "Mostra meno righe"
 
 #: classes/sanity_test_failures.php:226
-#, fuzzy
 msgid "Sanity test results:"
-msgstr "Risultati dei test di coerenza"
+msgstr "Risultati dei test di coerenza:"
 
 #: classes/searches.php:38
 msgid "Search ports"
@@ -1851,18 +1849,17 @@ msgstr ""
 "troppo tempo. Riprova."
 
 #: include/passkey.php:275
-#, fuzzy
 msgid ""
 "That passkey is already registered for this account. To add another, use a "
 "different security key, device or password manager."
 msgstr ""
-"Questa passkey non è registrata per questo account oppure è già registrata."
+"Questa passkey è già registrata per questo account. Per aggiungerne "
+"un'altra, usa una chiave di sicurezza diversa, un dispositivo diverso oppure "
+"un altro gestore di password."
 
 #: include/passkey.php:276
-#, fuzzy
 msgid "That passkey is not registered for this account."
-msgstr ""
-"Questa passkey non è registrata per questo account oppure è già registrata."
+msgstr "Questa passkey non è registrata per questo account."
 
 #: include/passkey.php:277
 msgid "Something went wrong with the passkey. Please try again."
@@ -3935,6 +3932,8 @@ msgid ""
 "This search needs a Bugzilla account; see <a href=\"%s\">Why does Find Bugs "
 "say an account is required?</a>"
 msgstr ""
+"Questa ricerca richiede un account su Bugzilla; consulta <a "
+"href=\"%s\">Perché Cerca Bug afferma che è necessario un account?</a>"
 
 #: www/faq.php:235
 msgid "New Bug: a link to open a new Problem Report (issue/bug) for this port."
@@ -5140,7 +5139,7 @@ msgstr ""
 
 #: www/faq.php:816
 msgid "Why does Find Bugs say an account is required?"
-msgstr ""
+msgstr "Perché Cerca Bug afferma che è necessario un account?"
 
 #: www/faq.php:820
 #, php-format
@@ -5148,6 +5147,9 @@ msgid ""
 "The Find Bugs icon %1$s on a port page links to a search in the <a "
 "href=\"%2$s\">FreeBSD Bugzilla</a>. FreshPorts does not run Bugzilla."
 msgstr ""
+"L'icona Cerca Bug %1$s sulla pagina di un port riporta al sistema di ricerca "
+"di <a href=\"%2$s\">Bugzilla di FreeBSD</a>. FreshPorts non gestisce "
+"Bugzilla."
 
 #: www/faq.php:822
 #, php-format
@@ -5155,12 +5157,17 @@ msgid ""
 "At the time of writing (%1$s), Bugzilla allows that search only for people "
 "who are logged in. Anyone else gets this response from Bugzilla:"
 msgstr ""
+"Al momento della stesura (%1$s), Bugzilla consente l'uso della ricerca solo "
+"agli utenti che hanno effettuato l'accesso. A tutti gli altri Bugzilla "
+"restituisce questa risposta:"
 
 #: www/faq.php:826
 msgid ""
 "That is a Bugzilla account, not a FreshPorts account. You do not need a "
 "FreshPorts account to use any of the links on a port page."
 msgstr ""
+"Quello è un account Bugzilla, non un account FreshPorts. Non serve un "
+"account FreshPorts per usare i link presenti nella pagina di un port."
 
 #: www/faq.php:828
 #, php-format
@@ -5168,6 +5175,8 @@ msgid ""
 "To see the results, log in to <a href=\"%s\">Bugzilla</a> (it has a link for "
 "creating an account), then click the Find Bugs icon again."
 msgstr ""
+"Per visualizzare i risultati, accedi a <a href=\"%s\">Bugzilla</a> (c'è un "
+"link per creare un account), quindi fai di nuovo clic sull'icona «Cerca bug»."
 
 #: www/faq.php:830
 #, php-format
@@ -5175,6 +5184,8 @@ msgid ""
 "The New Bug icon %s also takes you to Bugzilla. Reporting a bug has always "
 "needed a Bugzilla account."
 msgstr ""
+"Anche l'icona «Nuovo bug» %s porta a Bugzilla. Per segnalare un bug è sempre "
+"stato necessario un account Bugzilla."
 
 #: www/filter.php:52
 msgid "watch list categories"
@@ -7693,7 +7704,7 @@ msgstr ""
 
 #: www/watch-list.php:187
 msgid "Untick the watch lists from which this port should be removed:"
-msgstr ""
+msgstr "Deseleziona le liste di monitoraggio da cui rimuovere questo port:"
 
 #: www/watch-list.php:189
 msgid "Please select the watch lists which should contain this port:"

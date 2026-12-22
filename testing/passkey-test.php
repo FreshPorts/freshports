@@ -107,7 +107,11 @@ check('counter: down',        freshports_PasskeyCounterOK(7, 3), false);
 check('name: trimmed',         freshports_PasskeyCleanName("  work   laptop \n"), 'work laptop');
 check('name: control chars',   freshports_PasskeyCleanName("Yubi\x00\x07Key"), 'Yubi Key');
 check('name: empty',           freshports_PasskeyCleanName(" \t "), '');
-check('name: cut at the limit', mb_strlen(freshports_PasskeyCleanName(str_repeat('é', 150))), PASSKEY_NAME_MAX);
+# the limit is in bytes, and a character is never cut in half
+check('name: cut at the limit',         strlen(freshports_PasskeyCleanName(str_repeat('é', 150))), PASSKEY_NAME_MAX);
+check('name: no half character',        freshports_PasskeyCleanName('x' . str_repeat('é', 150)), 'x' . str_repeat('é', 49));
+check('name: ASCII cut at the limit',   freshports_PasskeyCleanName(str_repeat('a', 150)), str_repeat('a', PASSKEY_NAME_MAX));
+check('name: exactly at the limit',     freshports_PasskeyCleanName(str_repeat('é', 50)), str_repeat('é', 50));
 
 # user handles: the same for a user on one site, different elsewhere
 check('user handle: 16 bytes', strlen(freshports_PasskeyUserHandle(42, 'dvl.freshports.org')), 16);

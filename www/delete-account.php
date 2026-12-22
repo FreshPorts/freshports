@@ -51,15 +51,18 @@ if ($submit) {
     // process form
     syslog(LOG_ERR, 'into '. __FILE__);
 
-	$confirmation = $_POST['confirmation'] ?? '';
+	$confirmation = (string) ($_POST['confirmation'] ?? '');
 
 	# with two-factor authentication on (TOTP #749 or a passkey #758),
-	# deleting also needs a second factor
-	$SecondFactorResult = $SecondFactor ? freshports_SecondFactorCheckPost($db, intval($User->id), 'totp_code') : TOTP_CHECK_OK;
+	# deleting also needs a second factor.  It is checked only once the typed
+	# name is right, because checking uses it up: a recovery code works once,
+	# and must not be lost to a typing error in the other field.
+	$Confirmed          = $confirmation === (string) $User->name;
+	$SecondFactorResult = $Confirmed && $SecondFactor ? freshports_SecondFactorCheckPost($db, intval($User->id), 'totp_code') : TOTP_CHECK_OK;
 
-	if (!freshports_SecondFactorOK($SecondFactorResult)) {
+	if ($Confirmed && !freshports_SecondFactorOK($SecondFactorResult)) {
 		$errors = htmlspecialchars(freshports_SecondFactorMessage($SecondFactorResult));
-	} elseif ($confirmation ==  $User->name) {
+	} elseif ($Confirmed) {
 		$result = pg_exec($db, "BEGIN");
         
 		// Delete from the user table. The database will take care of the rest

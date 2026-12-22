@@ -23,7 +23,9 @@
 	# who has a second factor first proves it (freshports_SecondFactorUnlock()),
 	# which lets them add one more within SECOND_FACTOR_UNLOCK_SECONDS.  The
 	# proof is a user_webauthn_challenge row with purpose 'add-factor'; it is
-	# never sent to the browser, and no challenge check accepts it.  Adding
+	# never sent to the browser, and no challenge check accepts it.  It holds
+	# for the login which gave it, not for the user's other ones: a stolen
+	# login cookie must not profit from a proof the user gave elsewhere.  Adding
 	# the first second factor needs no proof: there is nothing to prove.
 	#
 
@@ -165,15 +167,37 @@ function freshports_SecondFactorEnsureRecovery($db, int $UserID) : ?array {
 }
 
 #
-# The user has just proved a second factor, to add another: record it.  Any
-# earlier proof is replaced, so there is at most one per user.
+# What a proof is stored as: a hash of the login cookie, so it is tied to this
+# login, and the cookie itself is not in the table.  '' when there is no login
+# cookie; nothing is stored or found for that.
+#
+function freshports_SecondFactorUnlockKey(int $UserID) : string {
+	$Cookie = $_COOKIE[USER_COOKIE_NAME] ?? '';
+	if (!is_string($Cookie) || $Cookie === '') {
+		return '';
+	}
+
+	return hash('sha256', 'freshports-add-factor|' . $UserID . '|' . $Cookie);
+}
+
+#
+# The user has just proved a second factor, to add another: record it, for
+# this login only.  Any earlier proof is replaced, so there is at most one per
+# user.
 #
 function freshports_SecondFactorUnlock($db, int $UserID) : void {
+	$Key = freshports_SecondFactorUnlockKey($UserID);
+	if ($Key === '') {
+		return;
+	}
+
 	pg_query_params($db, "DELETE FROM user_webauthn_challenge WHERE user_id = $1 AND purpose = 'add-factor'", array($UserID));
 
+	# ON CONFLICT: the form sent twice at once stores the same key twice
 	$sql = "INSERT INTO user_webauthn_challenge (challenge, user_id, purpose, expires)
-	        VALUES ($1, $2, 'add-factor', now() + make_interval(secs => $3))";
-	if (!pg_query_params($db, $sql, array(bin2hex(random_bytes(32)), $UserID, SECOND_FACTOR_UNLOCK_SECONDS))) {
+	        VALUES ($1, $2, 'add-factor', now() + make_interval(secs => $3))
+	        ON CONFLICT (challenge) DO UPDATE SET expires = EXCLUDED.expires";
+	if (!pg_query_params($db, $sql, array($Key, $UserID, SECOND_FACTOR_UNLOCK_SECONDS))) {
 		syslog(LOG_ERR, __FILE__ . '::' . __LINE__ . ': ' . pg_last_error($db));
 		die('something terrible has happened');
 	}
@@ -183,14 +207,19 @@ function freshports_SecondFactorUnlock($db, int $UserID) : void {
 
 #
 # May the user add a second factor now?  Yes if they have none, or if they
-# proved one within SECOND_FACTOR_UNLOCK_SECONDS.
+# proved one, in this login, within SECOND_FACTOR_UNLOCK_SECONDS.
 #
 function freshports_SecondFactorUnlocked($db, int $UserID) : bool {
 	if (!freshports_SecondFactorRequired($db, $UserID)) {
 		return true;
 	}
 
-	$result = pg_query_params($db, "SELECT 1 FROM user_webauthn_challenge WHERE user_id = $1 AND purpose = 'add-factor' AND expires > now()", array($UserID));
+	$Key = freshports_SecondFactorUnlockKey($UserID);
+	if ($Key === '') {
+		return false;
+	}
+
+	$result = pg_query_params($db, "SELECT 1 FROM user_webauthn_challenge WHERE challenge = $2 AND user_id = $1 AND purpose = 'add-factor' AND expires > now()", array($UserID, $Key));
 
 	return $result && pg_num_rows($result) > 0;
 }

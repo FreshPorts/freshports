@@ -55,6 +55,7 @@ const TOTP_PENDING_SECONDS   = 5 * 60;
 const TOTP_PENDING_COOKIE    = 'fp_totp_pending';
 const TOTP_PENDING_PAGE      = '/login-totp.php';
 const TOTP_RECOVERY_COUNT    = 10;
+const TOTP_SETUP_SECONDS     = 30 * 60;  # how long the setup page keeps showing the same new secret
 const TOTP_MOVE_SECONDS      = 10 * 60;  # how long a new secret for a move waits for its first code
 const TOTP_BASE32_ALPHABET   = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
@@ -293,13 +294,9 @@ function freshports_TotpQrSvg(string $Uri, int $Size = 200) : string {
 # the database
 ##########################################################################
 
-# the user's user_totp row, or null; locked is 't' while too many wrong codes are refused
+# the user's user_totp row, or null
 function freshports_TotpFetch($db, int $UserID) : ?array {
-	$sql    = 'SELECT *,
-	                  failed_attempts >= $2 AND last_failure > now() - make_interval(secs => $3) AS locked
-	             FROM user_totp
-	            WHERE user_id = $1';
-	$result = pg_query_params($db, $sql, array($UserID, TOTP_MAX_FAILURES, TOTP_LOCKOUT_SECONDS));
+	$result = pg_query_params($db, 'SELECT * FROM user_totp WHERE user_id = $1', array($UserID));
 	if (!$result) {
 		syslog(LOG_ERR, __FILE__ . '::' . __LINE__ . ': ' . pg_last_error($db));
 		die('something terrible has happened');
@@ -320,7 +317,24 @@ function freshports_TotpEnabled($db, int $UserID) : bool {
 # confirmed, so a reload shows the same QR code, or a new one.  null if
 # TOTP is already on.
 #
+# A secret older than TOTP_SETUP_SECONDS is replaced.  Otherwise someone who
+# once saw this page in the user's browser would know the secret the user
+# turns on months later.  The failure count stays, so starting again does not
+# end a lockout.  The UPDATE checks the age itself, so of two requests at once
+# only one replaces the secret, and both then show that one.
+#
 function freshports_TotpStartSetup($db, int $UserID) : ?string {
+	$sql = 'UPDATE user_totp
+	           SET secret  = $2,
+	               created = now()
+	         WHERE user_id = $1
+	           AND NOT enabled
+	           AND created < now() - make_interval(secs => $3)';
+	if (!pg_query_params($db, $sql, array($UserID, freshports_TotpNewSecret(), TOTP_SETUP_SECONDS))) {
+		syslog(LOG_ERR, __FILE__ . '::' . __LINE__ . ': ' . pg_last_error($db));
+		die('something terrible has happened');
+	}
+
 	$Row = freshports_TotpFetch($db, $UserID);
 	if ($Row !== null) {
 		return $Row['enabled'] === 't' ? null : $Row['secret'];
@@ -339,19 +353,35 @@ function freshports_TotpStartSetup($db, int $UserID) : ?string {
 	return $Row['enabled'] === 't' ? null : $Row['secret'];
 }
 
-# is the user locked out by too many wrong codes?  $Row is from freshports_TotpFetch()
-function freshports_TotpLocked(array $Row) : bool {
-	return $Row['locked'] === 't';
-}
-
-function freshports_TotpRecordFailure($db, int $UserID) : void {
+#
+# Count an attempt before its code is looked at: false if the user is locked
+# out by too many wrong codes.  A right code then sets the count back to 0
+# (freshports_TotpAcceptStep(), freshports_TotpUseRecoveryCode(), or the end
+# of a move), so only wrong ones stay counted.
+#
+# Checking the lockout and counting are one statement, so requests sent all
+# at once are counted one after the other, and no more than TOTP_MAX_FAILURES
+# of them get as far as the code.  Counting after the check let any number of
+# them through, because each had read the count before the others wrote it.
+#
+function freshports_TotpClaimAttempt($db, int $UserID) : bool {
 	# after a lockout has passed, start counting again
 	$sql = 'UPDATE user_totp
-	           SET failed_attempts = CASE WHEN last_failure < now() - make_interval(secs => $2) THEN 1 ELSE failed_attempts + 1 END,
+	           SET failed_attempts = CASE WHEN last_failure < now() - make_interval(secs => $3) THEN 1 ELSE failed_attempts + 1 END,
 	               last_failure    = now()
-	         WHERE user_id = $1';
-	pg_query_params($db, $sql, array($UserID, TOTP_LOCKOUT_SECONDS));
+	         WHERE user_id = $1
+	           AND (failed_attempts < $2 OR last_failure < now() - make_interval(secs => $3))';
+	$result = pg_query_params($db, $sql, array($UserID, TOTP_MAX_FAILURES, TOTP_LOCKOUT_SECONDS));
+	if (!$result) {
+		syslog(LOG_ERR, __FILE__ . '::' . __LINE__ . ': ' . pg_last_error($db));
+		die('something terrible has happened');
+	}
 
+	return pg_affected_rows($result) === 1;
+}
+
+# log a wrong code; freshports_TotpClaimAttempt() has already counted it
+function freshports_TotpLogFailure(int $UserID) : void {
 	syslog(LOG_NOTICE, 'TOTP: wrong code for user id ' . $UserID . ' from ' . ($_SERVER['REMOTE_ADDR'] ?? ''));
 }
 
@@ -360,15 +390,25 @@ function freshports_TotpRecordFailure($db, int $UserID) : void {
 # clear the failure count.  The check and the update are one statement, so
 # two requests with the same code cannot both succeed.
 #
-function freshports_TotpAcceptStep($db, int $UserID, int $Step, bool $Enable = false) : bool {
+# $EnableSecret also turns TOTP on, if that is still the user's secret:
+# freshports_TotpStartSetup() may have replaced it since the code was checked,
+# and then the user's app has the wrong one.
+#
+function freshports_TotpAcceptStep($db, int $UserID, int $Step, ?string $EnableSecret = null) : bool {
+	$params = array($UserID, $Step);
+	if ($EnableSecret !== null) {
+		$params[] = $EnableSecret;
+	}
+
 	$sql = 'UPDATE user_totp
 	           SET last_step       = $2,
 	               failed_attempts = 0,
 	               last_failure    = NULL' .
-	       ($Enable ? ', enabled = true, enabled_date = now()' : '') . '
+	       ($EnableSecret !== null ? ', enabled = true, enabled_date = now()' : '') . '
 	         WHERE user_id = $1
-	           AND (last_step IS NULL OR last_step < $2)';
-	$result = pg_query_params($db, $sql, array($UserID, $Step));
+	           AND (last_step IS NULL OR last_step < $2)' .
+	       ($EnableSecret !== null ? ' AND secret = $3' : '');
+	$result = pg_query_params($db, $sql, $params);
 
 	return $result && pg_affected_rows($result) === 1;
 }
@@ -403,7 +443,7 @@ function freshports_TotpCheck($db, int $UserID, string $Input) : string {
 		return TOTP_CHECK_NOT_ENABLED;
 	}
 
-	if (freshports_TotpLocked($Row)) {
+	if (!freshports_TotpClaimAttempt($db, $UserID)) {
 		return TOTP_CHECK_LOCKED;
 	}
 
@@ -418,7 +458,7 @@ function freshports_TotpCheck($db, int $UserID, string $Input) : string {
 		}
 	}
 
-	freshports_TotpRecordFailure($db, $UserID);
+	freshports_TotpLogFailure($UserID);
 
 	return TOTP_CHECK_WRONG;
 }
@@ -452,18 +492,18 @@ function freshports_TotpConfirmSetup($db, int $UserID, string $Input) : array|st
 		return TOTP_CHECK_NOT_ENABLED;
 	}
 
-	if (freshports_TotpLocked($Row)) {
+	if (!freshports_TotpClaimAttempt($db, $UserID)) {
 		return TOTP_CHECK_LOCKED;
 	}
 
 	$Step = freshports_TotpMatchStep($Row['secret'], $Input);
 	if ($Step === null) {
-		freshports_TotpRecordFailure($db, $UserID);
+		freshports_TotpLogFailure($UserID);
 		return TOTP_CHECK_WRONG;
 	}
 
 	pg_query($db, 'BEGIN');
-	if (!freshports_TotpAcceptStep($db, $UserID, $Step, true)) {
+	if (!freshports_TotpAcceptStep($db, $UserID, $Step, $Row['secret'])) {
 		pg_query($db, 'ROLLBACK');
 		return TOTP_CHECK_WRONG;
 	}
@@ -532,17 +572,18 @@ function freshports_TotpConfirmMove($db, int $UserID, string $Input) : string {
 		return TOTP_CHECK_NOT_ENABLED;
 	}
 
-	if (freshports_TotpLocked($Row)) {
-		return TOTP_CHECK_LOCKED;
-	}
-
+	# no move under way: there is no code to check, so nothing to count
 	if ($Row['pending_secret'] === null) {
 		return TOTP_CHECK_EXPIRED;
 	}
 
+	if (!freshports_TotpClaimAttempt($db, $UserID)) {
+		return TOTP_CHECK_LOCKED;
+	}
+
 	$Step = freshports_TotpMatchStep($Row['pending_secret'], $Input);
 	if ($Step === null) {
-		freshports_TotpRecordFailure($db, $UserID);
+		freshports_TotpLogFailure($UserID);
 		return TOTP_CHECK_WRONG;
 	}
 

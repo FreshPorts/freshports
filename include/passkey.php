@@ -53,7 +53,7 @@
 const PASSKEY_CHALLENGE_SECONDS = 5 * 60;
 const PASSKEY_TIMEOUT_SECONDS   = 120;   # how long the browser waits for the authenticator
 const PASSKEY_MAX_PER_USER      = 10;
-const PASSKEY_NAME_MAX          = 100;   # user_passkey.name CHECK
+const PASSKEY_NAME_MAX          = 100;   # bytes, not characters: user_passkey.name CHECK, in an SQL_ASCII database
 const PASSKEY_RESPONSE_FIELD    = 'passkey_response';
 
 # formats lbuchs/WebAuthn knows.  We ask for attestation 'none', but a browser
@@ -140,12 +140,17 @@ function freshports_PasskeyUserHandle(int $UserID, string $RpId) : string {
 	return substr(hash('sha256', 'freshports-passkey-user|' . $RpId . '|' . $UserID, true), 0, 16);
 }
 
-# what the user typed as a name for a passkey, tidied; '' if nothing is left
+#
+# What the user typed as a name for a passkey, tidied; '' if nothing is left.
+# Cut to PASSKEY_NAME_MAX bytes, never in the middle of a character: the
+# databases are SQL_ASCII, so the CHECK on user_passkey.name counts bytes, and
+# 60 Cyrillic letters are 120 of them.
+#
 function freshports_PasskeyCleanName(string $Name) : string {
 	$Name = trim(preg_replace('/[\x00-\x1F\x7F]+/', ' ', $Name));
 	$Name = preg_replace('/\s+/', ' ', $Name);
 
-	return mb_substr($Name, 0, PASSKEY_NAME_MAX);
+	return mb_strcut($Name, 0, PASSKEY_NAME_MAX, 'UTF-8');
 }
 
 #
@@ -485,11 +490,13 @@ function freshports_PasskeyVerify($db, int $UserID, string $Json, string $Purpos
 	# Check the counter again as part of the update: two logins with the same
 	# key at once both read the old value above, and only one may win.  With
 	# a counter of 0 (many authenticators never count) both may.
+	# The casts matter: a counter goes up to 2^32 - 1, and beside a plain 0
+	# PostgreSQL would take $2 for an integer, which stops at 2^31 - 1.
 	$sql = 'UPDATE user_passkey
-	           SET sign_count = CASE WHEN $2 > 0 THEN $2 ELSE sign_count END,
+	           SET sign_count = CASE WHEN $2::bigint > 0 THEN $2::bigint ELSE sign_count END,
 	               last_used  = now()
 	         WHERE id = $1
-	           AND ($2 = 0 OR $2 > sign_count)';
+	           AND ($2::bigint = 0 OR $2::bigint > sign_count)';
 	$result = pg_query_params($db, $sql, array($Row['id'], $Counter));
 	if (!$result) {
 		freshports_PasskeyQueryFailed($db, __LINE__);

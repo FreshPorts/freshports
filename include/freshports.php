@@ -3252,7 +3252,8 @@ function freshports_UserLoginComplete($db, int $UserID) : void {
 # user_cookie (user_set_cookie()), and logging out deletes only that row, so
 # a login on another laptop, or a cookie someone copied, stays valid until
 # it is deleted.  Delete every row of the user's except $KeepCookie, the
-# cookie this browser sent.
+# cookie this browser sent.  Also end every login which has passed the
+# password check and still waits for its code (user_login_pending).
 #
 # Called when the password is changed (www/customize.php) and when the first
 # second factor is added (www/totp-setup.php, www/passkey-setup.php): a
@@ -3277,6 +3278,12 @@ function freshports_UserLogoutOthers($db, int $UserID, string $KeepCookie) : int
 	}
 
 	$Deleted = pg_affected_rows($result);
+
+	# a login started with the old password must not be finished now
+	if (!pg_query_params($db, 'DELETE FROM user_login_pending WHERE user_id = $1', array($UserID))) {
+		syslog(LOG_ERR, __FILE__ . '::' . __LINE__ . ': ' . pg_last_error($db));
+	}
+
 	syslog(LOG_NOTICE, 'logged out other sessions: ' . $Deleted . ' deleted, for user id ' . $UserID . ' from ' . ($_SERVER['REMOTE_ADDR'] ?? ''));
 
 	return $Deleted;

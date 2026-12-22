@@ -55,9 +55,9 @@ if (IsSet($submit)) {
 
 	# passed to the database as a parameter, so not escaped here
 	$email         = (string) ($_POST['email'] ?? '');
-	$Password      = $_POST['Password'];
-	$Password1     = $_POST['Password1'];
-	$Password2     = $_POST['Password2'];
+	$Password      = (string) ($_POST['Password']  ?? '');
+	$Password1     = (string) ($_POST['Password1'] ?? '');
+	$Password2     = (string) ($_POST['Password2'] ?? '');
 	$numberofdays  = pg_escape_string($db, intval($_POST['numberofdays']));
 	$page_size     = pg_escape_string($db, intval($_POST['page_size']));
 
@@ -92,19 +92,24 @@ if (IsSet($submit)) {
 		$OK = 0;
 	}
 	
-	# new passwords supplied, but not existing password
-	if ($Password1 && $Password2 && !$Password) {
+	# The password tests below compare with '' and use === and !==.  To PHP the
+	# password "0" is false, so "if ($Password1)" let a new password of "0"
+	# through without the current one, and == takes "1e3" and "1000" as equal.
+	$NewPassword = $Password1 !== '' || $Password2 !== '';
+
+	# new password supplied, but not existing password
+	if ($NewPassword && $Password === '') {
 		$errors .= _('If changing your password, remember to supply your existing password first.') . '<br>';
 		$OK = 0;
 	}
 
-	if ($Password1 != $Password2) {
+	if ($Password1 !== $Password2) {
 		$errors .= _('The new password was not confirmed.  It must be entered twice.') . '<br>';
 		$OK = 0;
 	}
 
-	# if no errors so far, and all three password fields are populated
-	if ($OK && $Password && $Password1 && $Password2) {
+	# a new password is never set without checking the current one
+	if ($OK && $NewPassword) {
 		$result = getLoginDetails($db, $User->name, $Password);
 		# there must be only 1 row in there.
 		if (pg_num_rows($result) != 1) {
@@ -117,7 +122,7 @@ if (IsSet($submit)) {
 	# changing the email address or the password also needs a second factor:
 	# someone with only the login cookie, or only the password, must not be
 	# able to take the account.
-	if ($OK && $SecondFactor && ($User->email != $email || $Password1 != '')) {
+	if ($OK && $SecondFactor && ($User->email !== $email || $NewPassword)) {
 		$SecondFactorResult = freshports_SecondFactorCheckPost($db, intval($User->id), 'totp_code');
 		if (!freshports_SecondFactorOK($SecondFactorResult)) {
 			$errors .= _('To change your email address or password, use your passkey or type a code.') . ' '
@@ -145,7 +150,7 @@ UPDATE users
 				$sql .= ", emailbouncecount = 0 ";
 			}
 
-			if ($Password1 != '') {
+			if ($NewPassword) {
 				$params[] = $Password1;
 				$sql .= ', password_hash = crypt($' . count($params) . ", gen_salt('" . PW_HASH_METHOD . "', " . intval(PW_HASH_COST) . '))';
 			}
@@ -160,7 +165,7 @@ UPDATE users
 			if ($result) {
 				$AccountModified = 1;
 				# whoever else had a login cookie got it with the old password
-				if ($Password1 != '' && pg_affected_rows($result) == 1) {
+				if ($NewPassword && pg_affected_rows($result) == 1) {
 					freshports_UserLogoutOthers($db, intval($User->id), $visitor);
 				}
 			}

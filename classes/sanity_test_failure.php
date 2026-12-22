@@ -25,6 +25,12 @@ class SanityTestFailure {
 		$this->message		= $myrow['message'];
 	}
 	
+	#
+	# The sanity test failure for one commit.  A commit can have several rows;
+	# their messages are joined, in the order they were saved, as the list of
+	# failures does (_MessagesHTML() in sanity_test_failures.php).  id and
+	# commit_log_id are those of the first row.
+	#
 	function FetchByMessageID($message_id) {
 		$Debug = 0;
 		$id    = -1;
@@ -35,15 +41,19 @@ SELECT STF.id,
        STF.message
   FROM sanity_test_failures STF, commit_log CL
  WHERE CL.message_id     = $1
-   AND STF.commit_log_id = CL.id";
+   AND STF.commit_log_id = CL.id
+ ORDER BY STF.id";
    
 		$result = pg_query_params($this->dbh, $sql, array($message_id));
 		if ($result) {
 			$numrows = pg_num_rows($result);
-			if ($numrows == 1) {
+			if ($numrows >= 1) {
 				if ($Debug) echo "fetched by ID succeeded<br>k";
 				$myrow = pg_fetch_array ($result);
 				$this->_PopulateValues($myrow);
+				while ($myrow = pg_fetch_array($result)) {
+					$this->message .= "\n" . $myrow['message'];
+				}
 				$id = $this->id;
 			} else {
 				die(__CLASS__ . ':' . __FUNCTION__ . " got $numrows rows at line " . __LINE__);

@@ -426,7 +426,9 @@ class port_display {
           # echo 'hmm, still going with ' . $link . '<br>';
 
           if (!empty($link)) {
-            if ($this->Branch != BRANCH_HEAD) {
+            # A deleted port's link names one commit (/commit/?id=...), which is
+            # the same on every branch.  Only the tree link takes a branch.
+            if ($this->Branch != BRANCH_HEAD && !$this->port->IsDeleted()) {
               $link .= '?h=' . $this->Branch;
             }
             $link = '<a href="' . $link . '">' . freshports_Git_Icon($link_title) . '</a>';

@@ -24,8 +24,12 @@
 	# how long the link in the confirmation mail works
 	const COMMITTER_NOTIFY_CONFIRM_DAYS = 7;
 
-	# no second confirmation mail for the same pending opt-in within this time,
-	# so the form cannot be used to flood a committer's mailbox
+	# No second confirmation mail within this time, from the same account or to
+	# the same committer, so the form cannot be used to flood a mailbox.  When
+	# the last mail went out is in committer_notify.token_created.  That is why
+	# an opt-in which is stopped is not deleted at once: the row stays, with
+	# status 'S', until this time has passed.  Deleting it let anyone
+	# unsubscribe and subscribe again for another mail.
 	const COMMITTER_NOTIFY_RESEND_MINUTES = 60;
 
 	# a FreeBSD login: lower case letters, digits, '_' and '-'
@@ -39,11 +43,61 @@
 	}
 
 	#
+	# Delete the stopped opt-ins which are no longer needed: see
+	# COMMITTER_NOTIFY_RESEND_MINUTES.
+	#
+	function freshports_CommitterNotifyPurge($db) : void {
+		$sql = "DELETE FROM committer_notify
+		         WHERE status = 'S'
+		           AND token_created <= now() - make_interval(mins => $1)";
+		pg_query_params($db, $sql, array(COMMITTER_NOTIFY_RESEND_MINUTES)) or die(freshports_QueryFailed($db));
+	}
+
+	# stop this user's opt-in; the new token makes the links already mailed useless
+	function freshports_CommitterNotifyUnsubscribe($db, int $UserID) : void {
+		$sql = "UPDATE committer_notify
+		           SET status = 'S',
+		               token  = encode(gen_random_bytes(32), 'hex')
+		         WHERE user_id = $1";
+		pg_query_params($db, $sql, array($UserID)) or die(freshports_QueryFailed($db));
+
+		freshports_CommitterNotifyPurge($db);
+	}
+
+	#
+	# Stop every opt-in for the committer who was mailed this token, whichever
+	# accounts they are from.  Returns the committer, or '' when no opt-in has
+	# this token.
+	#
+	function freshports_CommitterNotifyStop($db, string $Token) : string {
+		$sql = "UPDATE committer_notify
+		           SET status = 'S',
+		               token  = encode(gen_random_bytes(32), 'hex')
+		         WHERE lower(committer) = (SELECT lower(committer) FROM committer_notify WHERE token = $1 AND status <> 'S')
+		           AND status <> 'S'
+		     RETURNING committer";
+		$result = pg_query_params($db, $sql, array($Token)) or die(freshports_QueryFailed($db));
+		$Rows   = pg_num_rows($result);
+		if ($Rows === 0) {
+			return '';
+		}
+
+		$Committer = pg_fetch_result($result, 0, 'committer');
+		syslog(LOG_NOTICE, "committer opt-in removed by its link for '$Committer': $Rows row(s)");
+
+		freshports_CommitterNotifyPurge($db);
+
+		return $Committer;
+	}
+
+	#
 	# Subscribe, or change the login of, this user's opt-in.  It becomes
 	# pending, with a new token, and the confirmation mail goes out.
 	# Returns the message to show on the page.
 	#
 	function freshports_CommitterNotifyRequest($db, $User, string $Committer) : string {
+		freshports_CommitterNotifyPurge($db);
+
 		$sql = "SELECT committer, status,
 		               token_created > now() - make_interval(mins => $2) AS recent
 		          FROM committer_notify
@@ -55,20 +109,31 @@
 			if ($row['status'] === 'A') {
 				return sprintf(_('Nothing changed: you are already subscribed as %s.'), $Committer);
 			}
-			if ($row['recent'] === 't') {
+			if ($row['status'] === 'P' && $row['recent'] === 't') {
 				return sprintf(_('A confirmation was sent to %s@FreeBSD.org less than an hour ago.  Please use the link in that message.'), $Committer);
 			}
 		}
 
+		# No row comes back when a mail went out too recently: to this committer,
+		# whoever asked (the NOT EXISTS), or because of this user, whoever it went
+		# to (the WHERE at the end).
 		$sql = "INSERT INTO committer_notify (user_id, committer, status)
-		        VALUES ($1, $2, 'P')
+		        SELECT $1::integer, $2::text, 'P'
+		         WHERE NOT EXISTS (SELECT 1
+		                             FROM committer_notify
+		                            WHERE lower(committer) = lower($2::text)
+		                              AND token_created    > now() - make_interval(mins => $3::integer))
 		        ON CONFLICT (user_id) DO UPDATE
 		           SET committer     = EXCLUDED.committer,
 		               status        = 'P',
 		               token         = encode(gen_random_bytes(32), 'hex'),
 		               token_created = now()
+		         WHERE committer_notify.token_created <= now() - make_interval(mins => $3::integer)
 		        RETURNING token";
-		$result = pg_query_params($db, $sql, array($User->id, $Committer)) or die(freshports_QueryFailed($db));
+		$result = pg_query_params($db, $sql, array($User->id, $Committer, COMMITTER_NOTIFY_RESEND_MINUTES)) or die(freshports_QueryFailed($db));
+		if (pg_num_rows($result) === 0) {
+			return _('Nothing changed: a confirmation was mailed less than an hour ago, for your account or for that login.  Please try again in an hour.');
+		}
 		$Token = pg_fetch_result($result, 0, 'token');
 
 		syslog(LOG_NOTICE, "committer opt-in requested: user '" . $User->name . "' (" . $User->id . ") for '$Committer'; confirmation mailed");

@@ -53,13 +53,8 @@
 	}
 
 	if ($Token !== '' && ($Action === 'refuse' || $Action === 'stop')) {
-		$sql = "DELETE FROM committer_notify
-		         WHERE lower(committer) = (SELECT lower(committer) FROM committer_notify WHERE token = $1)
-		     RETURNING committer";
-		$result = pg_query_params($db, $sql, array($Token)) or die(freshports_QueryFailed($db));
-		if (pg_num_rows($result)) {
-			$Committer = pg_fetch_result($result, 0, 'committer');
-			syslog(LOG_NOTICE, "committer opt-in removed by its link for '$Committer': " . pg_num_rows($result) . " row(s)");
+		$Committer = freshports_CommitterNotifyStop($db, $Token);
+		if ($Committer !== '') {
 			$Message = sprintf(_('Done.  FreshPorts will not mail %s@FreeBSD.org about your commits.'), $Committer);
 		}
 	}
@@ -70,7 +65,8 @@
 		$sql = "SELECT committer, status,
 		               token_created > now() - make_interval(days => $2) AS fresh
 		          FROM committer_notify
-		         WHERE token = $1";
+		         WHERE token = $1
+		           AND status <> 'S'";
 		$result = pg_query_params($db, $sql, array($Token, COMMITTER_NOTIFY_CONFIRM_DAYS)) or die(freshports_QueryFailed($db));
 		if (pg_num_rows($result)) {
 			$Row = pg_fetch_array($result, 0);

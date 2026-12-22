@@ -56,16 +56,8 @@
 		}
 
 		if (IsSet($_POST["unsubscribe"]) && $_POST["unsubscribe"] && !empty($visitor)) {
-			$sql = 'delete from committer_notify where user_id = $1';
-
-			if ($Debug) echo "sql=$sql<br>\n";
-
-			$result = pg_query_params($db, $sql, array($User->id))  or die(freshports_QueryFailed($db));
-
-			if (!$result) {
-				die(freshports_QueryFailed($db));
-				}
-			}
+			freshports_CommitterNotifyUnsubscribe($db, intval($User->id));
+		}
 	}
 
 ?>
@@ -119,9 +111,11 @@ if ($OptInMessage != '') {
 }
 
 if (!empty($visitor)) {
-	$sql = 'select committer, status
+	# 'S' is an opt-in which was stopped: see include/committer-notify.php
+	$sql = "select committer, status
 			  from committer_notify
-			 where user_id = $1';
+			 where user_id = $1
+			   and status <> 'S'";
 
 	if ($Debug) {
 		echo "sql=$sql<br>\n";

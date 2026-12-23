@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-21 22:45+0000\n"
+"POT-Creation-Date: 2026-12-23 20:39+0000\n"
 "PO-Revision-Date: 2026-12-08 16:07+0300\n"
 "Last-Translator: Yusuf Yaman <nxjoseph@FreeBSD.org>\n"
 "Language-Team: Turkish\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.9\n"
 
-#: classes/display_commit.php:231 classes/port-display.php:1267
+#: classes/display_commit.php:231 classes/port-display.php:1269
 #: include/freshports.php:2208
 msgid "Author:"
 msgstr "Yazar:"
@@ -108,32 +108,32 @@ msgstr "Kaldırılıyorsa:"
 msgid "SVNWeb - no subversion history for this port"
 msgstr "SVNWeb - bu port için subversion geçmişi yok"
 
-#: classes/port-display.php:929
+#: classes/port-display.php:931
 msgid "last time FreshPorts imported a new release of this repo"
 msgstr "freshPorts'un bu depodan yeni bir sürüm aktardığı son zaman"
 
-#: classes/port-display.php:930
+#: classes/port-display.php:932 include/system-status-page.php:69
 msgid "last checked by FreshPorts"
 msgstr "freshPorts tarafından son kontrol edilme zamanı"
 
-#: classes/port-display.php:933
+#: classes/port-display.php:935
 msgid "repo not found - no repo build date"
 msgstr "depo bulunamadı - depo derleme tarihi yok"
 
-#: classes/port-display.php:935 www/backend/status.php:46
-#: www/backend/status.php:70
+#: classes/port-display.php:937 include/system-status-page.php:67
+#: include/system-status-page.php:111
 msgid "repo build date"
 msgstr "depo derleme tarihi"
 
-#: classes/port-display.php:939 www/report-subscriptions.php:234
+#: classes/port-display.php:941 www/report-subscriptions.php:234
 msgid "nil"
 msgstr "boş"
 
-#: classes/port-display.php:945 www/passkey-setup.php:235
+#: classes/port-display.php:947 www/passkey-setup.php:235
 msgid "never"
 msgstr "hiçbir zaman"
 
-#: classes/port-display.php:1055
+#: classes/port-display.php:1057
 msgid ""
 "The package version for this port includes the version of FreeBSD it is "
 "built for, so packages for other releases are named differently."
@@ -141,20 +141,20 @@ msgstr ""
 "Bu portun paket sürümü, derlendiği FreeBSD sürümünü de içerdiğinden diğer "
 "sürümlere ait paketler farklı şekilde adlandırılır."
 
-#: classes/port-display.php:1056
+#: classes/port-display.php:1058
 #, php-format
 msgid "(package %s)"
 msgstr "(paket %s)"
 
-#: classes/port-display.php:1073
+#: classes/port-display.php:1075
 msgid "The category for this port"
 msgstr "Bu port için kategori"
 
-#: classes/port-display.php:1120
+#: classes/port-display.php:1122
 msgid "Package not present on quarterly."
 msgstr "Paket quarterly dalında mevcut değil."
 
-#: classes/port-display.php:1122
+#: classes/port-display.php:1124
 msgid ""
 "This port was created during this quarter. It will be in the next quarterly "
 "branch but not the current one."
@@ -162,7 +162,7 @@ msgstr ""
 "Bu port bu çeyrek dönem içinde oluşturuldu. Bir sonraki quarterly dalında "
 "yer alacak ancak mevcut olanda yer almayacaktır."
 
-#: classes/port-display.php:1124
+#: classes/port-display.php:1126
 msgid ""
 "This is expected early in the quarter (because the new package repo has not "
 "been built yet.). Otherwise, this missing version is most likely a "
@@ -172,47 +172,47 @@ msgstr ""
 "derlenmemiştir). Aksi takdirde, bu eksik sürüm büyük olasılıkla bir "
 "FreshPorts hatasıdır."
 
-#: classes/port-display.php:1128
+#: classes/port-display.php:1130
 msgid "Version of this port present on the latest quarterly branch."
 msgstr "Portun bu sürümü en yeni çeyrek dönem dalında mevcut."
 
-#: classes/port-display.php:1129
+#: classes/port-display.php:1131
 msgid "NOTE: Slave port - quarterly revision is most likely wrong."
 msgstr ""
 "NOT: Bu bir slave port - çeyrek dönem deposundaki revizyon büyük ihtimalle "
 "yanlış."
 
-#: classes/port-display.php:1153
+#: classes/port-display.php:1155
 #, php-format
 msgid "A newer version was found upstream by portscout, first on %s."
 msgstr ""
 "Portscout tarafından, ilk olarak %s üzerinde, daha yeni bir sürüm tespit "
 "edildi."
 
-#: classes/port-display.php:1156
+#: classes/port-display.php:1158
 msgid "A newer version was found upstream by portscout."
 msgstr ""
 "Portscout tarafından, ana kaynak tarafında daha yeni bir sürüm bulundu."
 
-#: classes/port-display.php:1159
+#: classes/port-display.php:1161
 #, php-format
 msgid "upstream: %s"
 msgstr "ana kaynak: %s"
 
-#: classes/port-display.php:1191
+#: classes/port-display.php:1193
 #, php-format
 msgid "This port expired on: %s"
 msgstr "Bu portun süresi şu tarihte doldu: %s"
 
-#: classes/port-display.php:1219
+#: classes/port-display.php:1221
 msgid "There is no maintainer for this port."
 msgstr "Bu port için sorumlu kimse yok."
 
-#: classes/port-display.php:1221
+#: classes/port-display.php:1223
 msgid "email the FreeBSD Ports mailing list"
 msgstr "FreeBSD Ports e-posta listesine e-posta gönderin"
 
-#: classes/port-display.php:1223
+#: classes/port-display.php:1225
 #, php-format
 msgid ""
 "Any concerns regarding this port should be directed to the FreeBSD Ports "
@@ -221,112 +221,112 @@ msgstr ""
 "Bu port ile ilgili her türlü endişe veya soru %s adresi üzerinden FreeBSD "
 "Ports e-posta listesine iletilmelidir"
 
-#: classes/port-display.php:1227
+#: classes/port-display.php:1229
 msgid "Maintainer:"
 msgstr "Sorumlu:"
 
-#: classes/port-display.php:1228
+#: classes/port-display.php:1230
 msgid "email the maintainer"
 msgstr "sorumluya e-posta gönderin"
 
-#: classes/port-display.php:1241
+#: classes/port-display.php:1243
 msgid "last change committed by"
 msgstr "son değişiklik şu kişi tarafından işlendi"
 
-#: classes/port-display.php:1272
+#: classes/port-display.php:1274
 #, php-format
 msgid "on %s"
 msgstr "%s tarihinde"
 
-#: classes/port-display.php:1290
+#: classes/port-display.php:1292
 msgid "no changes recorded in FreshPorts"
 msgstr "freshPorts üzerinde kaydedilmiş hiçbir değişiklik yok"
 
-#: classes/port-display.php:1298
+#: classes/port-display.php:1300
 msgid "Port Added:"
 msgstr "Port Eklendi:"
 
-#: classes/port-display.php:1302 classes/port-display.php:1314
+#: classes/port-display.php:1304 classes/port-display.php:1316
 msgid "unknown"
 msgstr "bilinmiyor"
 
-#: classes/port-display.php:1310
+#: classes/port-display.php:1312
 msgid "Last Update:"
 msgstr "Son Güncelleme:"
 
-#: classes/port-display.php:1331
+#: classes/port-display.php:1333
 msgid "Commit Hash:"
 msgstr "Commit Hash:"
 
-#: classes/port-display.php:1334
+#: classes/port-display.php:1336
 msgid "SVN Revision:"
 msgstr "SVN Revizyonu:"
 
-#: classes/port-display.php:1341
+#: classes/port-display.php:1343
 msgid "UNKNOWN"
 msgstr "BİLİNMİYOR"
 
-#: classes/port-display.php:1367
+#: classes/port-display.php:1369
 msgid "Also Listed In:"
 msgstr "Ayrıca şurada listelendi:"
 
-#: classes/port-display.php:1385
+#: classes/port-display.php:1387
 msgid "License:"
 msgstr "Lisans:"
 
-#: classes/port-display.php:1389
+#: classes/port-display.php:1391
 msgid "not specified in port"
 msgstr "port içinde belirtilmemiş"
 
-#: classes/port-display.php:1402 classes/port-display.php:1416
+#: classes/port-display.php:1404 classes/port-display.php:1418
 msgid "Homepage for this port"
 msgstr "Bu port için anasayfa"
 
-#: classes/port-display.php:1406
+#: classes/port-display.php:1408
 msgid "Description:"
 msgstr "Açıklama:"
 
-#: classes/port-display.php:1443
+#: classes/port-display.php:1445
 msgid "Package"
 msgstr "Paket"
 
-#: classes/port-display.php:1470
+#: classes/port-display.php:1472
 msgid "Service Scripts"
 msgstr "Servis Betikleri"
 
-#: classes/port-display.php:1471
+#: classes/port-display.php:1473
 msgid "no SUBR information found for this port"
 msgstr "bu port için SUBR bilgisi bulunamadı"
 
-#: classes/port-display.php:1481
+#: classes/port-display.php:1483
 msgid "Dependency lines"
 msgstr "Bağımlılık satırları"
 
-#: classes/port-display.php:1485 classes/port-display.php:1496
+#: classes/port-display.php:1487 classes/port-display.php:1498
 #, php-format
 msgid "For %s depends:"
 msgstr "%s bağımlılıkları:"
 
-#: classes/port-display.php:1515
+#: classes/port-display.php:1517
 msgid "Conflicts:"
 msgstr "Çakışmalar:"
 
-#: classes/port-display.php:1552
+#: classes/port-display.php:1554
 msgid "No installation instructions:"
 msgstr "Kurulum talimatı yok:"
 
-#: classes/port-display.php:1552
+#: classes/port-display.php:1554
 msgid "This port has been deleted."
 msgstr "Bu port silinmiştir."
 
-#: classes/port-display.php:1554
+#: classes/port-display.php:1556
 msgid ""
 "To install <a href=\"/faq.php#port\" title=\"what is a port?\">the port</a>:"
 msgstr ""
 "<a href=\\\"/faq.php#port\\\" title=\\\"port nedir?\\\">Portu</a> kurmak "
 "için:"
 
-#: classes/port-display.php:1561
+#: classes/port-display.php:1563
 #, php-format
 msgid ""
 "Building this port needs the FreeBSD kernel source in %1$s, or in the "
@@ -335,7 +335,7 @@ msgstr ""
 "Bu portun derlenmesi, FreeBSD kaynak kodlarının %1$s dizininde veya %2$s "
 "adlı dizinde bulunmasını gerektirir."
 
-#: classes/port-display.php:1564
+#: classes/port-display.php:1566
 msgid ""
 "No <a href=\"/faq.php#package\" title=\"what is a package?\">package</a> is "
 "available:"
@@ -343,7 +343,7 @@ msgstr ""
 "Kullanılabilir <a href=\\\"/faq.php#package\\\" title=\\\"paket nedir?\\"
 "\">paket</a> yok:"
 
-#: classes/port-display.php:1567
+#: classes/port-display.php:1569
 msgid ""
 "We doubt a <b><a href=\"/faq.php#package\" title=\"what is a package?"
 "\">package</a></b> is available for this port because we see it marked as:"
@@ -352,31 +352,31 @@ msgstr ""
 "\"paket nedir?\\\">paket</a></b> bulunmama ihtimali yüksektir, çünkü şu "
 "şekilde işaretlendiği görülmektedir:"
 
-#: classes/port-display.php:1570 include/freshports.php:729
+#: classes/port-display.php:1572 include/freshports.php:729
 msgid "Forbidden"
 msgstr "Yasaklı"
 
-#: classes/port-display.php:1571 include/freshports.php:740
+#: classes/port-display.php:1573 include/freshports.php:740
 msgid "Broken"
 msgstr "Bozuk"
 
-#: classes/port-display.php:1572 include/freshports.php:817
+#: classes/port-display.php:1574 include/freshports.php:817
 msgid "Ignore"
 msgstr "Yoksayıldı"
 
-#: classes/port-display.php:1573 include/freshports.php:784
+#: classes/port-display.php:1575 include/freshports.php:784
 msgid "Restricted"
 msgstr "Kısıtlamalı"
 
-#: classes/port-display.php:1574
+#: classes/port-display.php:1576
 msgid "Package not available"
 msgstr "Paket mevcut değil"
 
-#: classes/port-display.php:1577
+#: classes/port-display.php:1579
 msgid "Packages are normally not provided for ports that are marked as above."
 msgstr "Yukarıdaki gibi işaretlenmiş portlar için normalde paket sağlanmaz."
 
-#: classes/port-display.php:1579
+#: classes/port-display.php:1581
 msgid ""
 "To add the <a href=\"/faq.php#package\" title=\"what is a package?"
 "\">package</a>, run one of these commands:"
@@ -384,7 +384,7 @@ msgstr ""
 "<a href=\\\"/faq.php#package\\\" title=\\\"paket nedir?\\\">Paketi</a> "
 "eklemek için bu komutlardan birini çalıştırın:"
 
-#: classes/port-display.php:1582
+#: classes/port-display.php:1584
 msgid ""
 "NOTE: If this package has multiple flavors (see below), then use one of them "
 "instead of the name specified above."
@@ -392,7 +392,7 @@ msgstr ""
 "NOT: Bu paketin birden fazla çeşidi (flavors) varsa (aşağıya bakın), "
 "yukarıda belirtilen isim yerine bunlardan birini kullanın."
 
-#: classes/port-display.php:1585
+#: classes/port-display.php:1587
 #, php-format
 msgid ""
 "NOTE: This is a Python port. Instead of %s listed in the above command, you "
@@ -402,99 +402,99 @@ msgstr ""
 "href=\\\"#packages\\\">Paketler</a> bölümü altındaki isimlerden birini "
 "seçebilirsiniz."
 
-#: classes/port-display.php:1595
+#: classes/port-display.php:1597
 #, php-format
 msgid "there is no package for this port: %s"
 msgstr "bu port için bir paket yok: %s"
 
-#: classes/port-display.php:1628 classes/port-display.php:2032
-#: classes/port-display.php:2322 classes/port-display.php:2356
+#: classes/port-display.php:1630 classes/port-display.php:2034
+#: classes/port-display.php:2324 classes/port-display.php:2358
 #: include/freshports.php:1907
 #, php-format
 msgid "Expand this list (%d items)"
 msgstr "Bu listeyi genişlet (%d öge)"
 
-#: classes/port-display.php:1632 classes/port-display.php:1635
-#: classes/port-display.php:2034 classes/port-display.php:2042
-#: classes/port-display.php:2135 classes/port-display.php:2202
-#: classes/port-display.php:2217 classes/port-display.php:2329
-#: classes/port-display.php:2359 classes/port-display.php:2369
+#: classes/port-display.php:1634 classes/port-display.php:1637
+#: classes/port-display.php:2036 classes/port-display.php:2044
+#: classes/port-display.php:2137 classes/port-display.php:2204
+#: classes/port-display.php:2219 classes/port-display.php:2331
+#: classes/port-display.php:2361 classes/port-display.php:2371
 #: include/freshports.php:1917
 msgid "Collapse this list."
 msgstr "Bu listeyi küçült."
 
-#: classes/port-display.php:1639
+#: classes/port-display.php:1641
 msgid "There is no distinfo for this port."
 msgstr "Bu port için distinfo dosyası yok."
 
-#: classes/port-display.php:1696 classes/port-display.php:1827
+#: classes/port-display.php:1698 classes/port-display.php:1829
 msgid "(timestamps in pop-ups are UTC):"
 msgstr "(açılır pencerelerdeki zaman damgaları UTC'dir):"
 
-#: classes/port-display.php:1696 classes/port-display.php:1827
+#: classes/port-display.php:1698 classes/port-display.php:1829
 msgid "Packages"
 msgstr "Paketler"
 
-#: classes/port-display.php:1755
+#: classes/port-display.php:1757
 #, php-format
 msgid "FreeBSD %s is -CURRENT, the development branch"
 msgstr "FreeBSD %s, geliştirme dalı olan -CURRENT sürümüdür"
 
-#: classes/port-display.php:1756
+#: classes/port-display.php:1758
 msgid "CURRENT"
 msgstr "CURRENT"
 
-#: classes/port-display.php:1762
+#: classes/port-display.php:1764
 #, php-format
 msgid "FreeBSD %s is no longer supported (end of life)"
 msgstr "FreeBSD %s artık desteklenmemektedir (ömrü sona ermiştir)"
 
-#: classes/port-display.php:1763
+#: classes/port-display.php:1765
 msgid "EOL"
 msgstr "EOL"
 
 #. TRANSLATORS: a short label after a package version, meaning its repo is no longer rebuilt
-#: classes/port-display.php:1797
+#: classes/port-display.php:1799
 msgid "stale"
 msgstr ""
 
-#: classes/port-display.php:1800
+#: classes/port-display.php:1802
 #, fuzzy, php-format
 msgid "This repo has not been rebuilt for %d days."
 msgstr "Bu port silinmiştir."
 
-#: classes/port-display.php:1873
+#: classes/port-display.php:1875
 msgid "No package information for this port in our database"
 msgstr "Veritabanımızda bu port için paket bilgisi yok"
 
-#: classes/port-display.php:1874
+#: classes/port-display.php:1876
 msgid "Sometimes this happens. Not all ports have packages."
 msgstr "Bazen bu durum yaşanabilir. Her portun paketi olmayabilir."
 
-#: classes/port-display.php:1876
+#: classes/port-display.php:1878
 msgid "This is doubly so for new ports, like this one."
 msgstr "Bu durum, buradaki gibi yeni portlar için özellikle geçerlidir."
 
-#: classes/port-display.php:1878
+#: classes/port-display.php:1880
 #, php-format
 msgid "Perhaps there is a build error. Check the fallout link: %s"
 msgstr ""
 "Belki bir derleme hatası vardır. Derleme hatası (fallout) bağlantısını "
 "kontrol edin: %s"
 
-#: classes/port-display.php:1897
+#: classes/port-display.php:1899
 msgid "Master port"
 msgstr "Ana port (master port)"
 
-#: classes/port-display.php:1908
+#: classes/port-display.php:1910
 msgid "Slave ports:"
 msgstr "Türeme portlar (slave ports):"
 
-#: classes/port-display.php:1920
+#: classes/port-display.php:1922
 msgid "Dependencies"
 msgstr "Bağımlılıklar"
 
-#: classes/port-display.php:1921
+#: classes/port-display.php:1923
 msgid ""
 "NOTE: FreshPorts displays only information on required and default "
 "dependencies.  Optional dependencies are not covered."
@@ -502,129 +502,129 @@ msgstr ""
 "NOT: FreshPorts yalnızca gerekli ve varsayılan bağımlılıklara ilişkin "
 "bilgileri görüntüler. İsteğe bağlı bağımlılıklar kapsanmamaktadır."
 
-#: classes/port-display.php:1932
+#: classes/port-display.php:1934
 msgid "Build dependencies:"
 msgstr "Derleme bağımlılıkları:"
 
-#: classes/port-display.php:1938
+#: classes/port-display.php:1940
 msgid "Test dependencies:"
 msgstr "Test bağımlılıkları:"
 
-#: classes/port-display.php:1944
+#: classes/port-display.php:1946
 msgid "Runtime dependencies:"
 msgstr "Çalıştırma bağımlılıkları:"
 
-#: classes/port-display.php:1950
+#: classes/port-display.php:1952
 msgid "Library dependencies:"
 msgstr "Kütüphane bağımlılıkları:"
 
-#: classes/port-display.php:1956
+#: classes/port-display.php:1958
 msgid "Fetch dependencies:"
 msgstr "İndirme bağımlılıkları:"
 
-#: classes/port-display.php:1962
+#: classes/port-display.php:1964
 msgid "Patch dependencies:"
 msgstr "Yamalama bağımlılıkları:"
 
-#: classes/port-display.php:1968
+#: classes/port-display.php:1970
 msgid "Extract dependencies:"
 msgstr "Çıkartma bağımlılıkları:"
 
-#: classes/port-display.php:1974
+#: classes/port-display.php:1976
 msgid "Build and run dependencies:"
 msgstr "Derleme ve çalıştırma bağımlılıkları:"
 
-#: classes/port-display.php:1980
+#: classes/port-display.php:1982
 msgid "This port has no dependencies."
 msgstr "Bu portun herhangi bir bağımlılığı yoktur."
 
-#: classes/port-display.php:1991
+#: classes/port-display.php:1993
 msgid "Configuration Options"
 msgstr "Yapılandırma Seçenekleri"
 
-#: classes/port-display.php:1995
+#: classes/port-display.php:1997
 msgid "No options to configure"
 msgstr "Konfigüre edecek bir seçenek yok"
 
-#: classes/port-display.php:1999
+#: classes/port-display.php:2001
 msgid "Options name"
 msgstr "Seçenek adı"
 
-#: classes/port-display.php:2003
+#: classes/port-display.php:2005
 msgid "N/A"
 msgstr "Yok"
 
-#: classes/port-display.php:2020
+#: classes/port-display.php:2022
 msgid "FreshPorts was unable to extract/find any pkg message"
 msgstr "FreshPorts herhangi bir pkg-message dosyası bulamadı"
 
-#: classes/port-display.php:2025
+#: classes/port-display.php:2027
 msgid "Master Sites:"
 msgstr "Dağıtım Siteleri:"
 
-#: classes/port-display.php:2045
+#: classes/port-display.php:2047
 msgid "There is no master site for this port."
 msgstr "Bu port için herhangi bir ana dağıtım sitesi bulunmamaktadır."
 
-#: classes/port-display.php:2111
+#: classes/port-display.php:2113
 msgid "Only with non-default options:"
 msgstr "Yalnızca varsayılan olmayan seçeneklerle:"
 
-#: classes/port-display.php:2117
+#: classes/port-display.php:2119
 #, php-format
 msgid "Expand this list of %d port"
 msgid_plural "Expand this list of %d ports"
 msgstr[0] "Bu %d port listesini genişlet"
 msgstr[1] "Bu %d portların listesini genişlet"
 
-#: classes/port-display.php:2127
+#: classes/port-display.php:2129
 #, php-format
 msgid "%s off"
 msgstr "%s kapalı"
 
-#: classes/port-display.php:2127
+#: classes/port-display.php:2129
 #, php-format
 msgid "%s on"
 msgstr "%s açık"
 
-#: classes/port-display.php:2153
+#: classes/port-display.php:2155
 msgid "Build"
 msgstr "Derleme"
 
-#: classes/port-display.php:2153
+#: classes/port-display.php:2155
 msgid "Build and run"
 msgstr "Derleme ve çalıştırma"
 
-#: classes/port-display.php:2153
+#: classes/port-display.php:2155
 msgid "Extract"
 msgstr "Çıkartma"
 
-#: classes/port-display.php:2153
+#: classes/port-display.php:2155
 msgid "Fetch"
 msgstr "İndirme"
 
-#: classes/port-display.php:2154
+#: classes/port-display.php:2156
 msgid "Libraries"
 msgstr "Kütüphaneler"
 
-#: classes/port-display.php:2154
+#: classes/port-display.php:2156
 msgid "Patch"
 msgstr "Yamalama"
 
-#: classes/port-display.php:2154
+#: classes/port-display.php:2156
 msgid "Run"
 msgstr "Çalıştırma"
 
-#: classes/port-display.php:2154
+#: classes/port-display.php:2156
 msgid "Test"
 msgstr "Test"
 
-#: classes/port-display.php:2165
+#: classes/port-display.php:2167
 #, php-format
 msgid "for %s"
 msgstr "%s için"
 
-#: classes/port-display.php:2200
+#: classes/port-display.php:2202
 #, php-format
 msgid ""
 "Expand this list (%1$d items / %2$d hidden - sorry, this count includes any "
@@ -633,35 +633,35 @@ msgstr ""
 "Bu listeyi genişlet (%1$d öge / %2$d gizli - üzgünüz, bu sayı silinen "
 "portları da içermektedir)"
 
-#: classes/port-display.php:2236
+#: classes/port-display.php:2238
 msgid "Deleted ports which required this port:"
 msgstr "Bu portu gerektiren silinen portlar:"
 
-#: classes/port-display.php:2238
+#: classes/port-display.php:2240
 #, php-format
 msgid "Expand this list of %d deleted port"
 msgid_plural "Expand this list of %d deleted ports"
 msgstr[0] "%d silinmiş porttan oluşan bu listeyi genişlet"
 msgstr[1] "%d silinmiş portlardan oluşan bu listeyi genişlet"
 
-#: classes/port-display.php:2249
+#: classes/port-display.php:2251
 msgid "Collapse this list of deleted ports."
 msgstr "Bu silinmiş portların listesini küçült."
 
-#: classes/port-display.php:2265
+#: classes/port-display.php:2267
 msgid "There are no ports dependent upon this port"
 msgstr "Bu porta bağımlı herhangi bir port bulunmamaktadır"
 
-#: classes/port-display.php:2267
+#: classes/port-display.php:2269
 msgid "This port is required by:"
 msgstr "Bu portu gerektiren portlar:"
 
-#: classes/port-display.php:2271
+#: classes/port-display.php:2273
 msgid "NOTE: dependencies for deleted ports are notoriously suspect"
 msgstr ""
 "NOT: Silinmiş portların bağımlılık verileri kesin olarak güvenilir değildir"
 
-#: classes/port-display.php:2275
+#: classes/port-display.php:2277
 msgid ""
 "deleted ports are only shown under the <em>This port is required by</em> "
 "section.  It was harder to do for the <em>Required</em> section.  Perhaps "
@@ -671,57 +671,57 @@ msgstr ""
 "gösterilmektedir.  <em>Gerekli</em> bölümü için bunu yapmak daha zordu.  "
 "Belki daha sonra..."
 
-#: classes/port-display.php:2284
+#: classes/port-display.php:2286
 msgid "Manual pages:"
 msgstr "Kılavuz sayfaları:"
 
-#: classes/port-display.php:2342
+#: classes/port-display.php:2344
 msgid "FreshPorts has no man page information for this port."
 msgstr ""
 "FreshPorts bu port için herhangi bir kılavuz sayfası bilgisine sahip "
 "değildir."
 
-#: classes/port-display.php:2354 classes/port-display.php:2377
+#: classes/port-display.php:2356 classes/port-display.php:2379
 #, php-format
 msgid "as obtained via: %s"
 msgstr "şu yolla elde edildiği şekliyle: %s"
 
-#: classes/port-display.php:2378
+#: classes/port-display.php:2380
 msgid "There is no configure plist information for this port."
 msgstr "Bu port için herhangi bir yapılandırma plist bilgisi bulunmamaktadır."
 
-#: classes/port-display.php:2390
+#: classes/port-display.php:2392
 msgid "Package flavors"
 msgstr "Paket çeşitleri"
 
-#: classes/port-display.php:2390
+#: classes/port-display.php:2392
 msgid "flavor"
 msgstr "çeşit"
 
-#: classes/port-display.php:2390 www/vuxml.php:246
+#: classes/port-display.php:2392 www/vuxml.php:246
 msgid "package"
 msgstr "paket"
 
-#: classes/port-display.php:2402
+#: classes/port-display.php:2404
 msgid "Flavors:"
 msgstr "Çeşitler:"
 
-#: classes/port-display.php:2402
+#: classes/port-display.php:2404
 msgid "there is no flavor information for this port."
 msgstr "bu port için herhangi bir çeşit bilgisi bulunmamaktadır."
 
-#: classes/sanity_test_failure.php:84
+#: classes/sanity_test_failure.php:94
 msgid "Message truncated; see the full sanity test results"
 msgstr ""
 
-#: classes/sanity_test_failure.php:92
+#: classes/sanity_test_failure.php:102
 #, php-format
 msgid "Show %d more line"
 msgid_plural "Show %d more lines"
 msgstr[0] ""
 msgstr[1] ""
 
-#: classes/sanity_test_failure.php:93
+#: classes/sanity_test_failure.php:103
 msgid "Show fewer lines"
 msgstr ""
 
@@ -803,12 +803,12 @@ msgstr ""
 "Bu bir kurabiye kaydeder ve bir gün boyunca bir daha size sorulmaz. Giriş "
 "yapmış kullanıcılara hiç sorulmaz."
 
-#: include/committer-notify.php:56
+#: include/committer-notify.php:110
 #, php-format
 msgid "Nothing changed: you are already subscribed as %s."
 msgstr "Hiçbir şey değişmedi: hâlihazırda %s olarak abonesiniz."
 
-#: include/committer-notify.php:59
+#: include/committer-notify.php:113
 #, php-format
 msgid ""
 "A confirmation was sent to %s@FreeBSD.org less than an hour ago.  Please use "
@@ -817,7 +817,13 @@ msgstr ""
 "%s@FreeBSD.org adresinize bir saatten kısa bir süre önce bir onay "
 "gönderildi. Lütfen söz konusu iletideki bağlantıyı kullanın."
 
-#: include/committer-notify.php:77
+#: include/committer-notify.php:135
+msgid ""
+"Nothing changed: a confirmation was mailed less than an hour ago, for your "
+"account or for that login.  Please try again in an hour."
+msgstr ""
+
+#: include/committer-notify.php:142
 #, php-format
 msgid ""
 "Your opt-in for %s is waiting for confirmation, but the confirmation mail "
@@ -826,7 +832,7 @@ msgstr ""
 "%s için yaptığınız committer katılım talebi onay bekliyor, ancak onay e-"
 "postası gönderilemedi. Lütfen daha sonra tekrar deneyin."
 
-#: include/committer-notify.php:80
+#: include/committer-notify.php:145
 #, php-format
 msgid ""
 "We sent a link to %1$s@FreeBSD.org.  The opt-in starts when that link is "
@@ -836,7 +842,7 @@ msgstr ""
 "bağlantı kullanıldığında başlar. Bağlantı %2$d gün boyunca geçerlidir."
 
 #. TRANSLATORS: keep the line breaks short, this is a plain text email.  %1$s is a FreshPorts account name, %2$s the committer's login
-#: include/committer-notify.php:90
+#: include/committer-notify.php:155
 #, php-format
 msgid ""
 "The FreshPorts account '%1$s' asked FreshPorts to mail\n"
@@ -848,7 +854,7 @@ msgstr ""
 "durumunda FreshPorts'un %2$s@FreeBSD.org adresine e-posta\n"
 "göndermesini talep etti."
 
-#: include/committer-notify.php:93
+#: include/committer-notify.php:158
 msgid ""
 "Nothing will be sent unless you confirm.  To confirm, or to\n"
 "refuse, use this link:"
@@ -856,7 +862,7 @@ msgstr ""
 "Siz onay vermediğiniz sürece hiçbir şey gönderilmeyecektir.\n"
 "Onaylamak veya reddetmek için bu bağlantıyı kullanın:"
 
-#: include/committer-notify.php:95
+#: include/committer-notify.php:160
 #, php-format
 msgid ""
 "The link works for %d days.  If you did not ask for this,\n"
@@ -865,12 +871,12 @@ msgstr ""
 "Bağlantı %d gün boyunca geçerlidir. Eğer bunu siz talep etmediyseniz,\n"
 "bu iletiyi görmezden gelebilirsiniz."
 
-#: include/committer-notify.php:96 include/freshports.php:2428
+#: include/committer-notify.php:161 include/freshports.php:2428
 #, php-format
 msgid "The request came from %s"
 msgstr "İstek şu adresten geldi %s"
 
-#: include/committer-notify.php:111
+#: include/committer-notify.php:176
 #, php-format
 msgid "%s - confirm committer opt-in"
 msgstr "%s - Committer katılımını onayla"
@@ -1662,7 +1668,7 @@ msgstr "kategori"
 #: include/freshports_page_expiration_ports.php:64
 #: include/freshports_page_expiration_ports.php:76
 #: include/freshports_page_list_ports.php:414
-#: include/freshports_page_list_ports.php:426 www/ports-conflicts.php:37
+#: include/freshports_page_list_ports.php:426 www/ports-conflicts.php:34
 #: www/vuxml.php:203 www/watch.php:154 www/watch.php:161
 msgid "port"
 msgstr "port"
@@ -1828,50 +1834,50 @@ msgstr ""
 msgid "Delete my account"
 msgstr "Hesabımı sil"
 
-#: include/passkey.php:267
+#: include/passkey.php:272
 msgid "Waiting for your passkey..."
 msgstr ""
 
-#: include/passkey.php:268
+#: include/passkey.php:273
 msgid "Passkey used. Now press the button below to save."
 msgstr ""
 
-#: include/passkey.php:269
+#: include/passkey.php:274
 msgid ""
 "The passkey was not used: it was cancelled, or it took too long. Please try "
 "again."
 msgstr ""
 
-#: include/passkey.php:275
+#: include/passkey.php:280
 msgid ""
 "That passkey is already registered for this account. To add another, use a "
 "different security key, device or password manager."
 msgstr ""
 
-#: include/passkey.php:276
+#: include/passkey.php:281
 #, fuzzy
 msgid "That passkey is not registered for this account."
 msgstr "Bu port için herhangi bir ana dağıtım sitesi bulunmamaktadır."
 
-#: include/passkey.php:277
+#: include/passkey.php:282
 msgid "Something went wrong with the passkey. Please try again."
 msgstr ""
 
-#: include/passkey.php:398 www/passkey-setup.php:145
+#: include/passkey.php:403 www/passkey-setup.php:145
 msgid "Please give the passkey a name, such as \"YubiKey\" or \"work laptop\"."
 msgstr ""
 
-#: include/passkey.php:402 www/passkey-setup.php:68
+#: include/passkey.php:407 www/passkey-setup.php:68
 #, php-format
 msgid ""
 "You already have %d passkeys, which is the most allowed. Remove one first."
 msgstr ""
 
-#: include/passkey.php:405
+#: include/passkey.php:410
 msgid "That passkey could not be added. Please try again."
 msgstr ""
 
-#: include/passkey.php:434
+#: include/passkey.php:439
 msgid "That passkey is already registered."
 msgstr ""
 
@@ -1883,39 +1889,39 @@ msgstr "Şifreyi doğrula:"
 msgid "Set password"
 msgstr "Şifre ayarla"
 
-#: include/second-factor.php:111
+#: include/second-factor.php:113
 msgid "That passkey could not be checked. Please try again."
 msgstr ""
 
-#: include/second-factor.php:114
+#: include/second-factor.php:116
 msgid "That is not one of your recovery codes, or it has already been used."
 msgstr ""
 
-#: include/second-factor.php:117
+#: include/second-factor.php:119
 #, fuzzy
 msgid "Please use your passkey, or type a code."
 msgstr "Lütfen yeni şifrenizi iki kez girin."
 
-#: include/second-factor.php:145 www/login-totp.php:149
+#: include/second-factor.php:147 www/login-totp.php:149
 msgid "Use a passkey"
 msgstr ""
 
-#: include/second-factor.php:148
+#: include/second-factor.php:150
 msgid "Authenticator code or recovery code:"
 msgstr ""
 
-#: include/second-factor.php:148
+#: include/second-factor.php:150
 #, fuzzy
 msgid "Or a recovery code:"
 msgstr "Sizin şifre kurtarma URL'iniz:"
 
-#: include/second-factor.php:220
+#: include/second-factor.php:249
 msgid ""
 "You already have two-factor authentication. To add another way to log in, "
 "first prove it is you: use a passkey, or type a code."
 msgstr ""
 
-#: include/second-factor.php:222
+#: include/second-factor.php:251
 #, fuzzy
 msgid "Continue"
 msgstr "Aramaya devam edin"
@@ -1963,65 +1969,117 @@ msgstr ""
 "düzenlemeniz gerekmektedir çünkü FreshPorts mesajları için hiçbir doğrulama "
 "gönderilmeyecektir."
 
-#: include/system-status-page.php:28
+#: include/system-status-page.php:66
+msgid "package set"
+msgstr "paket seti"
+
+#: include/system-status-page.php:68 include/system-status-page.php:112
+msgid "processed date"
+msgstr "işleme tarihi"
+
+#: include/system-status-page.php:91
+msgid "The package imports"
+msgstr "Paket aktarımları"
+
+#: include/system-status-page.php:111
+msgid "date repo was last built"
+msgstr "deponun son derlendiği tarih"
+
+#: include/system-status-page.php:112
+msgid "when this information was imported into FreshPorts"
+msgstr "bu bilginin FreshPorts'a aktarıldığı zaman"
+
+#: include/system-status-page.php:118
+msgid "Last login count"
+msgstr "Son giriş sayısı"
+
+#: include/system-status-page.php:119
+msgid "Days"
+msgstr "Günler"
+
+#: include/system-status-page.php:119
+msgid "Users"
+msgstr "Kullanıcılar"
+
+#: include/system-status-page.php:126
+msgid ""
+"The users column indicates the number of logged-in users who last accessed "
+"the system on that day."
+msgstr ""
+"Kullanıcılar sütunu, o gün sisteme en son erişim sağlamış olan oturum açmış "
+"kullanıcıların sayısını gösterir."
+
+#: include/system-status-page.php:141 www/totp-setup.php:233
+msgid "Status"
+msgstr "Durum"
+
+#: include/system-status-page.php:146
+msgid "System status"
+msgstr "Sistem durumu"
+
+#: include/system-status-page.php:149
 msgid "We are in maintenance mode."
 msgstr "Bakım modu aktif."
 
-#: include/system-status-page.php:30
+#: include/system-status-page.php:151
 msgid "We are not in maintenance mode."
 msgstr "Bakım modu devredışı."
 
-#: include/system-status-page.php:34
+#: include/system-status-page.php:155
 msgid "Logins are enabled."
 msgstr "Girişler aktif."
 
-#: include/system-status-page.php:36
+#: include/system-status-page.php:157
 msgid "Nobody is allowed to login right now."
 msgstr "Şu an kimse giriş yapma yetkisine sahip değil."
 
-#: include/system-status-page.php:44
+#: include/system-status-page.php:170
 #, php-format
 msgid "vuxml entries selected for processing: %d"
 msgstr "işlenmesi için seçilen vuxml girdileri: %d"
 
-#: include/system-status-page.php:46
+#: include/system-status-page.php:172
 msgid "(this drops to 0 only when the run commits)"
 msgstr "(bu, yalnızca çalışma [run] kesinleştiğinde 0'a düşer)"
 
-#: include/system-status-page.php:57
+#: include/system-status-page.php:180
+msgid "The processed queue is cleared out daily."
+msgstr "İşleme sırası her gün temizlenir."
+
+#: include/system-status-page.php:183
 #, php-format
 msgid "This status was last updated at %s"
 msgstr "Bu durum en son %s tarihinde güncellendi"
 
-#: include/system-status-page.php:58
+#: include/system-status-page.php:184
 msgid "It should never be more than 4 minutes old."
 msgstr "4 dakikadan daha geç olmamalı."
 
-#: include/system-status-page.php:59
+#: include/system-status-page.php:185
 msgid "This page automatically reloads every 3 minutes."
 msgstr "Bu sayfa her 3 dakikada bir otomatik yenilenir."
 
-#: include/system-status-page.php:60
+#: include/system-status-page.php:186
 msgid "The contents are generated every 3 minutes by the backend server."
 msgstr ""
 "İçerikler, veritabanı sunucusu tarafından her 3 dakikada bir oluşturulur."
 
-#: include/totp.php:430
+#: include/totp.php:470
 #, php-format
 msgid "Too many wrong codes. Please wait %d minutes and try again."
 msgstr ""
 
-#: include/totp.php:433
+#: include/totp.php:473
 msgid "Two-factor authentication is not turned on for this account."
 msgstr ""
 
-#: include/totp.php:436
+#: include/totp.php:476
 msgid ""
 "That new key has expired, or was never made. Please start the move again. "
 "Your old authenticator app still works."
 msgstr ""
 
-#: include/totp.php:439
+#: include/totp.php:479
 msgid ""
 "That code is not correct. Codes change every 30 seconds, and each one can be "
 "used only once."
@@ -2676,59 +2734,7 @@ msgstr ""
 "%s adresindeki eski akışlar artık yukarıdaki akışlara yönlendirilmektedir. "
 "Lütfen aboneliklerinizi güncelleyin."
 
-#: www/backend/status.php:15 www/totp-setup.php:233
-msgid "Status"
-msgstr "Durum"
-
-#: www/backend/status.php:31
-msgid "System status"
-msgstr "Sistem durumu"
-
-#: www/backend/status.php:43
-msgid "The package imports"
-msgstr "Paket aktarımları"
-
-#: www/backend/status.php:45
-msgid "package set"
-msgstr "paket seti"
-
-#: www/backend/status.php:47 www/backend/status.php:71
-msgid "processed date"
-msgstr "işleme tarihi"
-
-#: www/backend/status.php:70
-msgid "date repo was last built"
-msgstr "deponun son derlendiği tarih"
-
-#: www/backend/status.php:71
-msgid "when this information was imported into FreshPorts"
-msgstr "bu bilginin FreshPorts'a aktarıldığı zaman"
-
-#: www/backend/status.php:75
-msgid "The processed queue is cleared out daily."
-msgstr "İşleme sırası her gün temizlenir."
-
-#: www/backend/status.php:77
-msgid "Last login count"
-msgstr "Son giriş sayısı"
-
-#: www/backend/status.php:86
-msgid "Days"
-msgstr "Günler"
-
-#: www/backend/status.php:86
-msgid "Users"
-msgstr "Kullanıcılar"
-
-#: www/backend/status.php:100
-msgid ""
-"The users column indicates the number of logged-in users who last accessed "
-"the system on that day."
-msgstr ""
-"Kullanıcılar sütunu, o gün sisteme en son erişim sağlamış olan oturum açmış "
-"kullanıcıların sayısını gösterir."
-
-#: www/bouncing.php:40 www/customize.php:177
+#: www/bouncing.php:40 www/customize.php:182
 #: www/password-reset-via-token.php:85
 msgid "Something went terribly wrong there."
 msgstr "Orada bir şeyler çok yanlış gitti."
@@ -2842,7 +2848,7 @@ msgstr "Açıklama"
 msgid "Last Update"
 msgstr "Son Güncelleme"
 
-#: www/categories.php:182 www/committer-opt-in.php:160
+#: www/categories.php:182 www/committer-opt-in.php:154
 #: www/report-subscriptions.php:261
 msgid "update"
 msgstr "güncelleme"
@@ -3099,18 +3105,18 @@ msgstr ""
 "Onaylandı. FreshPorts, gönderdiğiniz bir port değişikliğini işlerken sorun "
 "yaşadığında artık %s@FreeBSD.org adresine e-posta gönderecek."
 
-#: www/committer-notify.php:63
+#: www/committer-notify.php:58
 #, php-format
 msgid "Done.  FreshPorts will not mail %s@FreeBSD.org about your commits."
 msgstr ""
 "Tamamlandı. FreshPorts, yaptığınız commit'lerle ilgili olarak %s@FreeBSD.org "
 "adresine e-posta göndermeyecek."
 
-#: www/committer-notify.php:80
+#: www/committer-notify.php:76
 msgid "Committer notifications"
 msgstr "Committer bildirimleri"
 
-#: www/committer-notify.php:103
+#: www/committer-notify.php:99
 msgid ""
 "This link is not valid any more, so there is nothing to do.  No mail is sent "
 "for it."
@@ -3118,7 +3124,7 @@ msgstr ""
 "Bu bağlantı artık geçerli değil, dolayısıyla yapılabilecek bir şey yok. "
 "Bununla ilgili herhangi bir e-posta gönderilmiyor."
 
-#: www/committer-notify.php:111
+#: www/committer-notify.php:107
 #, php-format
 msgid ""
 "A FreshPorts user asked to mail %s@FreeBSD.org when FreshPorts has trouble "
@@ -3130,26 +3136,26 @@ msgstr ""
 "adresine e-posta gönderilmesini talep etti. Siz onay vermediğiniz sürece "
 "hiçbir şey gönderilmez."
 
-#: www/committer-notify.php:113
+#: www/committer-notify.php:109
 msgid "Confirm"
 msgstr "Doğrula"
 
-#: www/committer-notify.php:114
+#: www/committer-notify.php:110
 msgid "Refuse"
 msgstr "Reddet"
 
-#: www/committer-notify.php:117
+#: www/committer-notify.php:113
 #, php-format
 msgid "This confirmation link has expired.  Nothing is sent to %s@FreeBSD.org."
 msgstr ""
 "Bu onay bağlantısının süresi dolmuştur. %s@FreeBSD.org adresine herhangi bir "
 "şey gönderilmemiştir."
 
-#: www/committer-notify.php:119
+#: www/committer-notify.php:115
 msgid "Remove the request"
 msgstr "İsteği kaldır"
 
-#: www/committer-notify.php:122
+#: www/committer-notify.php:118
 #, php-format
 msgid ""
 "FreshPorts mails %s@FreeBSD.org when it has trouble processing a port change "
@@ -3158,11 +3164,11 @@ msgstr ""
 "FreshPorts, %s tarafından gönderilen bir port değişikliğini işlerken sorun "
 "yaşadığında %s@FreeBSD.org adresine e-posta gönderir."
 
-#: www/committer-notify.php:124
+#: www/committer-notify.php:120
 msgid "Stop these messages"
 msgstr "Bu mesajları durdurun"
 
-#: www/committer-notify.php:129
+#: www/committer-notify.php:125
 #, php-format
 msgid ""
 "See the <a href=\"%s\">committer opt-in</a> page for what this service does."
@@ -3170,7 +3176,7 @@ msgstr ""
 "Bu hizmetin ne işe yaradığını öğrenmek için <a href=\"%s\">committer "
 "katılımı</a> sayfasına bakın."
 
-#: www/committer-opt-in.php:34 www/committer-opt-in.php:78
+#: www/committer-opt-in.php:34 www/committer-opt-in.php:70
 msgid "Committer opt-in"
 msgstr "Committer katılımı"
 
@@ -3185,14 +3191,14 @@ msgstr ""
 "Bu, geçerli bir FreeBSD kullanıcı adı değildir: yalnızca küçük harfler, "
 "rakamlar, - ve _ karakterlerini kullanın."
 
-#: www/committer-opt-in.php:86
+#: www/committer-opt-in.php:78
 msgid ""
 "This page only works if you are logged in and using a @FreeBSD.org email "
 "address."
 msgstr ""
 "Bu sayfa sadece @FreeBSD.org e-posta adresiyle giriş yapıldığında çalışır."
 
-#: www/committer-opt-in.php:91
+#: www/committer-opt-in.php:83
 msgid ""
 "Mistakes happen.  And when they do, they are best corrected quickly.  To "
 "that end, FreshPorts provides an opt-in service for all FreeBSD committers.  "
@@ -3206,14 +3212,14 @@ msgstr ""
 "değişikliğinde karşılaştığı herhangi bir hatada sizi haberdar edecektir. "
 "Geçmişte, bazı problemler Makefile dosyasındaki syntax hatalarıyla ilgiliydi."
 
-#: www/committer-opt-in.php:95
+#: www/committer-opt-in.php:87
 msgid ""
 "One committer referred to this service as an automated nagging mentor..."
 msgstr ""
 "Bir committer bu hizmeti \"otomatik bir şekilde sürekli dırdır eden mentor "
 "(danışman) \" olarak adlandırmıştı."
 
-#: www/committer-opt-in.php:99
+#: www/committer-opt-in.php:91
 msgid ""
 "When you subscribe, or change your login, FreshPorts mails a link to "
 "<login>@FreeBSD.org.  The service starts when that link is used.  Every "
@@ -3224,37 +3230,37 @@ msgstr ""
 "bağlantı kullanıldığında başlar. Her raporun sonunda, söz konusu raporları "
 "durdurmanızı sağlayan bir bağlantı bulunur."
 
-#: www/committer-opt-in.php:110
+#: www/committer-opt-in.php:102
 msgid "Your opt-in status"
 msgstr "Sizin katılım durumunuz"
 
-#: www/committer-opt-in.php:140
+#: www/committer-opt-in.php:134
 #, php-format
 msgid "You are: subscribed as %s"
 msgstr "Siz: %s olarak abonesiniz"
 
-#: www/committer-opt-in.php:142
+#: www/committer-opt-in.php:136
 #, php-format
 msgid "You are: waiting for confirmation, sent to %s@FreeBSD.org"
 msgstr "Siz: onay bekliyorsunuz, %s@FreeBSD.org adresine gönderildi"
 
-#: www/committer-opt-in.php:146
+#: www/committer-opt-in.php:140
 msgid "You are: not subscribed"
 msgstr "Siz: abone değilsiniz"
 
-#: www/committer-opt-in.php:155
+#: www/committer-opt-in.php:149
 msgid "your freefall login:"
 msgstr "sizin freefall kullanıcı adınız:"
 
-#: www/committer-opt-in.php:161
+#: www/committer-opt-in.php:155
 msgid "unsubscribe"
 msgstr "abonelikten çık"
 
-#: www/committer-opt-in.php:165
+#: www/committer-opt-in.php:159
 msgid "subscribe"
 msgstr "abone ol"
 
-#: www/committer-opt-in.php:173
+#: www/committer-opt-in.php:167
 msgid "Please do not include @FreeBSD.org in your login name."
 msgstr "Lütfen kullanıcı adınızda @FreeBSD.org kısmını dahil etmeyin."
 
@@ -3335,60 +3341,60 @@ msgstr ""
 msgid "That email address doesn't look right to me"
 msgstr "Bu e-posta adresi bana doğru gözükmüyor"
 
-#: www/customize.php:97
+#: www/customize.php:102
 msgid ""
 "If changing your password, remember to supply your existing password first."
 msgstr ""
 "Eğer şifrenizi değiştiriyorsanız, önce mevcut şifrenizi girmeyi unutmayın."
 
-#: www/customize.php:102
+#: www/customize.php:107
 msgid "The new password was not confirmed.  It must be entered twice."
 msgstr "Yeni şifre doğrulanamadı. İki kez girmeniz gerekiyor."
 
-#: www/customize.php:111
+#: www/customize.php:116
 msgid "That is NOT your current password."
 msgstr "Bu sizin mevcut şifreniz DEĞİL."
 
-#: www/customize.php:123
+#: www/customize.php:128
 msgid ""
 "To change your email address or password, use your passkey or type a code."
 msgstr ""
 
-#: www/customize.php:192
+#: www/customize.php:197
 msgid "Customize User Account"
 msgstr "Kullanıcı Hesabını Düzenle"
 
-#: www/customize.php:203 www/new-user.php:194
+#: www/customize.php:208 www/new-user.php:194
 #: www/password-reset-via-token.php:111
 msgid "Access Code Failed!"
 msgstr "Erişim Kodu Hatası!"
 
-#: www/customize.php:205 www/new-user.php:198
+#: www/customize.php:210 www/new-user.php:198
 #: www/password-reset-via-token.php:119
 msgid ""
 "Some errors have occurred which must be corrected before your login can be "
 "created."
 msgstr "Hesabınızın oluşturulması için oluşan hataları düzeltmeniz gerekiyor."
 
-#: www/customize.php:209 www/delete-account.php:123 www/login.php:183
+#: www/customize.php:214 www/delete-account.php:126 www/login.php:183
 #: www/new-user.php:207 www/password-reset-via-token.php:123
 msgid "If you need help, please email postmaster@."
 msgstr ""
 "Eğer yardıma ihtiyacınız varsa, lütfen postmaster@ adresine e-posta gönderin."
 
-#: www/customize.php:214
+#: www/customize.php:219
 msgid "Account updated!"
 msgstr "Hesap güncellendi!"
 
-#: www/customize.php:215
+#: www/customize.php:220
 msgid "Your account details were successfully updated."
 msgstr "Kullanıcı hesabı detaylarınız başarıyla güncellendi."
 
-#: www/customize.php:220
+#: www/customize.php:225
 msgid "Customize"
 msgstr "Kişiselleştir"
 
-#: www/customize.php:225
+#: www/customize.php:230
 msgid ""
 "If you wish to change your password, first type your existing password, then "
 "your new password twice.  Otherwise, leave them all blank."
@@ -3414,62 +3420,62 @@ msgstr "En yeni commitler"
 msgid "Number of commits: %d"
 msgstr "Commit sayısı: %d"
 
-#: www/delete-account.php:77
+#: www/delete-account.php:80
 msgid "I really tried to delete your account. I failed. Sorry."
 msgstr ""
 "Ben hesabınızı silmeyi gerçekten denedim fakat başarılı olamadım, üzgünüm."
 
-#: www/delete-account.php:84
+#: www/delete-account.php:87
 msgid "I could not delete that account. Sorry."
 msgstr "Ben bu hesabı silemedim. Üzgünüm."
 
-#: www/delete-account.php:88
+#: www/delete-account.php:91
 msgid "The confirmation was not correct."
 msgstr "Girdiğiniz bilgiler doğru değil."
 
-#: www/delete-account.php:94
+#: www/delete-account.php:97
 msgid "Delete User Account"
 msgstr "Hesabı Sil"
 
-#: www/delete-account.php:111
+#: www/delete-account.php:114
 msgid "Delete Failed!"
 msgstr "Silme işlemi başarısız oldu!"
 
-#: www/delete-account.php:119
+#: www/delete-account.php:122
 msgid "The delete failed."
 msgstr "Silme işlemi başarısız."
 
-#: www/delete-account.php:141
+#: www/delete-account.php:144
 msgid "Delete account"
 msgstr "Hesabı sil"
 
-#: www/delete-account.php:149
+#: www/delete-account.php:152
 msgid "Your account has been deleted."
 msgstr "Hesabınız silindi."
 
-#: www/delete-account.php:150
+#: www/delete-account.php:153
 msgid "Please click <a href=\"/\">here</a> to return to the home page."
 msgstr "Anasayfaya dönmek için lütfen <a href=\"/\">buraya</a> tıklayın."
 
-#: www/delete-account.php:153 www/delete-account.php:175
+#: www/delete-account.php:156 www/delete-account.php:178
 msgid "Delete Account"
 msgstr "Hesabı Sil"
 
-#: www/delete-account.php:153
+#: www/delete-account.php:156
 #, php-format
 msgid "To delete your account, please enter your account name and click on %s."
 msgstr "Hesabınızı silmek için, lütfen hesap adınızı girin ve %s'a tıklayın."
 
-#: www/delete-account.php:163
+#: www/delete-account.php:166
 #, php-format
 msgid "The account name is: %s"
 msgstr "Hesap adı: %s"
 
-#: www/delete-account.php:164
+#: www/delete-account.php:167
 msgid "User Name:"
 msgstr "Kullanıcı Adı:"
 
-#: www/delete-account.php:174
+#: www/delete-account.php:177
 msgid "There is no undo for this"
 msgstr "Bunu geri almak mümkün değil"
 
@@ -4721,7 +4727,7 @@ msgstr "Paket Adı"
 msgid "Latest Link"
 msgstr "En yeni bağlantı"
 
-#: www/faq.php:577 www/ports-conflicts.php:37 www/search.php:1230
+#: www/faq.php:577 www/ports-conflicts.php:34 www/search.php:1230
 msgid "Maintainer"
 msgstr "Sorumlu"
 
@@ -6581,15 +6587,24 @@ msgstr "Bozuk portlar"
 msgid "These are the broken ports"
 msgstr "Bunlar bozuk portlar"
 
-#: www/ports-conflicts.php:14
+#: www/ports-conflicts.php:34
+msgid "conflicts with"
+msgstr "ile çakışıyor"
+
+#: www/ports-conflicts.php:37
+msgid "conflicts with:"
+msgstr "ile çakışıyor:"
+
+#: www/ports-conflicts.php:77
 msgid "FreshPorts Conflict Matches"
 msgstr "FreshPorts Eşleşen Çakışmalar"
 
-#: www/ports-conflicts.php:16
-msgid "This page is manually generated and was last updated at:"
-msgstr "Bu sayfa manuel olarak oluşturulmuştur ve son güncelleme tarihi:"
+#: www/ports-conflicts.php:79
+#, fuzzy
+msgid "This list was last updated at:"
+msgstr "Bu durum en son %s tarihinde güncellendi"
 
-#: www/ports-conflicts.php:18
+#: www/ports-conflicts.php:81
 msgid ""
 "Please look for the ports you maintain, and verify the conflicts are what "
 "you expect.  The middle column is the port you maintain. The right hand "
@@ -6599,18 +6614,10 @@ msgstr ""
 "gerektiği gibi olduğunu doğrulayın. Ortadaki sütün, bakımını yaptığınız "
 "porttur. Sağ taraftaki sütunlar çakışan paketleri gösterir."
 
-#: www/ports-conflicts.php:20
+#: www/ports-conflicts.php:83
 #, php-format
 msgid "Please report any issues to %s"
 msgstr "Lütfen herhangi bir sorunu %s'ya raporlayın"
-
-#: www/ports-conflicts.php:37
-msgid "conflicts with"
-msgstr "ile çakışıyor"
-
-#: www/ports-conflicts.php:41
-msgid "conflicts with:"
-msgstr "ile çakışıyor:"
 
 #: www/ports-deleted.php:31
 msgid "These are the deleted ports"
@@ -7802,6 +7809,9 @@ msgid ""
 msgstr ""
 "Eğer bu e-postayı almıyorsanız, tekrar giriş yapmayı deneyin ve o zaman "
 "bildirimi yeniden göndermek için bir şansınız olacaktır."
+
+#~ msgid "This page is manually generated and was last updated at:"
+#~ msgstr "Bu sayfa manuel olarak oluşturulmuştur ve son güncelleme tarihi:"
 
 #~ msgid "HEADS UP!"
 #~ msgstr "DİKKAT!"

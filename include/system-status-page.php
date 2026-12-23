@@ -48,25 +48,59 @@ table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nu
 table.narrow { width: auto; min-width: 16rem; }
 th, td { padding: 0.35rem 0.75rem; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--rule); }
 th { border-bottom-width: 2px; white-space: normal; vertical-align: bottom; }
+th a { text-decoration: none; }
+th a:hover, th a:focus, th[aria-sort] a { text-decoration: underline; }
 tbody tr:nth-child(even) { background: var(--stripe); }
 .number { text-align: right; }
 </style>' . "\n";
 	}
 
-	function freshports_SystemStatusPackageImports($imports) {
+	function freshports_SystemStatusPackageImports($imports, $sort, $order) {
 		# when each package repo was built, imported, and last looked at
+		#
+		# $sort and $order come from the URL, e.g. ?sort=repo_date&order=desc
+		# anything not recognised gives the default: by ABI, ascending
 
-		$HTML = '<section><h2>' . _('The package imports') . "</h2>\n" . '<div class="scroll"><table><thead><tr>' .
-			'<th scope="col">ABI</th>' .
-			'<th scope="col">' . _('package set')                . '</th>' .
-			'<th scope="col">' . _('repo build date')            . '</th>' .
-			'<th scope="col">' . _('processed date')             . '</th>' .
-			'<th scope="col">' . _('last checked by FreshPorts') . '</th>' .
-			"</tr></thead>\n<tbody>\n";
+		$columns = array(
+			'abi_name'       => 'ABI',
+			'package_set'    => _('package set'),
+			'repo_date'      => _('repo build date'),
+			'processed_date' => _('processed date'),
+			'last_checked'   => _('last checked by FreshPorts'),
+		);
+
+		if (!is_string($sort) || !isset($columns[$sort])) {
+			$sort = 'abi_name';
+		}
+		$descending = $order === 'desc';
+
+		# The rows arrive ordered by ABI and package set, and usort() keeps that
+		# order for rows with equal values.
+		usort($imports, function ($a, $b) use ($sort, $descending) {
+			# rows with no date go last, whichever the direction
+			if (!isset($a[$sort]) || !isset($b[$sort])) {
+				return isset($b[$sort]) <=> isset($a[$sort]);
+			}
+
+			# natural order puts FreeBSD:9 before FreeBSD:14; the dates are ISO 8601
+			$result = strnatcmp($a[$sort], $b[$sort]);
+
+			return $descending ? -$result : $result;
+		});
+
+		$HTML = '<section id="package-imports"><h2>' . _('The package imports') . "</h2>\n" . '<div class="scroll"><table><thead><tr>';
+		foreach ($columns as $column => $title) {
+			# the sorted column's link reverses the direction
+			$sorted = $column === $sort;
+			$HTML .= '<th scope="col"' . ($sorted ? ' aria-sort="' . ($descending ? 'descending' : 'ascending') . '"' : '') . '>' .
+				'<a href="?sort=' . $column . '&amp;order=' . ($sorted && !$descending ? 'desc' : 'asc') . '#package-imports">' . $title . '</a>' .
+				($sorted ? ' <span aria-hidden="true">' . ($descending ? '&#9660;' : '&#9650;') . '</span>' : '') . '</th>';
+		}
+		$HTML .= "</tr></thead>\n<tbody>\n";
 
 		foreach ($imports as $import) {
 			$HTML .= '<tr>';
-			foreach (array('abi_name', 'package_set', 'repo_date', 'processed_date', 'last_checked') as $column) {
+			foreach (array_keys($columns) as $column) {
 				# no dates: that repo has not been found
 				$HTML .= '<td>' . htmlspecialchars($import[$column] ?? '-') . '</td>';
 			}
@@ -94,8 +128,9 @@ tbody tr:nth-child(even) { background: var(--stripe); }
 		return $HTML;
 	}
 
-	function freshports_SystemStatusPage($dbh) {
+	function freshports_SystemStatusPage($dbh, $query_parts = array()) {
 		# output the /--/status/ page.
+		# $query_parts: the query string as key => value pairs; sorts the package imports
 		# used by www/--/url-parser.php
 
 		$status_file = '/var/db/freshports/cache/html/backend-status.html';
@@ -153,7 +188,7 @@ tbody tr:nth-child(even) { background: var(--stripe); }
 
 		$imports = $status->PackageImports();
 		if ($imports) {
-			echo freshports_SystemStatusPackageImports($imports);
+			echo freshports_SystemStatusPackageImports($imports, $query_parts['sort'] ?? '', $query_parts['order'] ?? '');
 		}
 
 		$counts = $status->LoginCounts(10);

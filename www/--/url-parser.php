@@ -106,7 +106,7 @@ switch($script) {
     case SCRIPT_STATUS:
         require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/system-status-page.php');
 
-        freshports_SystemStatusPage($db);
+        freshports_SystemStatusPage($db, $query_parts);
         break;
 
     default:

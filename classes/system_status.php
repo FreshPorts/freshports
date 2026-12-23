@@ -10,6 +10,8 @@
    * is commit processing enabled
    * are logins enabled
    * are we in maintenance mode
+   * when each package repo was imported
+   * how many users last logged in on each recent day
 */
 
 class SystemStatus {
@@ -38,6 +40,20 @@ class SystemStatus {
     }
 
     return pg_fetch_result($result, 0, 0);
+  }
+
+  function PackageImports() {
+    # one row for each ABI and package set
+    $result = pg_query_params($this->dbh, 'SELECT * FROM GetPackageStatus()', array());
+
+    return $result ? pg_fetch_all($result) : array();
+  }
+
+  function LoginCounts($days) {
+    # for each of the past $days days: the date, and how many users last logged in then
+    $result = pg_query_params($this->dbh, 'SELECT * FROM LoginCounts($1)', array($days));
+
+    return $result ? pg_fetch_all($result, PGSQL_NUM) : array();
   }
 
 }

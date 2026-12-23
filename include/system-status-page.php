@@ -5,6 +5,95 @@
 
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/system_status.php');
 
+	function freshports_SystemStatusCSS() {
+		# This page has its own CSS, not freshports.css, so it needs nothing else
+		# from the site.  The states differ in wording and border, not only in
+		# colour: blue, orange, and red stay distinct for colour-blind readers.
+		return '<style>
+:root {
+  color-scheme: light dark;
+  --page: #f3f4f6; --card: #fff; --text: #1a1a1a; --muted: #595959; --rule: #dcdfe4; --stripe: #f7f8fa; --link: #0b57d0; --brand: #8c0707;
+  --info-bg: #e3f0fb; --info-text: #003a63; --info-edge: #0072b2;
+  --warn-bg: #fff3d6; --warn-text: #5c3b00; --warn-edge: #e69f00;
+  --bad-bg: #fde4de; --bad-text: #7a1500; --bad-edge: #c62f00;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #151515; --card: #202224; --text: #dde3e3; --muted: #a8b0b0; --rule: #3a3d40; --stripe: #26292b; --link: #6cc4ff; --brand: #ff9a8f;
+    --info-bg: #12303f; --info-text: #cfeaff; --info-edge: #56b4e9;
+    --warn-bg: #3a2c0a; --warn-text: #ffe3a3; --warn-edge: #e69f00;
+    --bad-bg: #431b12; --bad-text: #ffd5ca; --bad-edge: #ff6a3d;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1.5rem 1rem; background: var(--page); color: var(--text); font: 1rem/1.5 system-ui, sans-serif; }
+main { max-width: 56rem; margin: 0 auto; }
+a { color: var(--link); }
+h1 { margin: 0 0 1rem; font-size: 1.6rem; color: var(--brand); }
+h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+section { margin: 0 0 1rem; padding: 1rem 1.25rem; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; }
+section p { margin: 0; padding: 0.35rem 0; overflow-wrap: anywhere; }
+section ul { margin: 0; padding: 0 0 0.35rem 1.5rem; }
+.item { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; border-bottom: 1px solid var(--rule); }
+.item b { font-variant-numeric: tabular-nums; }
+.note { color: var(--muted); font-size: 0.9rem; }
+section .maintenance, section .no-logins, section .not-running, section .stale, section .in-progress { margin: 0.4rem 0; padding: 0.5rem 0.75rem; border-left: 6px solid; border-radius: 4px; font-weight: bold; }
+section .maintenance { background: #b00000; color: #fff; border: 4px solid #600; font-size: 1.5rem; }
+section .no-logins   { background: var(--warn-bg); color: var(--warn-text); border: 4px solid var(--warn-edge); font-size: 1.25rem; }
+section .not-running { background: var(--bad-bg);  color: var(--bad-text);  border-color: var(--bad-edge); }
+section .stale       { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-edge); }
+section .in-progress { background: var(--info-bg); color: var(--info-text); border-color: var(--info-edge); }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.narrow { width: auto; min-width: 16rem; }
+th, td { padding: 0.35rem 0.75rem; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--rule); }
+th { border-bottom-width: 2px; white-space: normal; vertical-align: bottom; }
+tbody tr:nth-child(even) { background: var(--stripe); }
+.number { text-align: right; }
+</style>' . "\n";
+	}
+
+	function freshports_SystemStatusPackageImports($imports) {
+		# when each package repo was built, imported, and last looked at
+
+		$HTML = '<section><h2>' . _('The package imports') . "</h2>\n" . '<div class="scroll"><table><thead><tr>' .
+			'<th scope="col">ABI</th>' .
+			'<th scope="col">' . _('package set')                . '</th>' .
+			'<th scope="col">' . _('repo build date')            . '</th>' .
+			'<th scope="col">' . _('processed date')             . '</th>' .
+			'<th scope="col">' . _('last checked by FreshPorts') . '</th>' .
+			"</tr></thead>\n<tbody>\n";
+
+		foreach ($imports as $import) {
+			$HTML .= '<tr>';
+			foreach (array('abi_name', 'package_set', 'repo_date', 'processed_date', 'last_checked') as $column) {
+				# no dates: that repo has not been found
+				$HTML .= '<td>' . htmlspecialchars($import[$column] ?? '-') . '</td>';
+			}
+			$HTML .= "</tr>\n";
+		}
+
+		$HTML .= "</tbody></table></div>\n";
+		$HTML .= '<p class="note"><b>' . _('repo build date') . '</b> - ' . _('date repo was last built') . '<br>' .
+			'<b>' . _('processed date') . '</b> - ' . _('when this information was imported into FreshPorts') . "</p></section>\n";
+
+		return $HTML;
+	}
+
+	function freshports_SystemStatusLoginCounts($counts) {
+		$HTML = '<section><h2>' . _('Last login count') . "</h2>\n" . '<table class="narrow"><thead><tr>' .
+			'<th scope="col">' . _('Days') . '</th><th scope="col" class="number">' . _('Users') . "</th></tr></thead>\n<tbody>\n";
+
+		foreach ($counts as $count) {
+			$HTML .= '<tr><td>' . htmlspecialchars($count[0]) . '</td><td class="number">' . htmlspecialchars($count[1]) . "</td></tr>\n";
+		}
+
+		$HTML .= "</tbody></table>\n";
+		$HTML .= '<p class="note">' . _('The users column indicates the number of logged-in users who last accessed the system on that day.') . "</p></section>\n";
+
+		return $HTML;
+	}
+
 	function freshports_SystemStatusPage($dbh) {
 		# output the /--/status/ page.
 		# used by www/--/url-parser.php
@@ -13,31 +102,33 @@
 
 		$status = new SystemStatus($dbh);
 
-		echo "<!DOCTYPE html>\n<html>\n<head>\n";
+		echo "<!DOCTYPE html>\n" . '<html lang="' . freshports_i18n_html_lang() . '">' . "\n<head>\n";
+		echo '<title>FreshPorts -- ' . _('Status') . "</title>\n";
+		echo '<meta name="viewport" content="width=device-width, initial-scale=1">' . "\n";
 		echo '<meta http-equiv="refresh" content="180"> <!-- Refresh every 3 minutes -->' . "\n";
-		echo '<style>
-.maintenance { background: #c00; color: #fff; font-size: 1.5em; font-weight: bold; padding: 0.75em 1em; border: 4px solid #600; }
-.no-logins   { background: #e60; color: #fff; font-size: 1.25em; font-weight: bold; padding: 0.5em 1em; border: 4px solid #940; }
-.not-running { background: #fdd; color: #900; font-weight: bold; padding: 0.25em 0.5em; border-left: 6px solid #c00; }
-.stale       { background: #ffd; color: #840; font-weight: bold; padding: 0.25em 0.5em; border-left: 6px solid #e90; }
-.in-progress { background: #def; color: #036; font-weight: bold; padding: 0.25em 0.5em; border-left: 6px solid #36c; }
-</style>' . "\n";
-		echo "</head>\n<body>\n";
+		echo freshports_SystemStatusCSS();
+		echo "</head>\n<body>\n<main>\n";
+		echo '<h1>' . _('System status') . "</h1>\n<section>\n";
 
 		if ($status->InMaintenanceMode()) {
-			echo '<p class="maintenance">' . _('We are in maintenance mode.') . '</p>';
+			echo '<p class="maintenance">' . _('We are in maintenance mode.') . "</p>\n";
 		} else {
-			echo '<p>' . _('We are not in maintenance mode.') . '</p>';
+			echo '<p>' . _('We are not in maintenance mode.') . "</p>\n";
 		}
 
 		if ($status->LoginsAreAllowed()) {
-			echo '<p>' . _('Logins are enabled.') . '</p>';
+			echo '<p>' . _('Logins are enabled.') . "</p>\n";
 		} else {
-			echo '<p class="no-logins">' . _('Nobody is allowed to login right now.') . '</p>';
+			echo '<p class="no-logins">' . _('Nobody is allowed to login right now.') . "</p>\n";
 		}
 
+		echo "</section>\n<section>\n";
+
 		# highlight any service the backend reports as not running
-		echo preg_replace('/<p>(?=[^<]*is not running)/', '<p class="not-running">', file_get_contents($status_file));
+		$backend = preg_replace('/<p>(?=[^<]*is not running)/', '<p class="not-running">', file_get_contents($status_file));
+
+		# put the value of each plain "name: value" line on the right
+		echo preg_replace('/<p>([^<:]+:)\s*([^<\s][^<]*?)\s*<\/p>/', '<p class="item"><span>$1</span> <b>$2</b></p>', $backend);
 
 		$vuxml_to_process = $status->VuXMLToProcess();
 		if (isset($vuxml_to_process)) {
@@ -51,13 +142,24 @@
 		exec("/usr/sbin/service fp_listen status", $fp_listen_output, $fp_listen_result);
 		echo '<p' . ($fp_listen_result == 0 ? '' : ' class="not-running"') . '>' . htmlspecialchars(implode(' ', $fp_listen_output)) . '</p>' . "\n";
 
-		echo '<hr>';
+		echo '<p class="note">' . _('The processed queue is cleared out daily.') . "</p>\n";
 
 		$status_age = time() - filemtime($status_file);
-		echo '<p' . ($status_age > 4 * 60 ? ' class="stale"' : '') . '>' . sprintf(_('This status was last updated at %s'), gmdate('Y-m-d H:i:sO', filemtime($status_file))) . '</p>';
-		echo '<p>' . _('It should never be more than 4 minutes old.') . '</p>';
-		echo '<p>' . _('This page automatically reloads every 3 minutes.') . '</p>';
-		echo '<p>' . _('The contents are generated every 3 minutes by the backend server.') . '</p>';
+		echo '<p class="' . ($status_age > 4 * 60 ? 'stale' : 'note') . '">' . sprintf(_('This status was last updated at %s'), gmdate('Y-m-d H:i:sO', filemtime($status_file))) . "</p>\n";
+		echo '<p class="note">' . _('It should never be more than 4 minutes old.') . ' ' .
+			_('This page automatically reloads every 3 minutes.') . ' ' .
+			_('The contents are generated every 3 minutes by the backend server.') . "</p>\n";
+		echo "</section>\n";
 
-		echo "</body>\n</html>\n";
+		$imports = $status->PackageImports();
+		if ($imports) {
+			echo freshports_SystemStatusPackageImports($imports);
+		}
+
+		$counts = $status->LoginCounts(10);
+		if ($counts) {
+			echo freshports_SystemStatusLoginCounts($counts);
+		}
+
+		echo "</main>\n</body>\n</html>\n";
 	}

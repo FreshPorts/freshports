@@ -1,6 +1,5 @@
 .ideas
 configuration/config.sh
-configuration/status-config.php
 configuration/vhosts.conf.nginx
 dynamic
 locale/*/LC_MESSAGES/*.mo

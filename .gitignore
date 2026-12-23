@@ -1,5 +1,6 @@
 .ideas
 configuration/config.sh
+configuration/freshports.net.conf
 configuration/vhosts.conf.nginx
 dynamic
 locale/*/LC_MESSAGES/*.mo

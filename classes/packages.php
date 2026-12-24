@@ -23,6 +23,15 @@ class Packages {
 
 	function GetCategoryPortFromPackageName($package) {
 		$this->package = $package;
+
+		# PostgreSQL rejects a parameter which is not valid UTF-8 when the
+		# connection uses UTF8, as it does on production. No package has such a
+		# name, so answer "0", which is what the database returns for not found.
+		if (!mb_check_encoding($package, 'UTF-8')) {
+			$this->CategoryPort = '0';
+			return $this->CategoryPort;
+		}
+
 		$sql = 'select GetCategoryPortFromPackageName($1) as categoryport';
 #		echo "<pre>sql = '$sql'</pre><br>";
 

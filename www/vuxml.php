@@ -225,7 +225,10 @@ SELECT V.vid,
 
 	   	if (IsSet($_REQUEST['package'])) {
 			$sql .= "\n   AND lower(VN.name) = $1";
-			$params = array(strtolower($_REQUEST['package']));
+			# PostgreSQL rejects a parameter which is not valid UTF-8 when the
+			# connection uses UTF8, as it does on production. mb_scrub() replaces
+			# the bad bytes with ?, so the name matches nothing.
+			$params = array(strtolower(mb_scrub($_REQUEST['package'], 'UTF-8')));
 	   	}
 
 	   	$sql .= "\nORDER BY lower(VN.name), V.vid\n";
@@ -277,6 +280,8 @@ SELECT V.vid,
 
 				echo '<p>' . sprintf(_('Number of packages: %d'), $NumPackages) . "<br>\n";
 				echo '<p>' . sprintf(_('Number of vulns: %d'), count($VIDs)) . "<br>\n";
+			} else {
+				echo freshports_QueryFailed($db);
 			}
 			$HTML = ob_get_clean();
 

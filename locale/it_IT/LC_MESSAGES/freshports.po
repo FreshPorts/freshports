@@ -821,6 +821,8 @@ msgid ""
 "Nothing changed: a confirmation was mailed less than an hour ago, for your "
 "account or for that login.  Please try again in an hour."
 msgstr ""
+"Nessuna modifica: meno di un'ora fa è stata inviata un'email di conferma per "
+"il tuo account o per quell'accesso. Riprova tra un'ora."
 
 #: include/committer-notify.php:142
 #, php-format
@@ -6635,9 +6637,8 @@ msgid "FreshPorts Conflict Matches"
 msgstr "Corrispondenze dei conflitti di FreshPorts"
 
 #: www/ports-conflicts.php:79
-#, fuzzy
 msgid "This list was last updated at:"
-msgstr "L'ultimo aggiornamento di questo stato è avvenuto alle %s"
+msgstr "Questa lista è stata aggiornata l'ultima volta il:"
 
 #: www/ports-conflicts.php:81
 msgid ""

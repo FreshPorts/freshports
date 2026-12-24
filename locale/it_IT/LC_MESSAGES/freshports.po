@@ -822,7 +822,7 @@ msgid ""
 "account or for that login.  Please try again in an hour."
 msgstr ""
 "Nessuna modifica: meno di un'ora fa è stata inviata un'email di conferma per "
-"il tuo account o per quell'accesso. Riprova tra un'ora."
+"il tuo account o per quel nome utente. Riprova tra un'ora."
 
 #: include/committer-notify.php:142
 #, php-format

@@ -54,7 +54,7 @@ class PortsByPkgMessage extends Port {
 		
 		# The conditions are those of FetchPorts(), so the total agrees with what is shown.
 		$sql = $this::WITH_CLAUSE . 'select count(*) as count from short_list, ports P, element E, element_pathname EP WHERE P.id = short_list.port_id
-   AND P.element_id = EP.element_id and EP.pathname like \'/ports/head/%\' and P.element_id = E.id
+   AND P.element_id = EP.element_id and EP.pathname like \'' . pg_escape_string($this->dbh, $this->GetBranchPath($Branch)) . '/%\' and P.element_id = E.id
    AND EXISTS (SELECT 1
                  FROM commit_log_branches CLB
                  JOIN system_branch       SB ON SB.id = CLB.branch_id
@@ -113,7 +113,7 @@ class PortsByPkgMessage extends Port {
 			
 		$sqlWhere =  "
  WHERE P.id = short_list.port_id
-   AND P.element_id = EP.element_id and EP.pathname like '/ports/head/%'
+   AND P.element_id = EP.element_id and EP.pathname like '" . pg_escape_string($this->dbh, $this->GetBranchPath($Branch)) . "/%'
    AND P.category_id  = C.id
    AND P.element_id   = E.id ";
 

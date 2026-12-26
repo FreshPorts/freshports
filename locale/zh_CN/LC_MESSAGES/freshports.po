@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: freshports\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-26 15:35+0000\n"
+"POT-Creation-Date: 2026-12-26 18:10+0000\n"
 "PO-Revision-Date: 2026-11-19 22:47+0800\n"
 "Last-Translator: ykla <yklaxds@gmail.com>\n"
 "Language-Team: ykla <yklaxds@gmail.com>\n"
@@ -15,13 +15,13 @@ msgstr ""
 "X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: .\n"
 
-#: classes/display_commit.php:231 classes/port-display.php:1269
+#: classes/display_commit.php:247 classes/port-display.php:1269
 #: include/freshports.php:2208
 msgid "Author:"
 msgstr "作者："
 
-#: classes/display_commit.php:467 classes/files-display.php:40
-#: www/commit.php:292
+#: classes/display_commit.php:483 classes/files-display.php:40
+#: www/commit.php:349
 msgid "Sorry, nothing found in the database...."
 msgstr "抱歉，在数据库中找不到任何内容……"
 
@@ -933,8 +933,8 @@ msgstr "升序"
 msgid "Descending Order"
 msgstr "降序"
 
-#: include/freshports.php:673 www/package.php:53 www/search.php:1151
-#: www/search.php:1303
+#: include/freshports.php:673 www/package.php:53 www/search.php:1158
+#: www/search.php:1310
 msgid "Search"
 msgstr "搜索"
 
@@ -1245,13 +1245,15 @@ msgstr ""
 "<b>注意</b>：此从属 Port 可能已不再受下方所示问题的影响，因为<a href=\"%s\">"
 "主 Port</a> 已更新。"
 
-#: include/freshports.php:2034 include/freshports.php:2035
-#: www/sanity_test_failures.php:175 www/sanity_test_failures.php:176
+#: include/freshports.php:2034 include/freshports.php:2035 www/commit.php:332
+#: www/commit.php:333 www/sanity_test_failures.php:175
+#: www/sanity_test_failures.php:176
 msgid "First Page"
 msgstr "首页"
 
-#: include/freshports.php:2036 include/freshports.php:2037
-#: www/sanity_test_failures.php:177 www/sanity_test_failures.php:178
+#: include/freshports.php:2036 include/freshports.php:2037 www/commit.php:334
+#: www/commit.php:335 www/sanity_test_failures.php:177
+#: www/sanity_test_failures.php:178
 msgid "Last Page"
 msgstr "末页"
 
@@ -1262,7 +1264,8 @@ msgid "Number of commits found: %d"
 msgstr "找到的提交数：%d"
 
 #: include/freshports.php:2070 rewrite/missing-non-port.php:168
-#: www/sanity_test_failures.php:189 www/search.php:1425 www/search.php:1442
+#: www/commit.php:339 www/sanity_test_failures.php:189 www/search.php:1432
+#: www/search.php:1449
 #, php-format
 msgid "(showing only %d on this page)"
 msgstr "（本页仅显示 %d 条）"
@@ -1889,7 +1892,7 @@ msgstr ""
 "请务必更新垃圾邮件过滤器，以放行这类邮件。如果您的垃圾邮件工具要求先发送确"
 "认，那您就需要调整设置，因为 FreshPorts 发送的邮件不会附带任何确认。"
 
-#: include/system-status-page.php:66
+#: include/system-status-page.php:66 include/system-status-page.php:129
 msgid "package set"
 msgstr "软件包集"
 
@@ -1909,75 +1912,109 @@ msgstr "仓库上次构建日期"
 msgid "when this information was imported into FreshPorts"
 msgstr "此信息导入 FreshPorts 的时间"
 
-#: include/system-status-page.php:118
+#: include/system-status-page.php:121
+#, fuzzy
+msgid "builds"
+msgstr "构建"
+
+#: include/system-status-page.php:122
+msgid "average days between builds"
+msgstr ""
+
+#: include/system-status-page.php:123
+#, fuzzy
+msgid "packages added"
+msgstr "软件包集"
+
+#: include/system-status-page.php:124
+#, fuzzy
+msgid "packages updated"
+msgstr "最后更新"
+
+#: include/system-status-page.php:125
+#, fuzzy
+msgid "packages removed"
+msgstr "软件包集"
+
+#: include/system-status-page.php:128
+msgid "Package builds in the past year"
+msgstr ""
+
+#: include/system-status-page.php:145
+msgid ""
+"Packages added, updated, and removed are for a typical build: half of the "
+"builds changed more, and half changed fewer."
+msgstr ""
+
+#: include/system-status-page.php:151
 msgid "Last login count"
 msgstr "最近登录统计"
 
-#: include/system-status-page.php:119
+#: include/system-status-page.php:152
 msgid "Days"
 msgstr "天数"
 
-#: include/system-status-page.php:119
+#: include/system-status-page.php:152
 msgid "Users"
 msgstr "用户数"
 
-#: include/system-status-page.php:126
+#: include/system-status-page.php:159
 msgid ""
 "The users column indicates the number of logged-in users who last accessed "
 "the system on that day."
 msgstr "“用户”列表示当天最后一次访问系统的登录用户数量。"
 
-#: include/system-status-page.php:141 www/totp-setup.php:233
+#: include/system-status-page.php:174 www/totp-setup.php:233
 msgid "Status"
 msgstr "状态"
 
-#: include/system-status-page.php:146
+#: include/system-status-page.php:179
 msgid "System status"
 msgstr "系统状态"
 
-#: include/system-status-page.php:149
+#: include/system-status-page.php:182
 msgid "We are in maintenance mode."
 msgstr "我们正处于维护模式。"
 
-#: include/system-status-page.php:151
+#: include/system-status-page.php:184
 msgid "We are not in maintenance mode."
 msgstr "我们未处于维护模式。"
 
-#: include/system-status-page.php:155
+#: include/system-status-page.php:188
 msgid "Logins are enabled."
 msgstr "登录功能已启用。"
 
-#: include/system-status-page.php:157
+#: include/system-status-page.php:190
 msgid "Nobody is allowed to login right now."
 msgstr "目前任何人都无法登录。"
 
-#: include/system-status-page.php:170
+#: include/system-status-page.php:203
 #, php-format
 msgid "vuxml entries selected for processing: %d"
 msgstr "待处理的 vuxml 条目：已选 %d 个"
 
-#: include/system-status-page.php:172
+#: include/system-status-page.php:205
 msgid "(this drops to 0 only when the run commits)"
 msgstr "（仅在本次运行提交后，此值才会降为 0）"
 
-#: include/system-status-page.php:180
+#: include/system-status-page.php:213
 msgid "The processed queue is cleared out daily."
 msgstr "已处理队列每天都会清空。"
 
-#: include/system-status-page.php:183
+#: include/system-status-page.php:216
 #, php-format
 msgid "This status was last updated at %s"
 msgstr "此状态最后更新于 %s"
 
-#: include/system-status-page.php:184
+#: include/system-status-page.php:217
 msgid "It should never be more than 4 minutes old."
 msgstr "状态滞后时间不应超过 4 分钟。"
 
-#: include/system-status-page.php:185
+#: include/system-status-page.php:218
 msgid "This page automatically reloads every 3 minutes."
 msgstr "本页面每 3 分钟自动重新加载。"
 
-#: include/system-status-page.php:186
+#: include/system-status-page.php:219
 msgid "The contents are generated every 3 minutes by the backend server."
 msgstr "内容由后端服务器每 3 分钟生成一次。"
 
@@ -2035,7 +2072,7 @@ msgstr "添加日期"
 msgid "Last updated"
 msgstr "最后更新"
 
-#: rewrite/missing-category.php:64 www/search.php:1291
+#: rewrite/missing-category.php:64 www/search.php:1298
 msgid "Sort by:"
 msgstr "排序方式："
 
@@ -2686,7 +2723,7 @@ msgid ""
 msgstr ""
 "点击列标题即可对相应列排序，例如点击 <strong>分类</strong> 即按分类排序。"
 
-#: www/categories.php:117 www/categories.php:119 www/search.php:1293
+#: www/categories.php:117 www/categories.php:119 www/search.php:1300
 msgid "Category"
 msgstr "分类"
 
@@ -2699,7 +2736,7 @@ msgstr "数量"
 msgid "Description"
 msgstr "描述"
 
-#: www/categories.php:141 www/categories.php:143 www/search.php:1294
+#: www/categories.php:141 www/categories.php:143 www/search.php:1301
 msgid "Last Update"
 msgstr "最后更新"
 
@@ -2830,7 +2867,7 @@ msgstr "最早的 Ports Makefile"
 msgid "Category maintenance"
 msgstr "分类维护"
 
-#: www/category-maintenance.php:22 www/commit.php:314
+#: www/category-maintenance.php:22 www/commit.php:371
 #, php-format
 msgid "I don't know that category: %s"
 msgstr "我不知道那个分类：%s"
@@ -2887,50 +2924,50 @@ msgid ""
 "Well, I'm sorry to advise you that this page is intentionally left blank."
 msgstr "呃，很遗憾地告诉您，本页面特意留白。"
 
-#: www/commit.php:176
+#: www/commit.php:178
 #, php-format
 msgid "Commit found by commit id on branch %s"
 msgstr "在分支 %s 上按提交 ID 找到的提交"
 
-#: www/commit.php:178
+#: www/commit.php:180
 msgid "Commit found by commit id"
 msgstr "按提交 ID 找到的提交"
 
-#: www/commit.php:215
+#: www/commit.php:217
 msgid "We have multiple emails for that revision:"
 msgstr "该修订版对应多封邮件："
 
-#: www/commit.php:290
+#: www/commit.php:303
 #, php-format
 msgid "Number of items [ports &amp; non-ports] in this commit: %d"
 msgstr "本次提交中的条目数（Port 与非 Port）：%d"
 
-#: www/commit.php:303
+#: www/commit.php:360
 msgid "show all files"
 msgstr "显示全部文件"
 
-#: www/commit.php:305
+#: www/commit.php:362
 msgid "hide all files"
 msgstr "隐藏全部文件"
 
-#: www/commit.php:325
+#: www/commit.php:382
 msgid "I don't know that port."
 msgstr "我不知道那个 Port。"
 
-#: www/commit.php:329
+#: www/commit.php:386
 msgid "That is not a port."
 msgstr "那不是 Port。"
 
-#: www/commit.php:334
+#: www/commit.php:391
 #, php-format
 msgid "Showing files for just one port: %s"
 msgstr "仅显示单个 Port 的文件：%s"
 
-#: www/commit.php:386
+#: www/commit.php:443
 msgid "Database connection could not be established!"
 msgstr "无法建立数据库连接！"
 
-#: www/commit.php:389
+#: www/commit.php:446
 msgid "nothing supplied, nothing found!"
 msgstr "没提供任何内容，也就什么都找不到！"
 
@@ -3220,7 +3257,7 @@ msgstr "该日期没有找到提交"
 msgid "Latest commits"
 msgstr "最新提交"
 
-#: www/date.php:211 www/date.php:237 www/search.php:1423
+#: www/date.php:211 www/date.php:237 www/search.php:1430
 #, php-format
 msgid "Number of commits: %d"
 msgstr "提交数：%d"
@@ -4376,11 +4413,11 @@ msgstr "字段"
 msgid "Origin"
 msgstr "来源"
 
-#: www/faq.php:574 www/search.php:1237
+#: www/faq.php:574 www/search.php:1244
 msgid "Port Name"
 msgstr "Port 名称"
 
-#: www/faq.php:575 www/search.php:1234
+#: www/faq.php:575 www/search.php:1241
 msgid "Package Name"
 msgstr "软件包名称"
 
@@ -4388,31 +4425,31 @@ msgstr "软件包名称"
 msgid "Latest Link"
 msgstr "最新链接"
 
-#: www/faq.php:577 www/ports-conflicts.php:128 www/search.php:1230
+#: www/faq.php:577 www/ports-conflicts.php:128 www/search.php:1237
 msgid "Maintainer"
 msgstr "维护者"
 
-#: www/faq.php:578 www/search.php:1238
+#: www/faq.php:578 www/search.php:1245
 msgid "Short Description"
 msgstr "简短描述"
 
-#: www/faq.php:579 www/search.php:1229
+#: www/faq.php:579 www/search.php:1236
 msgid "Long Description"
 msgstr "详细描述"
 
-#: www/faq.php:580 www/search.php:1223
+#: www/faq.php:580 www/search.php:1230
 msgid "Depends Build"
 msgstr "构建依赖"
 
-#: www/faq.php:581 www/search.php:1224
+#: www/faq.php:581 www/search.php:1231
 msgid "Depends Lib"
 msgstr "库依赖"
 
-#: www/faq.php:582 www/search.php:1225
+#: www/faq.php:582 www/search.php:1232
 msgid "Depends Run"
 msgstr "运行依赖"
 
-#: www/faq.php:583 www/search.php:1233
+#: www/faq.php:583 www/search.php:1240
 msgid "Message ID"
 msgstr "消息 ID"
 
@@ -5320,7 +5357,7 @@ msgid ""
 msgstr ""
 "这样算下来总共有 %1$s 个页面。据我上次统计，约占 %3$s 全部网页的 %2$s%%"
 
-#: www/how-big-is-it.php:372 www/search.php:1353
+#: www/how-big-is-it.php:372 www/search.php:1360
 msgid "Notes"
 msgstr "备注"
 
@@ -6401,7 +6438,7 @@ msgid ""
 "Please adjust the parameters and try again."
 msgstr "如果“输出格式”为“依赖”，则必须按“Port 名称”搜索。请调整参数后重试。"
 
-#: www/search.php:403
+#: www/search.php:410
 msgid ""
 "<b>NOTE</b>: Instead of using 'sounds like' as instructed, the system used "
 "'containing'.  See the notes above for why this is done."
@@ -6409,166 +6446,166 @@ msgstr ""
 "<b>注意</b>：系统没有按指示使用“发音相似”，而是使用了“包含”。这样做的原因请参"
 "见上方的说明。"
 
-#: www/search.php:723
+#: www/search.php:730
 msgid "Sorry, but you messed something up in your manually created query"
 msgstr "抱歉，您手动创建的查询中有地方弄错了"
 
-#: www/search.php:1006 www/search.php:1071
+#: www/search.php:1013 www/search.php:1078
 msgid "something went terribly wrong.  Sorry."
 msgstr "出了非常严重的问题。抱歉。"
 
-#: www/search.php:1107
+#: www/search.php:1114
 msgid ""
 "Please let postmaster@freshports.org know that the search log could not be "
 "opened.  This does not affect the search results."
 msgstr ""
 "请告知 postmaster@freshports.org：搜索日志无法打开。这不会影响搜索结果。"
 
-#: www/search.php:1168 www/search.php:1399
+#: www/search.php:1175 www/search.php:1406
 msgid "No results found"
 msgstr "未找到结果"
 
-#: www/search.php:1181
+#: www/search.php:1188
 msgid "Search FreshPorts using Google"
 msgstr "使用 Google 搜索 FreshPorts"
 
-#: www/search.php:1210
+#: www/search.php:1217
 msgid "The FreshPorts Search"
 msgstr "FreshPorts 搜索"
 
-#: www/search.php:1217
+#: www/search.php:1224
 msgid "Author Email"
 msgstr "作者邮箱"
 
-#: www/search.php:1218
+#: www/search.php:1225
 msgid "Author Name"
 msgstr "作者姓名"
 
-#: www/search.php:1219
+#: www/search.php:1226
 msgid "Commit Message"
 msgstr "提交消息"
 
-#: www/search.php:1220
+#: www/search.php:1227
 msgid "Committer ID (email without @FreeBSD.org)"
 msgstr "提交者 ID（不含 @FreeBSD.org 的邮箱）"
 
-#: www/search.php:1221
+#: www/search.php:1228
 msgid "Committer Email"
 msgstr "提交者邮箱"
 
-#: www/search.php:1222
+#: www/search.php:1229
 msgid "Committer Name"
 msgstr "提交者姓名"
 
-#: www/search.php:1226
+#: www/search.php:1233
 msgid "Depends Build/Lib/Run"
 msgstr "构建/库/运行依赖"
 
-#: www/search.php:1231
+#: www/search.php:1238
 msgid "Makefile (ports only)"
 msgstr "Makefile（仅限 Port）"
 
-#: www/search.php:1239
+#: www/search.php:1246
 msgid "Under a pathname"
 msgstr "在指定路径下"
 
-#: www/search.php:1244
+#: www/search.php:1251
 msgid "equal to"
 msgstr "等于"
 
-#: www/search.php:1245
+#: www/search.php:1252
 msgid "starting with"
 msgstr "以…开头"
 
-#: www/search.php:1246
+#: www/search.php:1253
 msgid "containing"
 msgstr "包含"
 
-#: www/search.php:1247
+#: www/search.php:1254
 msgid "ending with"
 msgstr "以…结尾"
 
-#: www/search.php:1248
+#: www/search.php:1255
 msgid "sounds like"
 msgstr "发音相似"
 
-#: www/search.php:1256
+#: www/search.php:1263
 msgid "results"
 msgstr "条结果"
 
-#: www/search.php:1267
+#: www/search.php:1274
 msgid "Search only this category:"
 msgstr "仅在此分类中搜索："
 
-#: www/search.php:1276
+#: www/search.php:1283
 msgid ""
 "The list of categories is not available - the cache file does not exist - "
 "This should never happen."
 msgstr "分类列表不可用——缓存文件不存在——这种情况本不应发生。"
 
-#: www/search.php:1285
+#: www/search.php:1292
 msgid "Include deleted ports"
 msgstr "包含已删除 Port"
 
-#: www/search.php:1288
+#: www/search.php:1295
 msgid "Case sensitive search"
 msgstr "区分大小写搜索"
 
-#: www/search.php:1292
+#: www/search.php:1299
 msgid "Port"
 msgstr "Port"
 
-#: www/search.php:1298
+#: www/search.php:1305
 msgid "ascending"
 msgstr "升序"
 
-#: www/search.php:1299
+#: www/search.php:1306
 msgid "descending"
 msgstr "降序"
 
-#: www/search.php:1307
+#: www/search.php:1314
 msgid "Include /src tree"
 msgstr "包含 /src 目录树"
 
-#: www/search.php:1311
+#: www/search.php:1318
 msgid "<b>Output format</b>:"
 msgstr "<b>输出格式</b>："
 
-#: www/search.php:1313
+#: www/search.php:1320
 msgid "Plain Text"
 msgstr "纯文本"
 
-#: www/search.php:1314
+#: www/search.php:1321
 msgid "Depends (only works with <b>Port Name</b>)"
 msgstr "依赖（仅支持<b>Port 名称</b>）"
 
-#: www/search.php:1317
+#: www/search.php:1324
 msgid "Maximum Effort"
 msgstr "尽力搜索"
 
-#: www/search.php:1320
+#: www/search.php:1327
 msgid "Minimal output"
 msgstr "精简输出"
 
-#: www/search.php:1325
+#: www/search.php:1332
 msgid "<b>Branch</b>:"
 msgstr "<b>分支</b>："
 
-#: www/search.php:1355
+#: www/search.php:1362
 msgid "Options which do not apply to the chosen field are greyed out."
 msgstr ""
 
-#: www/search.php:1356
+#: www/search.php:1363
 msgid ""
 "Case sensitivity is ignored for \"sounds like\" and output is ordered by the "
 "soundex."
 msgstr "“发音相似”（sounds like）搜索不区分大小写，结果按 soundex 排序。"
 
-#: www/search.php:1357
+#: www/search.php:1364
 msgid "When searching on 'Message ID', the type of match is ignored."
 msgstr "按“消息 ID”（Message ID）搜索时，匹配类型会被忽略。"
 
-#: www/search.php:1358
+#: www/search.php:1365
 #, fuzzy
 msgid ""
 "When searching by 'Under a pathname', your path must start with something "
@@ -6579,7 +6616,7 @@ msgstr ""
 "src/ 之类的前缀开头，该位置之下的所有提交都会被返回。此时所选的匹配类型将被忽"
 "略，默认按“以…开头”（Starts with）处理。"
 
-#: www/search.php:1359
+#: www/search.php:1366
 #, fuzzy
 msgid ""
 "Searching for 'sounds like' is only valid for Author Email, Author Name, "
@@ -6590,19 +6627,19 @@ msgstr ""
 "名、维护者、软件包名称和 Port 名称——不过我不确定相关索引是否正常，有问题请去"
 "问 Dan。"
 
-#: www/search.php:1367
+#: www/search.php:1374
 msgid "Special searches:"
 msgstr "特殊搜索："
 
-#: www/search.php:1378
+#: www/search.php:1385
 msgid "Ports I Maintain"
 msgstr "我维护的 Port"
 
-#: www/search.php:1403
+#: www/search.php:1410
 msgid "See the suggestions at the top of this page."
 msgstr "请参阅本页上方的建议。"
 
-#: www/search.php:1440
+#: www/search.php:1447
 #, php-format
 msgid "Number of ports: %d"
 msgstr "Port 数量：%d"

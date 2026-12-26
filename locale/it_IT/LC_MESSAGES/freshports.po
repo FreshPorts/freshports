@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-26 15:35+0000\n"
+"POT-Creation-Date: 2026-12-26 18:10+0000\n"
 "PO-Revision-Date: 2026-12-22 01:21+0100\n"
 "Last-Translator: Max <maxnix.bsd@gmail.com>\n"
 "Language-Team: Italian <tp@lists.linux.it>\n"
@@ -19,13 +19,13 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.9\n"
 
-#: classes/display_commit.php:231 classes/port-display.php:1269
+#: classes/display_commit.php:247 classes/port-display.php:1269
 #: include/freshports.php:2208
 msgid "Author:"
 msgstr "Autore:"
 
-#: classes/display_commit.php:467 classes/files-display.php:40
-#: www/commit.php:292
+#: classes/display_commit.php:483 classes/files-display.php:40
+#: www/commit.php:349
 msgid "Sorry, nothing found in the database...."
 msgstr "Spiacente, nel database non è stato trovato niente...."
 
@@ -991,8 +991,8 @@ msgstr "Ordine ascendente"
 msgid "Descending Order"
 msgstr "Ordine discendente"
 
-#: include/freshports.php:673 www/package.php:53 www/search.php:1151
-#: www/search.php:1303
+#: include/freshports.php:673 www/package.php:53 www/search.php:1158
+#: www/search.php:1310
 msgid "Search"
 msgstr "Ricerca"
 
@@ -1319,13 +1319,15 @@ msgstr ""
 "problemi indicati di seguito perché il <a href=\"%s\">port principale</a> è "
 "stato aggiornato."
 
-#: include/freshports.php:2034 include/freshports.php:2035
-#: www/sanity_test_failures.php:175 www/sanity_test_failures.php:176
+#: include/freshports.php:2034 include/freshports.php:2035 www/commit.php:332
+#: www/commit.php:333 www/sanity_test_failures.php:175
+#: www/sanity_test_failures.php:176
 msgid "First Page"
 msgstr "Prima pagina"
 
-#: include/freshports.php:2036 include/freshports.php:2037
-#: www/sanity_test_failures.php:177 www/sanity_test_failures.php:178
+#: include/freshports.php:2036 include/freshports.php:2037 www/commit.php:334
+#: www/commit.php:335 www/sanity_test_failures.php:177
+#: www/sanity_test_failures.php:178
 msgid "Last Page"
 msgstr "Ultima pagina"
 
@@ -1336,7 +1338,8 @@ msgid "Number of commits found: %d"
 msgstr "Numero di commit trovati: %d"
 
 #: include/freshports.php:2070 rewrite/missing-non-port.php:168
-#: www/sanity_test_failures.php:189 www/search.php:1425 www/search.php:1442
+#: www/commit.php:339 www/sanity_test_failures.php:189 www/search.php:1432
+#: www/search.php:1449
 #, php-format
 msgid "(showing only %d on this page)"
 msgstr "(ne vengono mostrati solo %d in questa pagina)"
@@ -1989,7 +1992,7 @@ msgstr ""
 "conferma, dovrai modificare le impostazioni, perché per i messaggi di "
 "FreshPorts non verrà inviata alcuna conferma."
 
-#: include/system-status-page.php:66
+#: include/system-status-page.php:66 include/system-status-page.php:129
 msgid "package set"
 msgstr "gruppo dei pacchetti"
 
@@ -2009,19 +2012,53 @@ msgstr "ultima data di compilazione del repo"
 msgid "when this information was imported into FreshPorts"
 msgstr "quando questa informazione è stata acquisita da FreshPorts"
 
-#: include/system-status-page.php:118
+#: include/system-status-page.php:121
+#, fuzzy
+msgid "builds"
+msgstr "Compilazione"
+
+#: include/system-status-page.php:122
+msgid "average days between builds"
+msgstr ""
+
+#: include/system-status-page.php:123
+#, fuzzy
+msgid "packages added"
+msgstr "gruppo dei pacchetti"
+
+#: include/system-status-page.php:124
+#, fuzzy
+msgid "packages updated"
+msgstr "Ultimo aggiornamento"
+
+#: include/system-status-page.php:125
+#, fuzzy
+msgid "packages removed"
+msgstr "gruppo dei pacchetti"
+
+#: include/system-status-page.php:128
+msgid "Package builds in the past year"
+msgstr ""
+
+#: include/system-status-page.php:145
+msgid ""
+"Packages added, updated, and removed are for a typical build: half of the "
+"builds changed more, and half changed fewer."
+msgstr ""
+
+#: include/system-status-page.php:151
 msgid "Last login count"
 msgstr "Conteggio degli ultimi accessi"
 
-#: include/system-status-page.php:119
+#: include/system-status-page.php:152
 msgid "Days"
 msgstr "Giorni"
 
-#: include/system-status-page.php:119
+#: include/system-status-page.php:152
 msgid "Users"
 msgstr "Utenti"
 
-#: include/system-status-page.php:126
+#: include/system-status-page.php:159
 msgid ""
 "The users column indicates the number of logged-in users who last accessed "
 "the system on that day."
@@ -2029,57 +2066,57 @@ msgstr ""
 "La colonna degli utenti indica il numero di utenti autenticati e che hanno "
 "usato il sistema per l'ultima volta in quel giorno."
 
-#: include/system-status-page.php:141 www/totp-setup.php:233
+#: include/system-status-page.php:174 www/totp-setup.php:233
 msgid "Status"
 msgstr "Stato"
 
-#: include/system-status-page.php:146
+#: include/system-status-page.php:179
 msgid "System status"
 msgstr "Stato del sistema"
 
-#: include/system-status-page.php:149
+#: include/system-status-page.php:182
 msgid "We are in maintenance mode."
 msgstr "Siamo in manutenzione."
 
-#: include/system-status-page.php:151
+#: include/system-status-page.php:184
 msgid "We are not in maintenance mode."
 msgstr "Non siamo in manutenzione."
 
-#: include/system-status-page.php:155
+#: include/system-status-page.php:188
 msgid "Logins are enabled."
 msgstr "Gli accessi sono abilitati."
 
-#: include/system-status-page.php:157
+#: include/system-status-page.php:190
 msgid "Nobody is allowed to login right now."
 msgstr "Al momento l'accesso non è permesso a nessuno."
 
-#: include/system-status-page.php:170
+#: include/system-status-page.php:203
 #, php-format
 msgid "vuxml entries selected for processing: %d"
 msgstr "voci vuxml selezionate per l'elaborazione: %d"
 
-#: include/system-status-page.php:172
+#: include/system-status-page.php:205
 msgid "(this drops to 0 only when the run commits)"
 msgstr "(questo valore scende a 0 solo quando l'esecuzione viene confermata.)"
 
-#: include/system-status-page.php:180
+#: include/system-status-page.php:213
 msgid "The processed queue is cleared out daily."
 msgstr "La coda di elaborazione viene svuotata ogni giorno."
 
-#: include/system-status-page.php:183
+#: include/system-status-page.php:216
 #, php-format
 msgid "This status was last updated at %s"
 msgstr "L'ultimo aggiornamento di questo stato è avvenuto alle %s"
 
-#: include/system-status-page.php:184
+#: include/system-status-page.php:217
 msgid "It should never be more than 4 minutes old."
 msgstr "Non dovrebbe mai essere più vecchio di 4 minuti."
 
-#: include/system-status-page.php:185
+#: include/system-status-page.php:218
 msgid "This page automatically reloads every 3 minutes."
 msgstr "Questa pagina si aggiorna automaticamente ogni 3 minuti."
 
-#: include/system-status-page.php:186
+#: include/system-status-page.php:219
 msgid "The contents are generated every 3 minutes by the backend server."
 msgstr "I contenuti vengono generati ogni 3 minuti dal server backend."
 
@@ -2142,7 +2179,7 @@ msgstr "Data di aggiunta"
 msgid "Last updated"
 msgstr "Ultimo aggiornamento"
 
-#: rewrite/missing-category.php:64 www/search.php:1291
+#: rewrite/missing-category.php:64 www/search.php:1298
 msgid "Sort by:"
 msgstr "Ordina per:"
 
@@ -2844,7 +2881,7 @@ msgstr ""
 "Puoi ordinare ogni colonna cliccando sull'intestazione; es. clicca su "
 "<strong>Categoria</strong> per ordinare per categoria."
 
-#: www/categories.php:117 www/categories.php:119 www/search.php:1293
+#: www/categories.php:117 www/categories.php:119 www/search.php:1300
 msgid "Category"
 msgstr "Categoria"
 
@@ -2857,7 +2894,7 @@ msgstr "Conteggio"
 msgid "Description"
 msgstr "Descrizione"
 
-#: www/categories.php:141 www/categories.php:143 www/search.php:1294
+#: www/categories.php:141 www/categories.php:143 www/search.php:1301
 msgid "Last Update"
 msgstr "Ultimo aggiornamento"
 
@@ -3002,7 +3039,7 @@ msgstr "il primo Makefile dei port"
 msgid "Category maintenance"
 msgstr "Manutenzione della categoria"
 
-#: www/category-maintenance.php:22 www/commit.php:314
+#: www/category-maintenance.php:22 www/commit.php:371
 #, php-format
 msgid "I don't know that category: %s"
 msgstr "Non conosco la categoria: %s"
@@ -3065,50 +3102,50 @@ msgstr ""
 "Mi dispiace informarti che questa pagina è stata lasciata intenzionalmente "
 "vuota."
 
-#: www/commit.php:176
+#: www/commit.php:178
 #, php-format
 msgid "Commit found by commit id on branch %s"
 msgstr "Commit trovati in base al commit id sul branch %s"
 
-#: www/commit.php:178
+#: www/commit.php:180
 msgid "Commit found by commit id"
 msgstr "Commit trovati in base al commit id"
 
-#: www/commit.php:215
+#: www/commit.php:217
 msgid "We have multiple emails for that revision:"
 msgstr "Abbiamo più email per quella revisione:"
 
-#: www/commit.php:290
+#: www/commit.php:303
 #, php-format
 msgid "Number of items [ports &amp; non-ports] in this commit: %d"
 msgstr "Numero di oggetti [port &amp; non-port] in questo commit: %d"
 
-#: www/commit.php:303
+#: www/commit.php:360
 msgid "show all files"
 msgstr "mostra tutti i file"
 
-#: www/commit.php:305
+#: www/commit.php:362
 msgid "hide all files"
 msgstr "nascondi tutti i file"
 
-#: www/commit.php:325
+#: www/commit.php:382
 msgid "I don't know that port."
 msgstr "Non conosco quel port."
 
-#: www/commit.php:329
+#: www/commit.php:386
 msgid "That is not a port."
 msgstr "Quello non è un port."
 
-#: www/commit.php:334
+#: www/commit.php:391
 #, php-format
 msgid "Showing files for just one port: %s"
 msgstr "File relativi a un solo port: %s"
 
-#: www/commit.php:386
+#: www/commit.php:443
 msgid "Database connection could not be established!"
 msgstr "Non è stato possibile stabilire una connessione con il database!"
 
-#: www/commit.php:389
+#: www/commit.php:446
 msgid "nothing supplied, nothing found!"
 msgstr "niente è stato fornito, niente è stato trovato!"
 
@@ -3436,7 +3473,7 @@ msgstr "Non è stato trovato alcun commit per quella data"
 msgid "Latest commits"
 msgstr "Ultimi commit"
 
-#: www/date.php:211 www/date.php:237 www/search.php:1423
+#: www/date.php:211 www/date.php:237 www/search.php:1430
 #, php-format
 msgid "Number of commits: %d"
 msgstr "Numero di commit: %d"
@@ -4726,11 +4763,11 @@ msgstr "Campo"
 msgid "Origin"
 msgstr "Origine"
 
-#: www/faq.php:574 www/search.php:1237
+#: www/faq.php:574 www/search.php:1244
 msgid "Port Name"
 msgstr "Nome del port"
 
-#: www/faq.php:575 www/search.php:1234
+#: www/faq.php:575 www/search.php:1241
 msgid "Package Name"
 msgstr "Nome del pacchetto"
 
@@ -4738,31 +4775,31 @@ msgstr "Nome del pacchetto"
 msgid "Latest Link"
 msgstr "Link più recente"
 
-#: www/faq.php:577 www/ports-conflicts.php:128 www/search.php:1230
+#: www/faq.php:577 www/ports-conflicts.php:128 www/search.php:1237
 msgid "Maintainer"
 msgstr "Maintainer"
 
-#: www/faq.php:578 www/search.php:1238
+#: www/faq.php:578 www/search.php:1245
 msgid "Short Description"
 msgstr "Descrizione breve"
 
-#: www/faq.php:579 www/search.php:1229
+#: www/faq.php:579 www/search.php:1236
 msgid "Long Description"
 msgstr "Descrizione completa"
 
-#: www/faq.php:580 www/search.php:1223
+#: www/faq.php:580 www/search.php:1230
 msgid "Depends Build"
 msgstr "Dipendenze di compilazione"
 
-#: www/faq.php:581 www/search.php:1224
+#: www/faq.php:581 www/search.php:1231
 msgid "Depends Lib"
 msgstr "Dipendenze dalle librerie"
 
-#: www/faq.php:582 www/search.php:1225
+#: www/faq.php:582 www/search.php:1232
 msgid "Depends Run"
 msgstr "Dipendenze di esecuzione"
 
-#: www/faq.php:583 www/search.php:1233
+#: www/faq.php:583 www/search.php:1240
 msgid "Message ID"
 msgstr "ID messaggio"
 
@@ -5771,7 +5808,7 @@ msgstr ""
 "In totale, sono %1$s pagine. Secondo il mio ultimo conteggio, corrispondono "
 "a circa il %2$s%% delle pagine web di %3$s"
 
-#: www/how-big-is-it.php:372 www/search.php:1353
+#: www/how-big-is-it.php:372 www/search.php:1360
 msgid "Notes"
 msgstr "Note"
 
@@ -6954,7 +6991,7 @@ msgstr ""
 "Se il \"formato dell'output\" è \"Dipende\", devi effettuare la ricerca per "
 "\"Nome del port\". Modifica i parametri e riprova."
 
-#: www/search.php:403
+#: www/search.php:410
 msgid ""
 "<b>NOTE</b>: Instead of using 'sounds like' as instructed, the system used "
 "'containing'.  See the notes above for why this is done."
@@ -6962,16 +6999,16 @@ msgstr ""
 "<b>NOTA</b>: Invece di usare \"simile a\", come indicato, il sistema ha "
 "usato \"contiene\". Consulta le note qui sopra per sapere perché."
 
-#: www/search.php:723
+#: www/search.php:730
 msgid "Sorry, but you messed something up in your manually created query"
 msgstr ""
 "Spiacenti, ma hai commesso un errore nella query che hai creato manualmente"
 
-#: www/search.php:1006 www/search.php:1071
+#: www/search.php:1013 www/search.php:1078
 msgid "something went terribly wrong.  Sorry."
 msgstr "qualcosa è andato terribilmente storto. Mi spiace."
 
-#: www/search.php:1107
+#: www/search.php:1114
 msgid ""
 "Please let postmaster@freshports.org know that the search log could not be "
 "opened.  This does not affect the search results."
@@ -6979,83 +7016,83 @@ msgstr ""
 "Segnala a postmaster@freshports.org che non è stato possibile aprire il "
 "registro delle ricerche. Questo non influisce sui risultati della ricerca."
 
-#: www/search.php:1168 www/search.php:1399
+#: www/search.php:1175 www/search.php:1406
 msgid "No results found"
 msgstr "Non ci sono risultati"
 
-#: www/search.php:1181
+#: www/search.php:1188
 msgid "Search FreshPorts using Google"
 msgstr "Cerca su FreshPorts con Google"
 
-#: www/search.php:1210
+#: www/search.php:1217
 msgid "The FreshPorts Search"
 msgstr "Ricerca di FreshPorts"
 
-#: www/search.php:1217
+#: www/search.php:1224
 msgid "Author Email"
 msgstr "Email dell'autore"
 
-#: www/search.php:1218
+#: www/search.php:1225
 msgid "Author Name"
 msgstr "Nome dell'autore"
 
-#: www/search.php:1219
+#: www/search.php:1226
 msgid "Commit Message"
 msgstr "Messaggio del commit"
 
-#: www/search.php:1220
+#: www/search.php:1227
 msgid "Committer ID (email without @FreeBSD.org)"
 msgstr "ID del committer (indirizzo email senza @FreeBSD.org)"
 
-#: www/search.php:1221
+#: www/search.php:1228
 msgid "Committer Email"
 msgstr "Email del committer"
 
-#: www/search.php:1222
+#: www/search.php:1229
 msgid "Committer Name"
 msgstr "Nome del committer"
 
-#: www/search.php:1226
+#: www/search.php:1233
 msgid "Depends Build/Lib/Run"
 msgstr "Dipendenze di Compilazione/Librerie/Esecuzione"
 
-#: www/search.php:1231
+#: www/search.php:1238
 msgid "Makefile (ports only)"
 msgstr "Makefile (solo per i port)"
 
-#: www/search.php:1239
+#: www/search.php:1246
 msgid "Under a pathname"
 msgstr "Percorso"
 
-#: www/search.php:1244
+#: www/search.php:1251
 msgid "equal to"
 msgstr "uguale a"
 
-#: www/search.php:1245
+#: www/search.php:1252
 msgid "starting with"
 msgstr "inizia con"
 
-#: www/search.php:1246
+#: www/search.php:1253
 msgid "containing"
 msgstr "contiene"
 
-#: www/search.php:1247
+#: www/search.php:1254
 msgid "ending with"
 msgstr "finisce con"
 
-#: www/search.php:1248
+#: www/search.php:1255
 msgid "sounds like"
 msgstr "simile a"
 
-#: www/search.php:1256
+#: www/search.php:1263
 msgid "results"
 msgstr "risultati"
 
-#: www/search.php:1267
+#: www/search.php:1274
 msgid "Search only this category:"
 msgstr "Cerca solo in questa categoria:"
 
-#: www/search.php:1276
+#: www/search.php:1283
 msgid ""
 "The list of categories is not available - the cache file does not exist - "
 "This should never happen."
@@ -7063,59 +7100,59 @@ msgstr ""
 "La lista delle categorie non è disponibile - il file di cache non esiste - "
 "Questo non dovrebbe mai accadere."
 
-#: www/search.php:1285
+#: www/search.php:1292
 msgid "Include deleted ports"
 msgstr "Includi i port eliminati"
 
-#: www/search.php:1288
+#: www/search.php:1295
 msgid "Case sensitive search"
 msgstr "Distingui maiuscole e minuscole"
 
-#: www/search.php:1292
+#: www/search.php:1299
 msgid "Port"
 msgstr "Port"
 
-#: www/search.php:1298
+#: www/search.php:1305
 msgid "ascending"
 msgstr "ascendente"
 
-#: www/search.php:1299
+#: www/search.php:1306
 msgid "descending"
 msgstr "discendente"
 
-#: www/search.php:1307
+#: www/search.php:1314
 msgid "Include /src tree"
 msgstr "Includi l'albero di /src"
 
-#: www/search.php:1311
+#: www/search.php:1318
 msgid "<b>Output format</b>:"
 msgstr "<b>Formato dell'output</b>:"
 
-#: www/search.php:1313
+#: www/search.php:1320
 msgid "Plain Text"
 msgstr "Testo semplice"
 
-#: www/search.php:1314
+#: www/search.php:1321
 msgid "Depends (only works with <b>Port Name</b>)"
 msgstr "Dipende da (vale solo per <b>Nome del port</b>)"
 
-#: www/search.php:1317
+#: www/search.php:1324
 msgid "Maximum Effort"
 msgstr "Impegno massimo"
 
-#: www/search.php:1320
+#: www/search.php:1327
 msgid "Minimal output"
 msgstr "Output minimo"
 
-#: www/search.php:1325
+#: www/search.php:1332
 msgid "<b>Branch</b>:"
 msgstr "<b>Ramo</b>:"
 
-#: www/search.php:1355
+#: www/search.php:1362
 msgid "Options which do not apply to the chosen field are greyed out."
 msgstr ""
 
-#: www/search.php:1356
+#: www/search.php:1363
 msgid ""
 "Case sensitivity is ignored for \"sounds like\" and output is ordered by the "
 "soundex."
@@ -7123,13 +7160,13 @@ msgstr ""
 "La distinzione tra maiuscole e minuscole viene ignorata in modalità \"simile "
 "a\" e i risultati sono ordinati in base al codice Soundex."
 
-#: www/search.php:1357
+#: www/search.php:1364
 msgid "When searching on 'Message ID', the type of match is ignored."
 msgstr ""
 "Quando si cerca per \"ID del messaggio\", il tipo di corrispondenza viene "
 "ignorato."
 
-#: www/search.php:1358
+#: www/search.php:1365
 #, fuzzy
 msgid ""
 "When searching by 'Under a pathname', your path must start with something "
@@ -7141,7 +7178,7 @@ msgstr ""
 "quel percorso. Il tipo di corrispondenza selezionato viene ignorato e "
 "l'impostazione predefinita è \"Inizia con\"."
 
-#: www/search.php:1359
+#: www/search.php:1366
 #, fuzzy
 msgid ""
 "Searching for 'sounds like' is only valid for Author Email, Author Name, "
@@ -7153,19 +7190,19 @@ msgstr ""
 "Nome del port, ma non sono sicuro che l'indicizzazione funzioni "
 "correttamente. Chiedi a Dan."
 
-#: www/search.php:1367
+#: www/search.php:1374
 msgid "Special searches:"
 msgstr "Ricerche speciali:"
 
-#: www/search.php:1378
+#: www/search.php:1385
 msgid "Ports I Maintain"
 msgstr "Port che gestisco"
 
-#: www/search.php:1403
+#: www/search.php:1410
 msgid "See the suggestions at the top of this page."
 msgstr "Consulta i suggerimenti in cima a questa pagina."
 
-#: www/search.php:1440
+#: www/search.php:1447
 #, php-format
 msgid "Number of ports: %d"
 msgstr "Numero di port: %d"

@@ -2264,9 +2264,9 @@ class port_display {
 		}
 
 		if ( $HTML === '' ) {
-			$HTML .= '<dt class="h3" id="requiredby">' . _('There are no ports dependent upon this port') . freshports_AnchorLink('requiredby') . '</dt>';
+			$HTML .= '<dt class="h3" id="requiredby">' . _('There are no ports dependent upon this port') . freshports_AnchorLink('requiredby') . '</dt>' . $this->BranchDependenciesNote( $port );
 		} else {
-			$HTML = '<dt class="h3" id="requiredby">' . _('This port is required by:') . freshports_AnchorLink('requiredby') . '</dt>' . $HTML;
+			$HTML = '<dt class="h3" id="requiredby">' . _('This port is required by:') . freshports_AnchorLink('requiredby') . '</dt>' . $this->BranchDependenciesNote( $port ) . $HTML;
 			if ($deletedPortFound) {
 				# add some stuff to the front of what we have
 				if ( $port->IsDeleted() ) {
@@ -2279,6 +2279,27 @@ class port_display {
 		}
 
 		return $HTML;
+	}
+
+	#
+	# A port is added to a branch only when a commit on that branch touches it.
+	# So on a branch, most of the ports which require this one are not found:
+	# in December 2026, lang/perl5.42 was needed to build 7,006 ports on head,
+	# and only 357 were listed on 2026Q4.  Say so, and link to the page for
+	# head.  See https://github.com/FreshPorts/git_proc_commit/issues/31
+	#
+	# A port with no commits on the branch is displayed from head, and then
+	# $this->Branch is head.
+	#
+	function BranchDependenciesNote( $port ) {
+		if ( $this->Branch == BRANCH_HEAD ) return '';
+
+		$link = '<a href="' . htmlentities( '/' . $port->category . '/' . $port->port . '/' ) . '#requiredby">head</a>';
+
+		return '<dt class="notice">' .
+		       # TRANSLATORS: %1$s is the name of a branch, such as 2026Q4.  %2$s is a link, with the text: head
+		       sprintf( _('On branch %1$s, only ports with a commit on that branch can be listed here.  For the full list, see this port on %2$s.'), htmlentities( $this->Branch ), $link ) .
+		       "</dt>\n";
 	}
 
 	function ShowManPageLinks($ConfigurePlist, $NumRows) {

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-26 18:43+0000\n"
+"POT-Creation-Date: 2026-12-26 19:43+0000\n"
 "PO-Revision-Date: 2026-10-07 15:13+0200\n"
 "Last-Translator: Stefan Esser <se@freebsd.org>\n"
 "Language-Team: German <translation-team-de@lists.sourceforge.net>\n"
@@ -20,7 +20,7 @@ msgstr ""
 "X-Generator: Poedit 3.9\n"
 
 #: classes/display_commit.php:247 classes/port-display.php:1312
-#: include/freshports.php:2208
+#: include/freshports.php:2209
 msgid "Author:"
 msgstr "Autor:"
 
@@ -387,19 +387,19 @@ msgstr ""
 "title=\"what is a package?\">Paket</a></b> verfügbar ist, da es wie folgt "
 "gekennzeichnet ist:"
 
-#: classes/port-display.php:1620 include/freshports.php:729
+#: classes/port-display.php:1620 include/freshports.php:730
 msgid "Forbidden"
 msgstr "Verboten"
 
-#: classes/port-display.php:1621 include/freshports.php:740
+#: classes/port-display.php:1621 include/freshports.php:741
 msgid "Broken"
 msgstr "Defekt"
 
-#: classes/port-display.php:1622 include/freshports.php:817
+#: classes/port-display.php:1622 include/freshports.php:818
 msgid "Ignore"
 msgstr "Ignoriert"
 
-#: classes/port-display.php:1623 include/freshports.php:784
+#: classes/port-display.php:1623 include/freshports.php:785
 msgid "Restricted"
 msgstr "Beschränkt"
 
@@ -444,19 +444,19 @@ msgstr ""
 msgid "there is no package for this port: %s"
 msgstr "es gibt kein Paket für diesen Port: %s"
 
-#: classes/port-display.php:1678 classes/port-display.php:2082
-#: classes/port-display.php:2393 classes/port-display.php:2427
-#: include/freshports.php:1907
+#: classes/port-display.php:1678 classes/port-display.php:2089
+#: classes/port-display.php:2400 classes/port-display.php:2434
+#: include/freshports.php:1908
 #, php-format
 msgid "Expand this list (%d items)"
 msgstr "Erweitere diese Liste (%d Elemente)"
 
 #: classes/port-display.php:1682 classes/port-display.php:1685
-#: classes/port-display.php:2084 classes/port-display.php:2092
-#: classes/port-display.php:2185 classes/port-display.php:2252
-#: classes/port-display.php:2267 classes/port-display.php:2400
-#: classes/port-display.php:2430 classes/port-display.php:2440
-#: include/freshports.php:1917
+#: classes/port-display.php:2091 classes/port-display.php:2099
+#: classes/port-display.php:2192 classes/port-display.php:2259
+#: classes/port-display.php:2274 classes/port-display.php:2407
+#: classes/port-display.php:2437 classes/port-display.php:2447
+#: include/freshports.php:1918
 msgid "Collapse this list."
 msgstr "Klappe diese Liste ein."
 
@@ -539,129 +539,137 @@ msgstr ""
 "HINWEIS: FreshPorts zeigt nur Informationen zu den erforderlichen und den "
 "Standard-Abhängigkeiten an. Optionale Abhängigkeiten werden nicht behandelt."
 
-#: classes/port-display.php:1982
+#: classes/port-display.php:1976
+msgid "All dependencies, including the dependencies of these ports"
+msgstr ""
+
+#: classes/port-display.php:1977
+msgid "All dependencies on head, including the dependencies of these ports"
+msgstr ""
+
+#: classes/port-display.php:1989
 msgid "Build dependencies:"
 msgstr "Bau-Abhängigkeiten:"
 
-#: classes/port-display.php:1988
+#: classes/port-display.php:1995
 msgid "Test dependencies:"
 msgstr "Test-Abhängigkeiten:"
 
-#: classes/port-display.php:1994
+#: classes/port-display.php:2001
 msgid "Runtime dependencies:"
 msgstr "Laufzeit-Abhängigkeiten:"
 
-#: classes/port-display.php:2000
+#: classes/port-display.php:2007
 msgid "Library dependencies:"
 msgstr "Bibliotheks-Abhängigkeiten:"
 
-#: classes/port-display.php:2006
+#: classes/port-display.php:2013
 msgid "Fetch dependencies:"
 msgstr "Lade Abhängigkeiten herunter:"
 
-#: classes/port-display.php:2012
+#: classes/port-display.php:2019
 msgid "Patch dependencies:"
 msgstr "Patch-Abhängigkeiten:"
 
-#: classes/port-display.php:2018
+#: classes/port-display.php:2025
 msgid "Extract dependencies:"
 msgstr "Extrahierungs-Abhängigkeiten:"
 
-#: classes/port-display.php:2024
+#: classes/port-display.php:2031
 msgid "Build and run dependencies:"
 msgstr "Bau- und Laufzeit-Abhängigkeiten:"
 
-#: classes/port-display.php:2030
+#: classes/port-display.php:2037
 msgid "This port has no dependencies."
 msgstr "Dieser Port hat keine Abhängigkeiten."
 
-#: classes/port-display.php:2041
+#: classes/port-display.php:2048
 msgid "Configuration Options"
 msgstr "Konfigurations-Optionen"
 
-#: classes/port-display.php:2045
+#: classes/port-display.php:2052
 msgid "No options to configure"
 msgstr "Keine Konfigurations-Optionen"
 
-#: classes/port-display.php:2049
+#: classes/port-display.php:2056
 msgid "Options name"
 msgstr "Options-Name"
 
-#: classes/port-display.php:2053
+#: classes/port-display.php:2060
 msgid "N/A"
 msgstr "N/A"
 
-#: classes/port-display.php:2070
+#: classes/port-display.php:2077
 msgid "FreshPorts was unable to extract/find any pkg message"
 msgstr "FreshPorts konnte keine Paket-Nachricht finden oder extrahieren"
 
-#: classes/port-display.php:2075
+#: classes/port-display.php:2082
 msgid "Master Sites:"
 msgstr "Master-Sites:"
 
-#: classes/port-display.php:2095
+#: classes/port-display.php:2102
 msgid "There is no master site for this port."
 msgstr "Es gibt keine Master-Site für diesen Port."
 
-#: classes/port-display.php:2161
+#: classes/port-display.php:2168
 msgid "Only with non-default options:"
 msgstr ""
 
-#: classes/port-display.php:2167
+#: classes/port-display.php:2174
 #, fuzzy, php-format
 msgid "Expand this list of %d port"
 msgid_plural "Expand this list of %d ports"
 msgstr[0] "Erweitere diese Liste von %d gelöschtem Port"
 msgstr[1] "Erweitere diese Liste von %d gelöschten Ports"
 
-#: classes/port-display.php:2177
+#: classes/port-display.php:2184
 #, php-format
 msgid "%s off"
 msgstr ""
 
-#: classes/port-display.php:2177
+#: classes/port-display.php:2184
 #, php-format
 msgid "%s on"
 msgstr ""
 
-#: classes/port-display.php:2203
+#: classes/port-display.php:2210
 msgid "Build"
 msgstr "das Bauen"
 
-#: classes/port-display.php:2203
+#: classes/port-display.php:2210
 msgid "Build and run"
 msgstr "das Bauen und Ausführen"
 
-#: classes/port-display.php:2203
+#: classes/port-display.php:2210
 msgid "Extract"
 msgstr "das Extrahieren"
 
-#: classes/port-display.php:2203
+#: classes/port-display.php:2210
 msgid "Fetch"
 msgstr "das Herunterladen"
 
-#: classes/port-display.php:2204
+#: classes/port-display.php:2211
 msgid "Libraries"
 msgstr "Bibliotheken"
 
-#: classes/port-display.php:2204
+#: classes/port-display.php:2211
 msgid "Patch"
 msgstr "das Patchen"
 
-#: classes/port-display.php:2204
+#: classes/port-display.php:2211
 msgid "Run"
 msgstr "das Ausführen"
 
-#: classes/port-display.php:2204
+#: classes/port-display.php:2211
 msgid "Test"
 msgstr "das Testen"
 
-#: classes/port-display.php:2215
+#: classes/port-display.php:2222
 #, php-format
 msgid "for %s"
 msgstr "für %s"
 
-#: classes/port-display.php:2250
+#: classes/port-display.php:2257
 #, php-format
 msgid ""
 "Expand this list (%1$d items / %2$d hidden - sorry, this count includes any "
@@ -670,34 +678,34 @@ msgstr ""
 "Erweitere diese Liste (%1$d Elemente / %2$d versteckt – leider enthält diese "
 "Zählung auch alle gelöschten Ports)"
 
-#: classes/port-display.php:2286
+#: classes/port-display.php:2293
 msgid "Deleted ports which required this port:"
 msgstr "Gelöschte Ports, die diesen Port benötigten:"
 
-#: classes/port-display.php:2288
+#: classes/port-display.php:2295
 #, php-format
 msgid "Expand this list of %d deleted port"
 msgid_plural "Expand this list of %d deleted ports"
 msgstr[0] "Erweitere diese Liste von %d gelöschtem Port"
 msgstr[1] "Erweitere diese Liste von %d gelöschten Ports"
 
-#: classes/port-display.php:2299
+#: classes/port-display.php:2306
 msgid "Collapse this list of deleted ports."
 msgstr "Klappe diese Liste von gelöschten Ports ein."
 
-#: classes/port-display.php:2315
+#: classes/port-display.php:2322
 msgid "There are no ports dependent upon this port"
 msgstr "Es gibt keine Ports, die von diesem Port abhängen"
 
-#: classes/port-display.php:2317
+#: classes/port-display.php:2324
 msgid "This port is required by:"
 msgstr "Dieser Port wird benötigt für:"
 
-#: classes/port-display.php:2321
+#: classes/port-display.php:2328
 msgid "NOTE: dependencies for deleted ports are notoriously suspect"
 msgstr "HINWEIS: Abhängigkeiten für gelöschte Ports sind notorisch verdächtig"
 
-#: classes/port-display.php:2325
+#: classes/port-display.php:2332
 msgid ""
 "deleted ports are only shown under the <em>This port is required by</em> "
 "section.  It was harder to do for the <em>Required</em> section.  Perhaps "
@@ -708,47 +716,47 @@ msgstr ""
 "em> zu tun. Vielleicht später mal ..."
 
 #. TRANSLATORS: %1$s is the name of a branch, such as 2026Q4.  %2$s is a link, with the text: head
-#: classes/port-display.php:2349
+#: classes/port-display.php:2356
 #, php-format
 msgid ""
 "On branch %1$s, only ports with a commit on that branch can be listed here.  "
 "For the full list, see this port on %2$s."
 msgstr ""
 
-#: classes/port-display.php:2355
+#: classes/port-display.php:2362
 msgid "Manual pages:"
 msgstr "Handbuchseiten:"
 
-#: classes/port-display.php:2413
+#: classes/port-display.php:2420
 msgid "FreshPorts has no man page information for this port."
 msgstr "FreshPorts hat keine Handbuchseiten-Informationen für diesen Port."
 
-#: classes/port-display.php:2425 classes/port-display.php:2448
+#: classes/port-display.php:2432 classes/port-display.php:2455
 #, php-format
 msgid "as obtained via: %s"
 msgstr "wie erhalten über: %s"
 
-#: classes/port-display.php:2449
+#: classes/port-display.php:2456
 msgid "There is no configure plist information for this port."
 msgstr "Es gibt keine Konfigurations-Liste-Informationen für diesen Port."
 
-#: classes/port-display.php:2461
+#: classes/port-display.php:2468
 msgid "Package flavors"
 msgstr "Paket-Flavors"
 
-#: classes/port-display.php:2461
+#: classes/port-display.php:2468
 msgid "flavor"
 msgstr "Flavor"
 
-#: classes/port-display.php:2461 www/vuxml.php:249
+#: classes/port-display.php:2468 www/vuxml.php:249
 msgid "package"
 msgstr "Paket"
 
-#: classes/port-display.php:2473
+#: classes/port-display.php:2480
 msgid "Flavors:"
 msgstr "Flavors:"
 
-#: classes/port-display.php:2473
+#: classes/port-display.php:2480
 msgid "there is no flavor information for this port."
 msgstr "Es gibt keine Flavor-Informationen für diesen Port."
 
@@ -789,12 +797,12 @@ msgstr "Erweiterte Such-Optionen"
 msgid "more..."
 msgstr "Mehr ..."
 
-#: classes/searches.php:47 include/freshports.php:2654
-#: include/freshports.php:2676 www/categories.php:15
+#: classes/searches.php:47 include/freshports.php:2655
+#: include/freshports.php:2677 www/categories.php:15
 msgid "Categories"
 msgstr "Kategorien"
 
-#: classes/searches.php:47 include/freshports.php:2654
+#: classes/searches.php:47 include/freshports.php:2655
 msgid "List of all Port categories"
 msgstr "Liste aller Port-Kategorien"
 
@@ -908,7 +916,7 @@ msgid ""
 "you can ignore this message."
 msgstr ""
 
-#: include/committer-notify.php:161 include/freshports.php:2428
+#: include/committer-notify.php:161 include/freshports.php:2429
 #, php-format
 msgid "The request came from %s"
 msgstr "Die Anfrage kam von %s"
@@ -990,175 +998,175 @@ msgstr "suche nach Ports, die von diesem Betreuer gepflegt werden"
 msgid "search for other commits by this committer"
 msgstr "suche nach anderen Commits dieses Committers"
 
-#: include/freshports.php:653
+#: include/freshports.php:654
 msgid "Homepage"
 msgstr "Homepage"
 
-#: include/freshports.php:658 www/sanity_test_failures.php:87
+#: include/freshports.php:659 www/sanity_test_failures.php:87
 msgid "Sanity Test Failure"
 msgstr "Sanity-Test-Fehler"
 
-#: include/freshports.php:663
+#: include/freshports.php:664
 msgid "Ascending Order"
 msgstr "Aufsteigende Reihenfolge"
 
-#: include/freshports.php:668
+#: include/freshports.php:669
 msgid "Descending Order"
 msgstr "Absteigende Reihenfolge"
 
-#: include/freshports.php:673 www/package.php:53 www/search.php:1158
+#: include/freshports.php:674 www/package.php:53 www/search.php:1158
 #: www/search.php:1310
 msgid "Search"
 msgstr "Suche"
 
-#: include/freshports.php:678
+#: include/freshports.php:679
 msgid "Find issues related to this port"
 msgstr "Finde Probleme, die mit diesem Port zusammenhängen"
 
-#: include/freshports.php:683
+#: include/freshports.php:684
 msgid "Report an issue related to this port"
 msgstr "Melde einen Fehler im Zusammenhang mit diesem Port"
 
-#: include/freshports.php:689
+#: include/freshports.php:690
 msgid "on this many watch lists"
 msgstr "auf so vielen Beobachtungslisten"
 
-#: include/freshports.php:697
+#: include/freshports.php:698
 msgid "files touched by this commit"
 msgstr "Dateien, die von diesem Commit berührt wurden"
 
-#: include/freshports.php:701
+#: include/freshports.php:702
 msgid "Refresh"
 msgstr "Aktualisieren"
 
-#: include/freshports.php:701
+#: include/freshports.php:702
 msgid ""
 "Refresh - this port is being refreshed, or make failed to run error-free."
 msgstr ""
 "Aktualisieren – dieser Port wird aktualisiert, oder make konnte nicht "
 "fehlerfrei ausgeführt werden."
 
-#: include/freshports.php:709
+#: include/freshports.php:710
 msgid "Deleted"
 msgstr "Gelöscht"
 
-#: include/freshports.php:751
+#: include/freshports.php:752
 msgid "Deprecated"
 msgstr "Veraltet"
 
-#: include/freshports.php:762
+#: include/freshports.php:763
 msgid "Expired"
 msgstr "Abgelaufen"
 
-#: include/freshports.php:773
+#: include/freshports.php:774
 msgid "Expiration Date"
 msgstr "Ablaufdatum"
 
-#: include/freshports.php:795
+#: include/freshports.php:796
 msgid "Is Interactive"
 msgstr "Ist interaktiv"
 
-#: include/freshports.php:806
+#: include/freshports.php:807
 msgid "NO CDROM"
 msgstr "Keine CDROM"
 
-#: include/freshports.php:828
+#: include/freshports.php:829
 msgid "new!"
 msgstr "neu!"
 
-#: include/freshports.php:832
+#: include/freshports.php:833
 msgid "Original commit"
 msgstr "Ursprünglicher Commit"
 
-#: include/freshports.php:832
+#: include/freshports.php:833
 msgid "Original commit message"
 msgstr "Ursprüngliche Commit-Meldung"
 
-#: include/freshports.php:836
+#: include/freshports.php:837
 msgid "Commit details"
 msgstr "Commit-Details"
 
-#: include/freshports.php:836
+#: include/freshports.php:837
 msgid "FreshPorts commit message"
 msgstr "FreshPorts Commit-Meldung"
 
-#: include/freshports.php:848
+#: include/freshports.php:849
 msgid "Click to remove this from your default watch list[s]"
 msgstr ""
 "Klicken Sie hier, um dies aus Ihrer Standard-Beobachtungsliste[h] zu "
 "entfernen"
 
 #. TRANSLATORS: alt text and tooltip of the icon shown next to such a commit
-#: include/freshports.php:867
+#: include/freshports.php:868
 #, fuzzy
 msgid "Encoding Errors (some characters in this commit were removed)"
 msgstr "Kodierungsfehler (nicht alle Teile der Commit-Nachricht waren ASCII)"
 
-#: include/freshports.php:876
+#: include/freshports.php:877
 msgid "View this port on Repology."
 msgstr "Zeige diesen Port auf Repology an."
 
-#: include/freshports.php:880
+#: include/freshports.php:881
 msgid "This port version is marked as vulnerable."
 msgstr "Diese Portversion ist als unsicher gekennzeichnet."
 
-#: include/freshports.php:884
+#: include/freshports.php:885
 msgid "An older version of this port was marked as vulnerable."
 msgstr "Eine ältere Version dieses Ports wurde als unsicher gekennzeichnet."
 
-#: include/freshports.php:888
+#: include/freshports.php:889
 msgid "View revision"
 msgstr "Zeige die Revision"
 
-#: include/freshports.php:888
+#: include/freshports.php:889
 msgid "view revision"
 msgstr "zeige die Revision"
 
-#: include/freshports.php:892
+#: include/freshports.php:893
 msgid "Annotate / Blame"
 msgstr "Annotieren / Verantwortlichkeiten"
 
-#: include/freshports.php:896
+#: include/freshports.php:897
 msgid "View diff"
 msgstr "Zeige die Unterschiede"
 
-#: include/freshports.php:896
+#: include/freshports.php:897
 msgid "view diff"
 msgstr "zeige die Unterschiede"
 
-#: include/freshports.php:963
+#: include/freshports.php:964
 #, fuzzy
 msgid "Click to add this to this watch list"
 msgstr ""
 "Klicken Sie hier, um dies zu Ihren Standard-Beobachtungslisten hinzuzufügen"
 
-#: include/freshports.php:972
+#: include/freshports.php:973
 #, fuzzy
 msgid "Click to remove this from this watch list"
 msgstr ""
 "Klicken Sie hier, um dies aus Ihrer Standard-Beobachtungsliste[h] zu "
 "entfernen"
 
-#: include/freshports.php:977
+#: include/freshports.php:978
 #, php-format
 msgid "on %d watch list"
 msgid_plural "on %d watch lists"
 msgstr[0] "auf %d Beobachtungsliste"
 msgstr[1] "auf %d Beobachtungslisten"
 
-#: include/freshports.php:999
+#: include/freshports.php:1000
 msgid "Commit Flagged"
 msgstr "Commit markiert"
 
-#: include/freshports.php:1004
+#: include/freshports.php:1005
 msgid "Commit Not Flagged"
 msgstr "Commit nicht markiert"
 
-#: include/freshports.php:1073
+#: include/freshports.php:1074
 msgid "View all ports for this commit"
 msgstr "Alle Ports für diesen Commit anzeigen"
 
-#: include/freshports.php:1074
+#: include/freshports.php:1075
 #, php-format
 msgid ""
 "(Only the first %1$d of %2$d items in this commit are shown above. %3$s)"
@@ -1166,141 +1174,141 @@ msgstr ""
 "(Nur die ersten %1$d von %2$d Elementen in diesem Commit werden oben "
 "angezeigt. %3$s)"
 
-#: include/freshports.php:1080
+#: include/freshports.php:1081
 msgid "View all of this commit message"
 msgstr "Zeige die ganze Commit-Meldung an"
 
-#: include/freshports.php:1081
+#: include/freshports.php:1082
 #, php-format
 msgid "(Only the first %1$d lines of the commit message are shown above %2$s)"
 msgstr ""
 "(Nur die ersten %1$d Zeilen der Commit-Meldung werden oben angezeigt %2$s)"
 
-#: include/freshports.php:1119 include/freshports.php:1175
+#: include/freshports.php:1120 include/freshports.php:1176
 msgid "committed by this person"
 msgstr "von dieser Person committet"
 
-#: include/freshports.php:1158
+#: include/freshports.php:1159
 msgid "authored by this person"
 msgstr "von dieser Person verfasst"
 
-#: include/freshports.php:1248
+#: include/freshports.php:1249
 msgid "As an Amazon Associate I earn from qualifying purchases."
 msgstr "Als Amazon-Partner verdiene ich an qualifizierten Käufen."
 
-#: include/freshports.php:1248
+#: include/freshports.php:1249
 #, php-format
 msgid "Want a good read? Try %s"
 msgstr "Wollen Sie etwas Gutes lesen? Versuchen Sie %s"
 
-#: include/freshports.php:1249
+#: include/freshports.php:1250
 #, php-format
 msgid "Want a good monitor light? See my <a href=\"%s\">photos</a>"
 msgstr ""
 "Wollen Sie eine gute Monitorbeleuchtung? Sehen Sie sich meine <a "
 "href=\"%s\">Fotos</a> an"
 
-#: include/freshports.php:1253
+#: include/freshports.php:1254
 msgid "All times are UTC"
 msgstr "Alle Zeiten sind in UTC"
 
-#: include/freshports.php:1266
+#: include/freshports.php:1267
 #, php-format
 msgid "The git branch used by this host is %s"
 msgstr "Der GIT-Branch, der von diesem Host verwendet wird, ist %s"
 
-#: include/freshports.php:1267
+#: include/freshports.php:1268
 #, php-format
 msgid "The database is %s"
 msgstr "Die Datenbank ist %s"
 
-#: include/freshports.php:1268
+#: include/freshports.php:1269
 #, php-format
 msgid "The db server is %s"
 msgstr "Der Datenbank-Server ist %s"
 
-#: include/freshports.php:1275
+#: include/freshports.php:1276
 msgid "I remember"
 msgstr "Ich erinnere mich"
 
-#: include/freshports.php:1280 include/freshports.php:2618
+#: include/freshports.php:1281 include/freshports.php:2619
 msgid "Blog"
 msgstr "Blog"
 
-#: include/freshports.php:1280
+#: include/freshports.php:1281
 msgid "Follow us"
 msgstr "Folgen Sie uns"
 
-#: include/freshports.php:1280
+#: include/freshports.php:1281
 msgid "Status page"
 msgstr "Status-Seite"
 
-#: include/freshports.php:1301 include/freshports.php:1302
+#: include/freshports.php:1302 include/freshports.php:1303
 msgid "Menu"
 msgstr "Menu"
 
-#: include/freshports.php:1302
+#: include/freshports.php:1303
 msgid "Close"
 msgstr "Schließen"
 
-#: include/freshports.php:1302
+#: include/freshports.php:1303
 msgid "Close the menu"
 msgstr "Schließe das Menu"
 
-#: include/freshports.php:1302
+#: include/freshports.php:1303
 msgid "Open the menu"
 msgstr "Öffne das Menu"
 
-#: include/freshports.php:1633
+#: include/freshports.php:1634
 #, php-format
 msgid "port deleted on %s"
 msgstr "Port gelöscht am %s"
 
-#: include/freshports.php:1636
+#: include/freshports.php:1637
 #, php-format
 msgid "resurrected on %s"
 msgstr "Port wiederhergestellt am %s"
 
-#: include/freshports.php:1642
+#: include/freshports.php:1643
 #, php-format
 msgid "port moved to %1$s on %2$s"
 msgstr "Port am %2$s nach %1$s verschoben"
 
-#: include/freshports.php:1644
+#: include/freshports.php:1645
 #, php-format
 msgid "port moved here from %1$s on %2$s"
 msgstr "Port am %2$s von %1$s hierhin verschoben"
 
-#: include/freshports.php:1650
+#: include/freshports.php:1651
 msgid "REASON:"
 msgstr "GRUND:"
 
-#: include/freshports.php:1679
+#: include/freshports.php:1680
 msgid "Perhaps you meant one of these:"
 msgstr ""
 
-#: include/freshports.php:1693
+#: include/freshports.php:1694
 msgid "All rights reserved."
 msgstr "Alle Rechte reserviert."
 
-#: include/freshports.php:1693
+#: include/freshports.php:1694
 msgid "Copyright"
 msgstr "Copyright"
 
-#: include/freshports.php:1693
+#: include/freshports.php:1694
 msgid "This material is copyrighted"
 msgstr "Dieses Material ist urheberrechtlich geschützt"
 
-#: include/freshports.php:1895
+#: include/freshports.php:1896
 msgid "Notes from UPDATING"
 msgstr "Hinweise aus UPDATING"
 
-#: include/freshports.php:1897
+#: include/freshports.php:1898
 #, php-format
 msgid "These upgrade notes are taken from %s"
 msgstr "Diese Aktualisierungs-Hinweise stammen aus %s"
 
-#: include/freshports.php:1940
+#: include/freshports.php:1941
 msgid ""
 "Commit History - (may be incomplete: for full details, see links to "
 "repositories near top of page)"
@@ -1308,7 +1316,7 @@ msgstr ""
 "Commit-Historie – (kann unvollständig sein: für vollständige Details siehe "
 "Links zu den Repositories in der Nähe der Seitenoberseite)"
 
-#: include/freshports.php:1945
+#: include/freshports.php:1946
 #, php-format
 msgid ""
 "This is a slave port.  You may also want to view the commits to the master "
@@ -1317,19 +1325,19 @@ msgstr ""
 "Dies ist ein Slave-Port. Sie möchten vielleicht auch die Commits des Master-"
 "Ports ansehen: %s"
 
-#: include/freshports.php:1949
+#: include/freshports.php:1950
 msgid "Commit"
 msgstr "Commit"
 
-#: include/freshports.php:1949
+#: include/freshports.php:1950
 msgid "Credits"
 msgstr "Mitwirkende"
 
-#: include/freshports.php:1949
+#: include/freshports.php:1950
 msgid "Log message"
 msgstr "Protokollmeldung"
 
-#: include/freshports.php:1994
+#: include/freshports.php:1995
 #, php-format
 msgid ""
 "<b>NOTE</b>: This slave port may no longer be vulnerable to issues shown "
@@ -1339,37 +1347,37 @@ msgstr ""
 "die unten angegebenen Probleme, da der <a href=\"%s\">Master-Port</a> "
 "aktualisiert wurde."
 
-#: include/freshports.php:2034 include/freshports.php:2035 www/commit.php:332
+#: include/freshports.php:2035 include/freshports.php:2036 www/commit.php:332
 #: www/commit.php:333 www/sanity_test_failures.php:175
 #: www/sanity_test_failures.php:176
 msgid "First Page"
 msgstr "Erste Seite"
 
-#: include/freshports.php:2036 include/freshports.php:2037 www/commit.php:334
+#: include/freshports.php:2037 include/freshports.php:2038 www/commit.php:334
 #: www/commit.php:335 www/sanity_test_failures.php:177
 #: www/sanity_test_failures.php:178
 msgid "Last Page"
 msgstr "Letzte Seite"
 
-#: include/freshports.php:2061 rewrite/missing-non-port.php:158
+#: include/freshports.php:2062 rewrite/missing-non-port.php:158
 #: www/sanity_test_failures.php:185
 #, php-format
 msgid "Number of commits found: %d"
 msgstr "Anzahl der gefundenen Commits: %d"
 
-#: include/freshports.php:2070 rewrite/missing-non-port.php:168
+#: include/freshports.php:2071 rewrite/missing-non-port.php:168
 #: www/commit.php:339 www/sanity_test_failures.php:189 www/search.php:1432
 #: www/search.php:1449
 #, php-format
 msgid "(showing only %d on this page)"
 msgstr "(nur %d auf dieser Seite angezeigt)"
 
-#: include/freshports.php:2348
+#: include/freshports.php:2349
 msgid "Link to this section"
 msgstr "Verweis auf diesen Abschnitt"
 
 #. TRANSLATORS: keep the line breaks short, this is a plain text email
-#: include/freshports.php:2419
+#: include/freshports.php:2420
 #, php-format
 msgid ""
 "Someone, perhaps you, supplied your email address as their\n"
@@ -1383,308 +1391,308 @@ msgstr ""
 "Nachricht bitte an %s\n"
 " weiter und wir kümmern uns darum."
 
-#: include/freshports.php:2424
+#: include/freshports.php:2425
 #, fuzzy, php-format
 msgid "Your token is: %s"
 msgstr "Ihre Login-ID ist: %s"
 
-#: include/freshports.php:2426
+#: include/freshports.php:2427
 msgid "Please point your browser at"
 msgstr "Bitte richten Sie Ihren Browser auf"
 
-#: include/freshports.php:2445
+#: include/freshports.php:2446
 #, php-format
 msgid "%s - user registration"
 msgstr "%s - Benutzerregistrierung"
 
-#: include/freshports.php:2516
+#: include/freshports.php:2517
 msgid "You are connected over IPv6"
 msgstr ""
 
-#: include/freshports.php:2529
+#: include/freshports.php:2530
 #, php-format
 msgid "Valid %1$s, %2$s, and %3$s."
 msgstr "Gültiges %1$s, %2$s und %3$s."
 
-#: include/freshports.php:2530
+#: include/freshports.php:2531
 msgid "We like to keep our HTML valid"
 msgstr "Wir möchten unser HTML gültig halten"
 
-#: include/freshports.php:2531
+#: include/freshports.php:2532
 msgid "We like to have valid CSS"
 msgstr "Wir möchten gültiges CSS haben"
 
-#: include/freshports.php:2532
+#: include/freshports.php:2533
 msgid "Valid RSS is good too"
 msgstr "Gültiges RSS ist auch gut"
 
-#: include/freshports.php:2563 include/login.php:15 www/login-totp.php:97
+#: include/freshports.php:2564 include/login.php:15 www/login-totp.php:97
 #: www/login.php:150 www/login.php:233
 msgid "Login"
 msgstr "Anmeldung"
 
-#: include/freshports.php:2571
+#: include/freshports.php:2572
 #, php-format
 msgid "Logged in as %s"
 msgstr "Angemeldet als %s"
 
-#: include/freshports.php:2575
+#: include/freshports.php:2576
 msgid "your email is <a href=\"/bouncing.php\">bouncing</a>"
 msgstr "Ihre E-Mail-Adresse <a href=\"/bouncing.php\">ist nicht erreichbar</a>"
 
-#: include/freshports.php:2578
+#: include/freshports.php:2579
 msgid "Your Account"
 msgstr "Ihr Benutzerkonto"
 
-#: include/freshports.php:2578
+#: include/freshports.php:2579
 msgid "Your account"
 msgstr "Ihr Benutzerkonto"
 
-#: include/freshports.php:2581
+#: include/freshports.php:2582
 msgid "Committer Opt-in"
 msgstr "Committer-Opt-in"
 
-#: include/freshports.php:2581
+#: include/freshports.php:2582
 msgid "Committers can receive reports of Sanity Test Failures"
 msgstr "Committers können Berichte über fehlgeschlagene Sanity-Tests erhalten"
 
-#: include/freshports.php:2585
+#: include/freshports.php:2586
 msgid "Logout"
 msgstr "Abmelden"
 
-#: include/freshports.php:2585
+#: include/freshports.php:2586
 msgid "Logout of the website"
 msgstr "Abmelden von der Website"
 
-#: include/freshports.php:2586
+#: include/freshports.php:2587
 msgid "List of commits you have flagged"
 msgstr "Liste der Commits, die Sie markiert haben"
 
-#: include/freshports.php:2586
+#: include/freshports.php:2587
 msgid "My Flagged Commits"
 msgstr "Meine markierten Commits"
 
-#: include/freshports.php:2588
+#: include/freshports.php:2589
 msgid "Login to the website"
 msgstr "Anmeldung an der Website"
 
-#: include/freshports.php:2588
+#: include/freshports.php:2589
 msgid "User Login"
 msgstr "Benutzeranmeldung"
 
-#: include/freshports.php:2589
+#: include/freshports.php:2590
 msgid "Create account"
 msgstr "Benutzerkonto erzeugen"
 
-#: include/freshports.php:2589
+#: include/freshports.php:2590
 msgid "Create an account"
 msgstr "Erzeuge ein Benutzerkonto"
 
-#: include/freshports.php:2607
+#: include/freshports.php:2608
 msgid "This site"
 msgstr "Diese Website"
 
-#: include/freshports.php:2611
+#: include/freshports.php:2612
 msgid "A bit of background on FreshPorts"
 msgstr "Etwas Hintergrund zu FreshPorts"
 
-#: include/freshports.php:2611
+#: include/freshports.php:2612
 msgid "What is FreshPorts?"
 msgstr "Was ist FreshPorts?"
 
-#: include/freshports.php:2612 www/authors.php:26
+#: include/freshports.php:2613 www/authors.php:26
 msgid "About the authors"
 msgstr "Über die Autoren"
 
-#: include/freshports.php:2612
+#: include/freshports.php:2613
 msgid "Who wrote this stuff?"
 msgstr "Wer hat dies programmiert?"
 
-#: include/freshports.php:2613
+#: include/freshports.php:2614
 msgid "Issues"
 msgstr "Probleme"
 
-#: include/freshports.php:2613
+#: include/freshports.php:2614
 msgid "Report a website problem"
 msgstr "Melde ein Problem auf der Website"
 
-#: include/freshports.php:2614 www/faq.php:32
+#: include/freshports.php:2615 www/faq.php:32
 msgid "FAQ"
 msgstr "FAQ"
 
-#: include/freshports.php:2614 www/faq.php:13
+#: include/freshports.php:2615 www/faq.php:13
 msgid "Frequently Asked Questions"
 msgstr "Häufig gestellte Fragen"
 
-#: include/freshports.php:2615 www/how-big-is-it.php:13
+#: include/freshports.php:2616 www/how-big-is-it.php:13
 msgid "How big is it?"
 msgstr "Wie groß ist es?"
 
-#: include/freshports.php:2615
+#: include/freshports.php:2616
 msgid "How many pages are in this website?"
 msgstr "Wie viele Seiten sind auf dieser Website?"
 
-#: include/freshports.php:2616
+#: include/freshports.php:2617
 msgid "Are you a security researcher? Please read this."
 msgstr "Sine Sie ein Sicherheitsforscher? Bitte lesen Sie dies."
 
-#: include/freshports.php:2616 www/security-policy.php:13
+#: include/freshports.php:2617 www/security-policy.php:13
 msgid "Security Policy"
 msgstr "Sicherheits-Policy"
 
-#: include/freshports.php:2617
+#: include/freshports.php:2618
 msgid "Our privacy statement"
 msgstr "Unsere Datenschutzerklärung"
 
-#: include/freshports.php:2617
+#: include/freshports.php:2618
 msgid "Privacy"
 msgstr "Datenschutz"
 
-#: include/freshports.php:2618
+#: include/freshports.php:2619
 msgid "All the latest FreshPorts news"
 msgstr "Alle letzten FreshPorts-Neuigkeiten"
 
-#: include/freshports.php:2619 www/contact.php:13 www/contact.php:27
+#: include/freshports.php:2620 www/contact.php:13 www/contact.php:27
 msgid "Contact"
 msgstr "Kontakt"
 
-#: include/freshports.php:2619
+#: include/freshports.php:2620
 msgid "Contact details"
 msgstr "Kontakt-Details"
 
-#: include/freshports.php:2629
+#: include/freshports.php:2630
 msgid "Latest Vulnerabilities"
 msgstr "Neueste Sicherheitslücken"
 
-#: include/freshports.php:2635
+#: include/freshports.php:2636
 msgid "All vulnerabilities"
 msgstr "Alle Sicherheitslücken"
 
-#: include/freshports.php:2635
+#: include/freshports.php:2636
 msgid "modified, not new"
 msgstr "modifiziert, nicht neu"
 
-#: include/freshports.php:2636
+#: include/freshports.php:2637
 msgid "Last processed:"
 msgstr "Zuletzt verarbeitet:"
 
-#: include/freshports.php:2648 include/freshports.php:2678
+#: include/freshports.php:2649 include/freshports.php:2679
 msgid "Ports"
 msgstr "Ports"
 
-#: include/freshports.php:2653
+#: include/freshports.php:2654
 msgid "FreshPorts Home page"
 msgstr "FreshPorts-Startseite"
 
-#: include/freshports.php:2653
+#: include/freshports.php:2654
 msgid "Home"
 msgstr "Startseite"
 
-#: include/freshports.php:2655
+#: include/freshports.php:2656
 msgid "All deleted ports"
 msgstr "All gelöschten Ports"
 
-#: include/freshports.php:2655 www/ports-deleted.php:30
+#: include/freshports.php:2656 www/ports-deleted.php:30
 msgid "Deleted ports"
 msgstr "Gelöschte Ports"
 
-#: include/freshports.php:2656 www/sanity_test_failures.php:37
+#: include/freshports.php:2657 www/sanity_test_failures.php:37
 #: www/sanity_test_failures.php:85
 msgid "Sanity Test Failures"
 msgstr "Sanity-Test-Fehler"
 
-#: include/freshports.php:2656
+#: include/freshports.php:2657
 msgid "Things that didn't go quite right..."
 msgstr "Dinge, die nicht ganz richtig gelaufen sind ..."
 
-#: include/freshports.php:2657 www/backend/newsfeeds.php:21
+#: include/freshports.php:2658 www/backend/newsfeeds.php:21
 msgid "Newsfeeds"
 msgstr "Neuigkeiten-Feeds"
 
-#: include/freshports.php:2657
+#: include/freshports.php:2658
 msgid "Newsfeeds for just about everything"
 msgstr "Neuigkeiten-Feeds für so ziemlich alles"
 
-#: include/freshports.php:2670 www/watch-list-maintenance.php:330
+#: include/freshports.php:2671 www/watch-list-maintenance.php:330
 #: www/watch-list-maintenance.php:403
 msgid "Watch Lists"
 msgstr "Beobachtungs-Listen"
 
-#: include/freshports.php:2675 www/pkg_upload.php:100 www/pkg_upload.php:123
+#: include/freshports.php:2676 www/pkg_upload.php:100 www/pkg_upload.php:123
 #: www/pkg_upload.php:146
 msgid "Upload"
 msgstr "Hochladen"
 
-#: include/freshports.php:2675
+#: include/freshports.php:2676
 msgid ""
 "Upload a file containing a list of ports you want to add to your watch list"
 msgstr ""
 "Laden Sie eine Datei hoch, die eine Liste von Ports enthält, die Sie zu "
 "Ihrer Beobachtungsliste hinzufügen möchten"
 
-#: include/freshports.php:2676
+#: include/freshports.php:2677
 msgid "Search through categories for ports to add to your watch list"
 msgstr ""
 "Durchsuchen Sie Kategorien nach Ports, die Sie zu Ihrer Beobachtungsliste "
 "hinzufügen möchten"
 
-#: include/freshports.php:2677
+#: include/freshports.php:2678
 msgid "Maintain"
 msgstr "Verwalten"
 
-#: include/freshports.php:2677
+#: include/freshports.php:2678
 msgid "Maintain your watch list[s]"
 msgstr "Verwalte deine Beobachtungs-Liste[n]"
 
-#: include/freshports.php:2678
+#: include/freshports.php:2679
 msgid "Your list of watched ports"
 msgstr "Deine Liste der beobachteten Ports"
 
-#: include/freshports.php:2679
+#: include/freshports.php:2680
 msgid "A list of news feeds for your watched lists"
 msgstr "Eine Liste von Neuigkeiten-Feeds für deine Beobachtungslisten"
 
-#: include/freshports.php:2679
+#: include/freshports.php:2680
 msgid "Personal Newsfeeds"
 msgstr "Persönliche Neuigkeiten-Feeds"
 
-#: include/freshports.php:2680
+#: include/freshports.php:2681
 msgid "Maintain your list of subscriptions"
 msgstr "Verwalte deine Abonnement-Liste[n]"
 
-#: include/freshports.php:2680
+#: include/freshports.php:2681
 msgid "Report Subscriptions"
 msgstr "Subskriptions-Liste"
 
-#: include/freshports.php:2681
+#: include/freshports.php:2682
 msgid "ABI Package Subscriptions"
 msgstr "ABI-Paket-Abonnements"
 
-#: include/freshports.php:2681
+#: include/freshports.php:2682
 msgid "Maintain your ABI package subscriptions"
 msgstr "Verwalte deine ABI-Paket-Abonnements"
 
-#: include/freshports.php:2694
+#: include/freshports.php:2695
 msgid "Statistics"
 msgstr "Statistiken"
 
-#: include/freshports.php:2699 include/freshports.php:2700
+#: include/freshports.php:2700 include/freshports.php:2701
 msgid "Everyone loves statistics!"
 msgstr "Jeder liebt Statistiken!"
 
-#: include/freshports.php:2699
+#: include/freshports.php:2700
 msgid "Graphs"
 msgstr "Diagramme"
 
-#: include/freshports.php:2700
+#: include/freshports.php:2701
 msgid "NEW Graphs (Javascript)"
 msgstr "NEUE Diagramme (Javascript)"
 
-#: include/freshports.php:2836
+#: include/freshports.php:2837
 msgid "People watching this port, also watch:"
 msgstr "Leute, die diesen Port beobachten, beobachten auch:"
 
-#: include/freshports.php:3144
+#: include/freshports.php:3145
 msgid "Sorry, a database query failed. The error has been logged."
 msgstr ""
 
@@ -3531,6 +3539,84 @@ msgstr "Benutzername:"
 #: www/delete-account.php:177
 msgid "There is no undo for this"
 msgstr "Dies kann nicht rückgängig gemacht werden"
+
+#: www/dependencies.php:43
+msgid "None."
+msgstr ""
+
+#: www/dependencies.php:50
+msgid "direct"
+msgstr ""
+
+#. TRANSLATORS: %s is a link to a port, which needs the port this follows
+#: www/dependencies.php:53
+#, php-format
+msgid "via %s"
+msgstr ""
+
+#: www/dependencies.php:84
+#, fuzzy
+msgid "Port not found"
+msgstr "Ports wurden nicht gefunden."
+
+#. TRANSLATORS: %s is a port, such as dns/dnsmasq
+#: www/dependencies.php:87
+#, fuzzy, php-format
+msgid "All dependencies of %s"
+msgstr "Bau-Abhängigkeiten:"
+
+#: www/dependencies.php:116
+#, fuzzy
+msgid "There is no such port."
+msgstr "Das ist kein Port."
+
+#: www/dependencies.php:120
+#, php-format
+msgid ""
+"These lists include the dependencies of %s, their dependencies, and so on."
+msgstr ""
+
+#: www/dependencies.php:122
+msgid ""
+"A port marked \"direct\" is a dependency of this port. For any other, one of "
+"the ports which need it is shown; there may be more."
+msgstr ""
+
+#: www/dependencies.php:123
+#, fuzzy
+msgid ""
+"Only required and default dependencies are included. Test dependencies are "
+"not."
+msgstr ""
+"HINWEIS: FreshPorts zeigt nur Informationen zu den erforderlichen und den "
+"Standard-Abhängigkeiten an. Optionale Abhängigkeiten werden nicht behandelt."
+
+#: www/dependencies.php:124
+#, fuzzy
+msgid "This is for head, not for a quarterly branch."
+msgstr ""
+"Version dieses Ports, die im aktuellen Quartals-Repository enthalten ist."
+
+#: www/dependencies.php:127
+#, fuzzy, php-format
+msgid "Installed with the package (%d)"
+msgstr "Wählen Sie die Paketgruppe aus"
+
+#: www/dependencies.php:128
+#, fuzzy
+msgid "The runtime and library dependencies."
+msgstr "Dieser Port hat keine Abhängigkeiten."
+
+#: www/dependencies.php:131
+#, php-format
+msgid "Needed to build everything from source (%d)"
+msgstr ""
+
+#: www/dependencies.php:132
+msgid ""
+"The ports above, and everything needed to fetch, extract, patch, and build "
+"this port and all of these ports, without using any packages."
+msgstr ""
 
 #: www/faq.php:14
 #, php-format

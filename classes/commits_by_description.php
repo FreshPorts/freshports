@@ -21,6 +21,24 @@ class CommitsByDescription extends commits {
 		$this->Condition = $Condition;
 	}
 
+	#
+	# The commits to show: one row for each commit which matches the condition,
+	# touches a port, and is on a branch.  Fetch() can display only those.
+	#
+	# Fetch() and GetCountCommits() both use this, so the total agrees with what
+	# is shown.  Fetch() sorts these before it applies LIMIT and OFFSET.  It used
+	# to apply them first, to unsorted rows with one row per port, so the same
+	# search gave different commits each time, and could show "No results found"
+	# when there were hundreds.
+	#
+	function MatchingCommits() {
+		return "
+		  FROM commit_log CL
+		 WHERE " . $this->Condition . "
+		   AND EXISTS (SELECT 1 FROM commit_log_ports    CLP WHERE CLP.commit_log_id = CL.id)
+		   AND EXISTS (SELECT 1 FROM commit_log_branches CLB WHERE CLB.commit_log_id = CL.id)";
+	}
+
 	function Fetch() {
 		$params = array();
 		$sql = "
@@ -71,7 +89,8 @@ class CommitsByDescription extends commits {
 		}
 
 		$sql .= "
-    FROM commit_log_ports, (SELECT * FROM commit_log CL JOIN commit_log_ports CLP on CL.id = CLP.commit_log_id WHERE " . $this->Condition;
+    FROM commit_log_ports, (SELECT CL.* " . $this->MatchingCommits() . "
+                             ORDER BY CL.commit_date DESC, CL.id DESC";
 
 		if ($this->Limit) {
 			$params[] = $this->Limit;
@@ -129,9 +148,7 @@ class CommitsByDescription extends commits {
 		$count = 0;
 		
 		$sql = "-- " . __FILE__ . '::' . __FUNCTION__ . "
-		SELECT count(*) as count 
-		  FROM commit_log CL JOIN commit_log_ports CLP on CL.id = CLP.commit_log_id
-		 WHERE " . $this->Condition;
+		SELECT count(*) as count " . $this->MatchingCommits();
 
 		if ($this->Debug) echo "<pre>$sql</pre>";
 		$result = pg_query_params($this->dbh, $sql, array());

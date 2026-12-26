@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-23 20:39+0000\n"
+"POT-Creation-Date: 2026-12-26 13:24+0000\n"
 "PO-Revision-Date: 2026-12-08 16:07+0300\n"
 "Last-Translator: Yusuf Yaman <nxjoseph@FreeBSD.org>\n"
 "Language-Team: Turkish\n"
@@ -408,7 +408,7 @@ msgid "there is no package for this port: %s"
 msgstr "bu port için bir paket yok: %s"
 
 #: classes/port-display.php:1630 classes/port-display.php:2034
-#: classes/port-display.php:2324 classes/port-display.php:2358
+#: classes/port-display.php:2345 classes/port-display.php:2379
 #: include/freshports.php:1907
 #, php-format
 msgid "Expand this list (%d items)"
@@ -417,8 +417,8 @@ msgstr "Bu listeyi genişlet (%d öge)"
 #: classes/port-display.php:1634 classes/port-display.php:1637
 #: classes/port-display.php:2036 classes/port-display.php:2044
 #: classes/port-display.php:2137 classes/port-display.php:2204
-#: classes/port-display.php:2219 classes/port-display.php:2331
-#: classes/port-display.php:2361 classes/port-display.php:2371
+#: classes/port-display.php:2219 classes/port-display.php:2352
+#: classes/port-display.php:2382 classes/port-display.php:2392
 #: include/freshports.php:1917
 msgid "Collapse this list."
 msgstr "Bu listeyi küçült."
@@ -671,42 +671,50 @@ msgstr ""
 "gösterilmektedir.  <em>Gerekli</em> bölümü için bunu yapmak daha zordu.  "
 "Belki daha sonra..."
 
-#: classes/port-display.php:2286
+#. TRANSLATORS: %1$s is the name of a branch, such as 2026Q4.  %2$s is a link, with the text: head
+#: classes/port-display.php:2301
+#, php-format
+msgid ""
+"On branch %1$s, only ports with a commit on that branch can be listed here.  "
+"For the full list, see this port on %2$s."
+msgstr ""
+
+#: classes/port-display.php:2307
 msgid "Manual pages:"
 msgstr "Kılavuz sayfaları:"
 
-#: classes/port-display.php:2344
+#: classes/port-display.php:2365
 msgid "FreshPorts has no man page information for this port."
 msgstr ""
 "FreshPorts bu port için herhangi bir kılavuz sayfası bilgisine sahip "
 "değildir."
 
-#: classes/port-display.php:2356 classes/port-display.php:2379
+#: classes/port-display.php:2377 classes/port-display.php:2400
 #, php-format
 msgid "as obtained via: %s"
 msgstr "şu yolla elde edildiği şekliyle: %s"
 
-#: classes/port-display.php:2380
+#: classes/port-display.php:2401
 msgid "There is no configure plist information for this port."
 msgstr "Bu port için herhangi bir yapılandırma plist bilgisi bulunmamaktadır."
 
-#: classes/port-display.php:2392
+#: classes/port-display.php:2413
 msgid "Package flavors"
 msgstr "Paket çeşitleri"
 
-#: classes/port-display.php:2392
+#: classes/port-display.php:2413
 msgid "flavor"
 msgstr "çeşit"
 
-#: classes/port-display.php:2392 www/vuxml.php:246
+#: classes/port-display.php:2413 www/vuxml.php:249
 msgid "package"
 msgstr "paket"
 
-#: classes/port-display.php:2404
+#: classes/port-display.php:2425
 msgid "Flavors:"
 msgstr "Çeşitler:"
 
-#: classes/port-display.php:2404
+#: classes/port-display.php:2425
 msgid "there is no flavor information for this port."
 msgstr "bu port için herhangi bir çeşit bilgisi bulunmamaktadır."
 
@@ -742,7 +750,7 @@ msgstr "git"
 msgid "Advanced Searching options"
 msgstr "Gelişmiş Arama seçenekleri"
 
-#: classes/searches.php:41 www/vuxml.php:305
+#: classes/searches.php:41 www/vuxml.php:310
 msgid "more..."
 msgstr "daha fazla..."
 
@@ -1668,7 +1676,7 @@ msgstr "kategori"
 #: include/freshports_page_expiration_ports.php:64
 #: include/freshports_page_expiration_ports.php:76
 #: include/freshports_page_list_ports.php:414
-#: include/freshports_page_list_ports.php:426 www/ports-conflicts.php:34
+#: include/freshports_page_list_ports.php:426 www/ports-conflicts.php:128
 #: www/vuxml.php:203 www/watch.php:154 www/watch.php:161
 msgid "port"
 msgstr "port"
@@ -2840,7 +2848,7 @@ msgid "Count"
 msgstr "Sayı"
 
 #: www/categories.php:135 www/categories.php:137 www/faq.php:397
-#: www/report-subscriptions.php:180 www/vuxml.php:151 www/vuxml.php:355
+#: www/report-subscriptions.php:180 www/vuxml.php:151 www/vuxml.php:360
 msgid "Description"
 msgstr "Açıklama"
 
@@ -2965,7 +2973,7 @@ msgstr ""
 msgid "Added"
 msgstr "Eklendi"
 
-#: www/category-history.php:194 www/vuxml.php:354
+#: www/category-history.php:194 www/vuxml.php:359
 msgid "Date"
 msgstr "Tarih"
 
@@ -4727,7 +4735,7 @@ msgstr "Paket Adı"
 msgid "Latest Link"
 msgstr "En yeni bağlantı"
 
-#: www/faq.php:577 www/ports-conflicts.php:34 www/search.php:1230
+#: www/faq.php:577 www/ports-conflicts.php:128 www/search.php:1230
 msgid "Maintainer"
 msgstr "Sorumlu"
 
@@ -6587,24 +6595,24 @@ msgstr "Bozuk portlar"
 msgid "These are the broken ports"
 msgstr "Bunlar bozuk portlar"
 
-#: www/ports-conflicts.php:34
+#: www/ports-conflicts.php:128
 msgid "conflicts with"
 msgstr "ile çakışıyor"
 
-#: www/ports-conflicts.php:37
+#: www/ports-conflicts.php:136
 msgid "conflicts with:"
 msgstr "ile çakışıyor:"
 
-#: www/ports-conflicts.php:77
+#: www/ports-conflicts.php:177
 msgid "FreshPorts Conflict Matches"
 msgstr "FreshPorts Eşleşen Çakışmalar"
 
-#: www/ports-conflicts.php:79
+#: www/ports-conflicts.php:179
 #, fuzzy
 msgid "This list was last updated at:"
 msgstr "Bu durum en son %s tarihinde güncellendi"
 
-#: www/ports-conflicts.php:81
+#: www/ports-conflicts.php:181
 msgid ""
 "Please look for the ports you maintain, and verify the conflicts are what "
 "you expect.  The middle column is the port you maintain. The right hand "
@@ -6614,7 +6622,7 @@ msgstr ""
 "gerektiği gibi olduğunu doğrulayın. Ortadaki sütün, bakımını yaptığınız "
 "porttur. Sağ taraftaki sütunlar çakışan paketleri gösterir."
 
-#: www/ports-conflicts.php:83
+#: www/ports-conflicts.php:183
 #, php-format
 msgid "Please report any issues to %s"
 msgstr "Lütfen herhangi bir sorunu %s'ya raporlayın"
@@ -7347,46 +7355,46 @@ msgstr "Tarihe göre tüm güvenlik açıklıklarını sırala"
 msgid "These are the vulnerabilities relating to the commit you have selected:"
 msgstr "Bunlar, seçmiş olduğunuz commit ile ilgili güvenlik açıklarıdır:"
 
-#: www/vuxml.php:151 www/vuxml.php:305
+#: www/vuxml.php:151 www/vuxml.php:310
 msgid "VuXML ID"
 msgstr "VuXML NO"
 
-#: www/vuxml.php:244 www/vuxml.php:353
+#: www/vuxml.php:247 www/vuxml.php:358
 msgid "VuXML entries as processed by FreshPorts"
 msgstr "FreshPorts tarafından işlenilen VuXML girdileri"
 
-#: www/vuxml.php:248
+#: www/vuxml.php:251
 msgid "vuln count<br>[blank means (1)]"
 msgstr "güvenlik açığı sayısı<br>[boş olması (1) anlamına gelir]"
 
-#: www/vuxml.php:249 www/vuxml.php:356
+#: www/vuxml.php:252 www/vuxml.php:361
 msgid "Port(s)"
 msgstr "Port(lar)"
 
-#: www/vuxml.php:278
+#: www/vuxml.php:281
 #, php-format
 msgid "Number of packages: %d"
 msgstr "Paket sayısı: %d"
 
-#: www/vuxml.php:279 www/vuxml.php:382
+#: www/vuxml.php:282 www/vuxml.php:387
 #, php-format
 msgid "Number of vulns: %d"
 msgstr "Güvenlik açıklarının sayısı: %d"
 
-#: www/vuxml.php:314
+#: www/vuxml.php:319
 msgid "more detail"
 msgstr "daha fazla"
 
-#: www/vuxml.php:345
+#: www/vuxml.php:350
 msgid "no vulnerabilities found.  it looks as if the data is missing."
 msgstr "hiçbir güvenlik açığı bulunmadı. sanki veri eksik gibi görünüyor."
 
-#: www/vuxml.php:381
+#: www/vuxml.php:386
 #, php-format
 msgid "Number of vulns/ports: %d"
 msgstr "Güvenlik açıklı portların sayısı: %d"
 
-#: www/vuxml.php:383
+#: www/vuxml.php:388
 msgid "A date marked with <sup>*</sup> indicates an updated vuxml entry."
 msgstr ""
 "<sup>*</sup> ile işaretlenen bir tarih, güncellenmiş bir vuxml kaydını belli "

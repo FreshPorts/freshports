@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-23 20:39+0000\n"
+"POT-Creation-Date: 2026-12-26 13:24+0000\n"
 "PO-Revision-Date: 2026-10-04 21:34-0700\n"
 "Last-Translator: Gustavo Nobrega <gustavofn@gmail.com>\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -399,7 +399,7 @@ msgid "there is no package for this port: %s"
 msgstr "não há pacote para este port: %s"
 
 #: classes/port-display.php:1630 classes/port-display.php:2034
-#: classes/port-display.php:2324 classes/port-display.php:2358
+#: classes/port-display.php:2345 classes/port-display.php:2379
 #: include/freshports.php:1907
 #, php-format
 msgid "Expand this list (%d items)"
@@ -408,8 +408,8 @@ msgstr "Expandir esta lista (%d itens)"
 #: classes/port-display.php:1634 classes/port-display.php:1637
 #: classes/port-display.php:2036 classes/port-display.php:2044
 #: classes/port-display.php:2137 classes/port-display.php:2204
-#: classes/port-display.php:2219 classes/port-display.php:2331
-#: classes/port-display.php:2361 classes/port-display.php:2371
+#: classes/port-display.php:2219 classes/port-display.php:2352
+#: classes/port-display.php:2382 classes/port-display.php:2392
 #: include/freshports.php:1917
 msgid "Collapse this list."
 msgstr "Recolher esta lista."
@@ -661,41 +661,49 @@ msgstr ""
 "em>. Foi mais difícil fazer isso para a seção <em>Exigido</em>. Talvez mais "
 "tarde..."
 
-#: classes/port-display.php:2286
+#. TRANSLATORS: %1$s is the name of a branch, such as 2026Q4.  %2$s is a link, with the text: head
+#: classes/port-display.php:2301
+#, php-format
+msgid ""
+"On branch %1$s, only ports with a commit on that branch can be listed here.  "
+"For the full list, see this port on %2$s."
+msgstr ""
+
+#: classes/port-display.php:2307
 msgid "Manual pages:"
 msgstr "Páginas de manual:"
 
-#: classes/port-display.php:2344
+#: classes/port-display.php:2365
 msgid "FreshPorts has no man page information for this port."
 msgstr ""
 "O FreshPorts não possui informações de página de manual para este port."
 
-#: classes/port-display.php:2356 classes/port-display.php:2379
+#: classes/port-display.php:2377 classes/port-display.php:2400
 #, php-format
 msgid "as obtained via: %s"
 msgstr "conforme obtido via: %s"
 
-#: classes/port-display.php:2380
+#: classes/port-display.php:2401
 msgid "There is no configure plist information for this port."
 msgstr "Não há informações de configure plist para este port."
 
-#: classes/port-display.php:2392
+#: classes/port-display.php:2413
 msgid "Package flavors"
 msgstr "Flavors do pacote"
 
-#: classes/port-display.php:2392
+#: classes/port-display.php:2413
 msgid "flavor"
 msgstr "flavor"
 
-#: classes/port-display.php:2392 www/vuxml.php:246
+#: classes/port-display.php:2413 www/vuxml.php:249
 msgid "package"
 msgstr "pacote"
 
-#: classes/port-display.php:2404
+#: classes/port-display.php:2425
 msgid "Flavors:"
 msgstr "Flavors:"
 
-#: classes/port-display.php:2404
+#: classes/port-display.php:2425
 msgid "there is no flavor information for this port."
 msgstr "não há informações de flavor para este port."
 
@@ -731,7 +739,7 @@ msgstr "ir"
 msgid "Advanced Searching options"
 msgstr "Opções de busca avançada"
 
-#: classes/searches.php:41 www/vuxml.php:305
+#: classes/searches.php:41 www/vuxml.php:310
 msgid "more..."
 msgstr "mais..."
 
@@ -1640,7 +1648,7 @@ msgstr "categoria"
 #: include/freshports_page_expiration_ports.php:64
 #: include/freshports_page_expiration_ports.php:76
 #: include/freshports_page_list_ports.php:414
-#: include/freshports_page_list_ports.php:426 www/ports-conflicts.php:34
+#: include/freshports_page_list_ports.php:426 www/ports-conflicts.php:128
 #: www/vuxml.php:203 www/watch.php:154 www/watch.php:161
 msgid "port"
 msgstr "port"
@@ -2795,7 +2803,7 @@ msgid "Count"
 msgstr "Contagem"
 
 #: www/categories.php:135 www/categories.php:137 www/faq.php:397
-#: www/report-subscriptions.php:180 www/vuxml.php:151 www/vuxml.php:355
+#: www/report-subscriptions.php:180 www/vuxml.php:151 www/vuxml.php:360
 msgid "Description"
 msgstr "Descrição"
 
@@ -2908,7 +2916,7 @@ msgstr ""
 msgid "Added"
 msgstr "Port Adicionado:"
 
-#: www/category-history.php:194 www/vuxml.php:354
+#: www/category-history.php:194 www/vuxml.php:359
 msgid "Date"
 msgstr "Data"
 
@@ -4629,7 +4637,7 @@ msgstr "Nome do Pacote"
 msgid "Latest Link"
 msgstr "Link Mais Recente"
 
-#: www/faq.php:577 www/ports-conflicts.php:34 www/search.php:1230
+#: www/faq.php:577 www/ports-conflicts.php:128 www/search.php:1230
 msgid "Maintainer"
 msgstr "Mantenedor"
 
@@ -6485,24 +6493,24 @@ msgstr "Ports quebrados"
 msgid "These are the broken ports"
 msgstr "Estes são os ports quebrados"
 
-#: www/ports-conflicts.php:34
+#: www/ports-conflicts.php:128
 msgid "conflicts with"
 msgstr "conflita com"
 
-#: www/ports-conflicts.php:37
+#: www/ports-conflicts.php:136
 msgid "conflicts with:"
 msgstr "conflita com:"
 
-#: www/ports-conflicts.php:77
+#: www/ports-conflicts.php:177
 msgid "FreshPorts Conflict Matches"
 msgstr "Correspondências de conflitos do FreshPorts"
 
-#: www/ports-conflicts.php:79
+#: www/ports-conflicts.php:179
 #, fuzzy
 msgid "This list was last updated at:"
 msgstr "Este status foi atualizado pela última vez às %s"
 
-#: www/ports-conflicts.php:81
+#: www/ports-conflicts.php:181
 msgid ""
 "Please look for the ports you maintain, and verify the conflicts are what "
 "you expect.  The middle column is the port you maintain. The right hand "
@@ -6512,7 +6520,7 @@ msgstr ""
 "são os esperados. A coluna do meio é o port que você mantém. A coluna da "
 "direita são os conflitos."
 
-#: www/ports-conflicts.php:83
+#: www/ports-conflicts.php:183
 #, php-format
 msgid "Please report any issues to %s"
 msgstr "Por favor, relate quaisquer problemas para %s"
@@ -7243,47 +7251,47 @@ msgid "These are the vulnerabilities relating to the commit you have selected:"
 msgstr ""
 "Estas são as vulnerabilidades relacionadas ao commit que você selecionou:"
 
-#: www/vuxml.php:151 www/vuxml.php:305
+#: www/vuxml.php:151 www/vuxml.php:310
 msgid "VuXML ID"
 msgstr "ID VuXML"
 
-#: www/vuxml.php:244 www/vuxml.php:353
+#: www/vuxml.php:247 www/vuxml.php:358
 msgid "VuXML entries as processed by FreshPorts"
 msgstr "Entradas VuXML processadas pelo FreshPorts"
 
-#: www/vuxml.php:248
+#: www/vuxml.php:251
 msgid "vuln count<br>[blank means (1)]"
 msgstr "contagem de vulnerabilidades<br>[em branco significa (1)]"
 
-#: www/vuxml.php:249 www/vuxml.php:356
+#: www/vuxml.php:252 www/vuxml.php:361
 msgid "Port(s)"
 msgstr "Port(s)"
 
-#: www/vuxml.php:278
+#: www/vuxml.php:281
 #, php-format
 msgid "Number of packages: %d"
 msgstr "Número de pacotes: %d"
 
-#: www/vuxml.php:279 www/vuxml.php:382
+#: www/vuxml.php:282 www/vuxml.php:387
 #, php-format
 msgid "Number of vulns: %d"
 msgstr "Número de vulnerabilidades: %d"
 
-#: www/vuxml.php:314
+#: www/vuxml.php:319
 msgid "more detail"
 msgstr "mais detalhes"
 
-#: www/vuxml.php:345
+#: www/vuxml.php:350
 msgid "no vulnerabilities found.  it looks as if the data is missing."
 msgstr ""
 "nenhuma vulnerabilidade encontrada.  parece que os dados estão ausentes."
 
-#: www/vuxml.php:381
+#: www/vuxml.php:386
 #, php-format
 msgid "Number of vulns/ports: %d"
 msgstr "Número de vulnerabilidades/ports: %d"
 
-#: www/vuxml.php:383
+#: www/vuxml.php:388
 msgid "A date marked with <sup>*</sup> indicates an updated vuxml entry."
 msgstr "Uma data marcada com <sup>*</sup> indica uma entrada vuxml atualizada."
 

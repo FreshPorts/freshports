@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: freshports\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-23 20:39+0000\n"
+"POT-Creation-Date: 2026-12-26 13:24+0000\n"
 "PO-Revision-Date: 2026-11-19 22:47+0800\n"
 "Last-Translator: ykla <yklaxds@gmail.com>\n"
 "Language-Team: ykla <yklaxds@gmail.com>\n"
@@ -387,7 +387,7 @@ msgid "there is no package for this port: %s"
 msgstr "此 Port 没有对应的软件包：%s"
 
 #: classes/port-display.php:1630 classes/port-display.php:2034
-#: classes/port-display.php:2324 classes/port-display.php:2358
+#: classes/port-display.php:2345 classes/port-display.php:2379
 #: include/freshports.php:1907
 #, php-format
 msgid "Expand this list (%d items)"
@@ -396,8 +396,8 @@ msgstr "展开此列表（%d 项）"
 #: classes/port-display.php:1634 classes/port-display.php:1637
 #: classes/port-display.php:2036 classes/port-display.php:2044
 #: classes/port-display.php:2137 classes/port-display.php:2204
-#: classes/port-display.php:2219 classes/port-display.php:2331
-#: classes/port-display.php:2361 classes/port-display.php:2371
+#: classes/port-display.php:2219 classes/port-display.php:2352
+#: classes/port-display.php:2382 classes/port-display.php:2392
 #: include/freshports.php:1917
 msgid "Collapse this list."
 msgstr "收起此列表。"
@@ -640,40 +640,48 @@ msgstr ""
 "已删除的 Port 仅显示在<em>依赖此 Port 的 Port</em>部分之下。对于<em>依赖</em>"
 "部分，实现起来更难。或许以后会做……"
 
-#: classes/port-display.php:2286
+#. TRANSLATORS: %1$s is the name of a branch, such as 2026Q4.  %2$s is a link, with the text: head
+#: classes/port-display.php:2301
+#, php-format
+msgid ""
+"On branch %1$s, only ports with a commit on that branch can be listed here.  "
+"For the full list, see this port on %2$s."
+msgstr ""
+
+#: classes/port-display.php:2307
 msgid "Manual pages:"
 msgstr "手册页："
 
-#: classes/port-display.php:2344
+#: classes/port-display.php:2365
 msgid "FreshPorts has no man page information for this port."
 msgstr "FreshPorts 没有此 Port 的手册页信息。"
 
-#: classes/port-display.php:2356 classes/port-display.php:2379
+#: classes/port-display.php:2377 classes/port-display.php:2400
 #, php-format
 msgid "as obtained via: %s"
 msgstr "获取方式：%s"
 
-#: classes/port-display.php:2380
+#: classes/port-display.php:2401
 msgid "There is no configure plist information for this port."
 msgstr "此 Port 没有 configure plist 信息。"
 
-#: classes/port-display.php:2392
+#: classes/port-display.php:2413
 msgid "Package flavors"
 msgstr "软件包 flavor"
 
-#: classes/port-display.php:2392
+#: classes/port-display.php:2413
 msgid "flavor"
 msgstr "flavor"
 
-#: classes/port-display.php:2392 www/vuxml.php:246
+#: classes/port-display.php:2413 www/vuxml.php:249
 msgid "package"
 msgstr "软件包"
 
-#: classes/port-display.php:2404
+#: classes/port-display.php:2425
 msgid "Flavors:"
 msgstr "Flavors："
 
-#: classes/port-display.php:2404
+#: classes/port-display.php:2425
 msgid "there is no flavor information for this port."
 msgstr "此 Port 没有 flavor 信息。"
 
@@ -708,7 +716,7 @@ msgstr "搜索"
 msgid "Advanced Searching options"
 msgstr "高级搜索选项"
 
-#: classes/searches.php:41 www/vuxml.php:305
+#: classes/searches.php:41 www/vuxml.php:310
 msgid "more..."
 msgstr "更多……"
 
@@ -1595,7 +1603,7 @@ msgstr "分类"
 #: include/freshports_page_expiration_ports.php:64
 #: include/freshports_page_expiration_ports.php:76
 #: include/freshports_page_list_ports.php:414
-#: include/freshports_page_list_ports.php:426 www/ports-conflicts.php:34
+#: include/freshports_page_list_ports.php:426 www/ports-conflicts.php:128
 #: www/vuxml.php:203 www/watch.php:154 www/watch.php:161
 msgid "port"
 msgstr "Port"
@@ -2687,7 +2695,7 @@ msgid "Count"
 msgstr "数量"
 
 #: www/categories.php:135 www/categories.php:137 www/faq.php:397
-#: www/report-subscriptions.php:180 www/vuxml.php:151 www/vuxml.php:355
+#: www/report-subscriptions.php:180 www/vuxml.php:151 www/vuxml.php:360
 msgid "Description"
 msgstr "描述"
 
@@ -2798,7 +2806,7 @@ msgstr ""
 msgid "Added"
 msgstr "已添加"
 
-#: www/category-history.php:194 www/vuxml.php:354
+#: www/category-history.php:194 www/vuxml.php:359
 msgid "Date"
 msgstr "日期"
 
@@ -4380,7 +4388,7 @@ msgstr "软件包名称"
 msgid "Latest Link"
 msgstr "最新链接"
 
-#: www/faq.php:577 www/ports-conflicts.php:34 www/search.php:1230
+#: www/faq.php:577 www/ports-conflicts.php:128 www/search.php:1230
 msgid "Maintainer"
 msgstr "维护者"
 
@@ -6088,24 +6096,24 @@ msgstr "已损坏 Port"
 msgid "These are the broken ports"
 msgstr "这些是已损坏的 Port"
 
-#: www/ports-conflicts.php:34
+#: www/ports-conflicts.php:128
 msgid "conflicts with"
 msgstr "冲突对象"
 
-#: www/ports-conflicts.php:37
+#: www/ports-conflicts.php:136
 msgid "conflicts with:"
 msgstr "冲突对象："
 
-#: www/ports-conflicts.php:77
+#: www/ports-conflicts.php:177
 msgid "FreshPorts Conflict Matches"
 msgstr "FreshPorts 冲突匹配"
 
-#: www/ports-conflicts.php:79
+#: www/ports-conflicts.php:179
 #, fuzzy
 msgid "This list was last updated at:"
 msgstr "此状态最后更新于 %s"
 
-#: www/ports-conflicts.php:81
+#: www/ports-conflicts.php:181
 msgid ""
 "Please look for the ports you maintain, and verify the conflicts are what "
 "you expect.  The middle column is the port you maintain. The right hand "
@@ -6114,7 +6122,7 @@ msgstr ""
 "请查找您维护的 Port，并确认冲突与您的预期相符。中间一列是您维护的 Port，右侧"
 "一列是冲突项。"
 
-#: www/ports-conflicts.php:83
+#: www/ports-conflicts.php:183
 #, php-format
 msgid "Please report any issues to %s"
 msgstr "如有任何问题，请报告给 %s"
@@ -6811,46 +6819,46 @@ msgstr "按日期列出所有漏洞"
 msgid "These are the vulnerabilities relating to the commit you have selected:"
 msgstr "以下是与您所选提交相关的漏洞："
 
-#: www/vuxml.php:151 www/vuxml.php:305
+#: www/vuxml.php:151 www/vuxml.php:310
 msgid "VuXML ID"
 msgstr "VuXML ID"
 
-#: www/vuxml.php:244 www/vuxml.php:353
+#: www/vuxml.php:247 www/vuxml.php:358
 msgid "VuXML entries as processed by FreshPorts"
 msgstr "经 FreshPorts 处理的 VuXML 条目"
 
-#: www/vuxml.php:248
+#: www/vuxml.php:251
 msgid "vuln count<br>[blank means (1)]"
 msgstr "漏洞数量<br>（留空表示 (1)）"
 
-#: www/vuxml.php:249 www/vuxml.php:356
+#: www/vuxml.php:252 www/vuxml.php:361
 msgid "Port(s)"
 msgstr "Port"
 
-#: www/vuxml.php:278
+#: www/vuxml.php:281
 #, php-format
 msgid "Number of packages: %d"
 msgstr "软件包数量：%d"
 
-#: www/vuxml.php:279 www/vuxml.php:382
+#: www/vuxml.php:282 www/vuxml.php:387
 #, php-format
 msgid "Number of vulns: %d"
 msgstr "漏洞数量：%d"
 
-#: www/vuxml.php:314
+#: www/vuxml.php:319
 msgid "more detail"
 msgstr "更多详情"
 
-#: www/vuxml.php:345
+#: www/vuxml.php:350
 msgid "no vulnerabilities found.  it looks as if the data is missing."
 msgstr "未发现漏洞。看起来是数据缺失了。"
 
-#: www/vuxml.php:381
+#: www/vuxml.php:386
 #, php-format
 msgid "Number of vulns/ports: %d"
 msgstr "漏洞/Port 数量：%d"
 
-#: www/vuxml.php:383
+#: www/vuxml.php:388
 msgid "A date marked with <sup>*</sup> indicates an updated vuxml entry."
 msgstr "带有 <sup>*</sup> 标记的日期表示对应的 VuXML 条目已更新。"
 

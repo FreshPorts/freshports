@@ -264,6 +264,11 @@ form.watch-icon button {
   padding: 5px;
 }
 
+/* the words beside a search option which does not apply - see javascript/search.js */
+.option-disabled {
+  opacity: 0.55;
+}
+
 /* following nested under body for specificity */
 body .gsc-control-cse, body .gsc-input-box {
   background-color: inherit;

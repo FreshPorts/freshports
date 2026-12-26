@@ -1282,10 +1282,10 @@ if (file_exists(CATEGORIES_CACHE_LIST)) {
 <table class="search-options bordered">
 <tr>
 <td>
-	<INPUT TYPE=checkbox <?php if ($deleted == INCLUDE_DELETED_PORTS) echo 'CHECKED'; ?> VALUE=<?php echo INCLUDE_DELETED_PORTS; ?> NAME=deleted> <?php echo _('Include deleted ports'); ?>
+	<label><INPUT TYPE=checkbox <?php if ($deleted == INCLUDE_DELETED_PORTS) echo 'CHECKED'; ?> VALUE=<?php echo INCLUDE_DELETED_PORTS; ?> NAME=deleted> <?php echo _('Include deleted ports'); ?></label>
 </td>
 <td>
-	<INPUT TYPE=checkbox <?php if ($casesensitivity == "casesensitive")   echo 'CHECKED'; ?> VALUE=casesensitive   NAME=casesensitivity> <?php echo _('Case sensitive search'); ?>
+	<label><INPUT TYPE=checkbox <?php if ($casesensitivity == "casesensitive")   echo 'CHECKED'; ?> VALUE=casesensitive   NAME=casesensitivity> <?php echo _('Case sensitive search'); ?></label>
 </td>
 <td>
 	<?php echo _('Sort by:'); ?> <SELECT name="orderby">
@@ -1304,20 +1304,20 @@ if (file_exists(CATEGORIES_CACHE_LIST)) {
 </td>
 </tr><tr>
 <td colspan="4">
-	<INPUT TYPE=checkbox <?php if ($include_src_commits == INCLUDE_SRC_COMMITS) echo 'CHECKED'; ?> VALUE=<?php echo INCLUDE_SRC_COMMITS; ?> NAME=<?php echo INCLUDE_SRC_COMMITS; ?>> <?php echo _('Include /src tree'); ?>
+	<label><INPUT TYPE=checkbox <?php if ($include_src_commits == INCLUDE_SRC_COMMITS) echo 'CHECKED'; ?> VALUE=<?php echo INCLUDE_SRC_COMMITS; ?> NAME=<?php echo INCLUDE_SRC_COMMITS; ?>> <?php echo _('Include /src tree'); ?></label>
 </td>
 </tr>
 <tr><td colspan="2">
   <?php echo _('<b>Output format</b>:'); ?><br>
-  <input type="radio" name="format" value="<?php echo OUTPUT_FORMAT_HTML       . '"'; if ($output_format == OUTPUT_FORMAT_HTML)       echo ' checked'; ?>> HTML<br>
-  <input type="radio" name="format" value="<?php echo OUTPUT_FORMAT_PLAIN_TEXT . '"'; if ($output_format == OUTPUT_FORMAT_PLAIN_TEXT) echo ' checked'; ?>> <?php echo _('Plain Text'); ?><br>
-  <input type="radio" name="format" value="<?php echo OUTPUT_FORMAT_DEPENDS    . '"'; if ($output_format == OUTPUT_FORMAT_DEPENDS)    echo ' checked'; ?>> <?php echo _('Depends (only works with <b>Port Name</b>)'); ?><br>
+  <label><input type="radio" name="format" value="<?php echo OUTPUT_FORMAT_HTML       . '"'; if ($output_format == OUTPUT_FORMAT_HTML)       echo ' checked'; ?>> HTML</label><br>
+  <label><input type="radio" name="format" value="<?php echo OUTPUT_FORMAT_PLAIN_TEXT . '"'; if ($output_format == OUTPUT_FORMAT_PLAIN_TEXT) echo ' checked'; ?>> <?php echo _('Plain Text'); ?></label><br>
+  <label><input type="radio" name="format" value="<?php echo OUTPUT_FORMAT_DEPENDS    . '"'; if ($output_format == OUTPUT_FORMAT_DEPENDS)    echo ' checked'; ?>> <?php echo _('Depends (only works with <b>Port Name</b>)'); ?></label><br>
 </td>
 <td>
 <INPUT TYPE=checkbox VALUE=1   NAME=effort> <?php echo _('Maximum Effort'); ?>
 </td>
 <td>
-<INPUT TYPE=checkbox <?php if ($minimal_output == "1")   echo 'CHECKED'; ?> VALUE=1   NAME=minimal> <?php echo _('Minimal output'); ?>
+<label><INPUT TYPE=checkbox <?php if ($minimal_output == "1")   echo 'CHECKED'; ?> VALUE=1   NAME=minimal> <?php echo _('Minimal output'); ?></label>
 </td>
 </tr>
 <tr>
@@ -1344,13 +1344,19 @@ if (file_exists(CATEGORIES_CACHE_LIST)) {
 </table>
 </form>
 
+<?php
+	# greys out the options which do not apply to the chosen field
+	$search_js_version = substr(hash_file('sha1', $_SERVER['DOCUMENT_ROOT'] . '/javascript/search.js'), 0, 8);
+?>
+<script src="/javascript/search.js?v=<?php echo $search_js_version; ?>" defer></script>
+
 <h2><?php echo _('Notes'); ?></h2>
 <ul>
+<li><small><?php echo _('Options which do not apply to the chosen field are greyed out.'); ?></small></li>
 <li><small><?php echo _('Case sensitivity is ignored for "sounds like" and output is ordered by the soundex.'); ?></small></li>
 <li><small><?php echo _("When searching on 'Message ID', the type of match is ignored."); ?></small></li>
-<li><small><?php echo _("When searching on 'Commit Message' only 'containing' is used."); ?></small></li>
-<li><small><?php echo _("When searching by 'Under a pathname', your path must start with something like /ports/, /doc/, or /src/. All commits under that point will be returned. The selected match type is ignored and defaults to 'Starts with'."); ?></small></li>
-<li><small><?php echo _("Searching for 'sounds like' is only valid for Author Email, Author Name, Committer Email, Committer Name, Maintainer, Package Name, and Port Name - but I'm not sure it is indexed properly. Ask Dan about that."); ?></small></li>
+<li><small><?php echo _("When searching by 'Under a pathname', your path must start with something like /ports/, /doc/, or /src/. All commits under that point will be returned, unless you choose 'equal to'."); ?></small></li>
+<li><small><?php echo _("Searching for 'sounds like' is only valid for Author Email, Author Name, Committer Email, Committer Name, Maintainer, and Port Name - but I'm not sure it is indexed properly. Ask Dan about that."); ?></small></li>
 </ul>
 
 <?php

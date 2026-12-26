@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-26 13:24+0000\n"
+"POT-Creation-Date: 2026-12-26 15:35+0000\n"
 "PO-Revision-Date: 2026-10-07 15:13+0200\n"
 "Last-Translator: Stefan Esser <se@freebsd.org>\n"
 "Language-Team: German <translation-team-de@lists.sourceforge.net>\n"
@@ -736,21 +736,30 @@ msgstr ""
 msgid "Sanity test results:"
 msgstr "Ergebnis des Sanity-Tests"
 
-#: classes/searches.php:38
+#: classes/searches.php:43
 msgid "Search ports"
 msgstr "Suche Ports"
 
-#: classes/searches.php:39
+#: classes/searches.php:44
 msgid "go"
 msgstr "los"
 
-#: classes/searches.php:41
+#: classes/searches.php:46
 msgid "Advanced Searching options"
 msgstr "Erweiterte Such-Optionen"
 
-#: classes/searches.php:41 www/vuxml.php:310
+#: classes/searches.php:46 www/vuxml.php:310
 msgid "more..."
 msgstr "Mehr ..."
+
+#: classes/searches.php:47 include/freshports.php:2654
+#: include/freshports.php:2676 www/categories.php:15
+msgid "Categories"
+msgstr "Kategorien"
+
+#: classes/searches.php:47 include/freshports.php:2654
+msgid "List of all Port categories"
+msgstr "Liste aller Port-Kategorien"
 
 #: classes/vuxml.php:86
 msgid "Discovery"
@@ -1310,7 +1319,7 @@ msgid "Number of commits found: %d"
 msgstr "Anzahl der gefundenen Commits: %d"
 
 #: include/freshports.php:2070 rewrite/missing-non-port.php:168
-#: www/sanity_test_failures.php:189 www/search.php:1419 www/search.php:1436
+#: www/sanity_test_failures.php:189 www/search.php:1425 www/search.php:1442
 #, php-format
 msgid "(showing only %d on this page)"
 msgstr "(nur %d auf dieser Seite angezeigt)"
@@ -1530,15 +1539,6 @@ msgstr "FreshPorts-Startseite"
 #: include/freshports.php:2653
 msgid "Home"
 msgstr "Startseite"
-
-#: include/freshports.php:2654 include/freshports.php:2676
-#: www/categories.php:15
-msgid "Categories"
-msgstr "Kategorien"
-
-#: include/freshports.php:2654
-msgid "List of all Port categories"
-msgstr "Liste aller Port-Kategorien"
 
 #: include/freshports.php:2655
 msgid "All deleted ports"
@@ -3390,7 +3390,7 @@ msgstr "Keine Commits für dieses Datum gefunden"
 msgid "Latest commits"
 msgstr "Neueste Commits"
 
-#: www/date.php:211 www/date.php:237 www/search.php:1417
+#: www/date.php:211 www/date.php:237 www/search.php:1423
 #, php-format
 msgid "Number of commits: %d"
 msgstr "Anzahl der Commits: %d"
@@ -5751,7 +5751,7 @@ msgstr ""
 "etwa %2$s%% der Seiten auf %3$s"
 
 # „Notizen“ oder „Hinweise“?
-#: www/how-big-is-it.php:372 www/search.php:1347
+#: www/how-big-is-it.php:372 www/search.php:1353
 msgid "Notes"
 msgstr "Hinweise"
 
@@ -6956,7 +6956,7 @@ msgstr ""
 "nicht geöffnet werden konnte. Die Suchergebnisse sind dadurch aber nicht "
 "beeinträchtigt."
 
-#: www/search.php:1168 www/search.php:1393
+#: www/search.php:1168 www/search.php:1399
 msgid "No results found"
 msgstr "Kein Ergebnis gefunden"
 
@@ -7089,7 +7089,11 @@ msgstr "Minimale Ausgabe"
 msgid "<b>Branch</b>:"
 msgstr "<b>Zweig</b>:"
 
-#: www/search.php:1349
+#: www/search.php:1355
+msgid "Options which do not apply to the chosen field are greyed out."
+msgstr ""
+
+#: www/search.php:1356
 msgid ""
 "Case sensitivity is ignored for \"sounds like\" and output is ordered by the "
 "soundex."
@@ -7097,53 +7101,49 @@ msgstr ""
 "Die Groß-/Kleinschreibung wird bei 'klingt wie' ignoriert und die Ausgabe "
 "ist in 'soundex'-Reihenfolge sortiert."
 
-#: www/search.php:1350
+#: www/search.php:1357
 msgid "When searching on 'Message ID', the type of match is ignored."
 msgstr ""
 "Wenn nach einer Nachrichten-ID gesucht wird, dann wird die Art des "
 "Vergleichs ignoriert."
 
-#: www/search.php:1351
-msgid "When searching on 'Commit Message' only 'containing' is used."
-msgstr ""
-"Wenn nach einer 'Commit-Nachricht' gesucht wird, dann wird nur 'enthält' "
-"benutzt."
-
-#: www/search.php:1352
+#: www/search.php:1358
+#, fuzzy
 msgid ""
 "When searching by 'Under a pathname', your path must start with something "
 "like /ports/, /doc/, or /src/. All commits under that point will be "
-"returned. The selected match type is ignored and defaults to 'Starts with'."
+"returned, unless you choose 'equal to'."
 msgstr ""
 "Wenn nach „Unter einem Pfadnamen“ gesucht wird, dann muss der Pfad mit etwas "
 "wie /ports/, /doc/ oder /src/ beginnen. Alle Commits unter dem abgegebenen "
 "Pfad werden angezeigt. Der Vergleichs-Typ wird ignoriert und es wird "
 "'beginnt mit' verwendet."
 
-#: www/search.php:1353
+#: www/search.php:1359
+#, fuzzy
 msgid ""
 "Searching for 'sounds like' is only valid for Author Email, Author Name, "
-"Committer Email, Committer Name, Maintainer, Package Name, and Port Name - "
-"but I'm not sure it is indexed properly. Ask Dan about that."
+"Committer Email, Committer Name, Maintainer, and Port Name - but I'm not "
+"sure it is indexed properly. Ask Dan about that."
 msgstr ""
 "Suchen mit 'klingt' wie sind nur für Autor-E-Mail, Autor-Name, Committer-E-"
 "Mail, Committer-Name, Betreuer, Paketname und Portname gültig. Aber ich bin "
 "nicht sicher, dass die Indizierung korrekt erfolgt ist. Frage Dan danach."
 
-#: www/search.php:1361
+#: www/search.php:1367
 msgid "Special searches:"
 msgstr "Besondere Suchen:"
 
-#: www/search.php:1372
+#: www/search.php:1378
 msgid "Ports I Maintain"
 msgstr "Ports, die ich verwalte"
 
-#: www/search.php:1397
+#: www/search.php:1403
 #, fuzzy
 msgid "See the suggestions at the top of this page."
 msgstr "John Beige hat das Logo entworfen, das Sie oben auf der Seite sehen."
 
-#: www/search.php:1434
+#: www/search.php:1440
 #, php-format
 msgid "Number of ports: %d"
 msgstr "Anzahl der Ports: %d"
@@ -7844,6 +7844,11 @@ msgstr ""
 "Wenn Sie die E-Mail nicht empfangen, dann versuchen Sie bitte sich "
 "anzumelden. Sie erhalten dann die Möglichkeit, sich die Bestätigungs-Mail "
 "erneut zusenden zu lassen."
+
+#~ msgid "When searching on 'Commit Message' only 'containing' is used."
+#~ msgstr ""
+#~ "Wenn nach einer 'Commit-Nachricht' gesucht wird, dann wird nur 'enthält' "
+#~ "benutzt."
 
 #~ msgid "This page is manually generated and was last updated at:"
 #~ msgstr "Diese Seite wurde manuell generiert und zuletzt aktualisiert am:"

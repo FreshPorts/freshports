@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-26 13:24+0000\n"
+"POT-Creation-Date: 2026-12-26 15:35+0000\n"
 "PO-Revision-Date: 2026-12-08 16:07+0300\n"
 "Last-Translator: Yusuf Yaman <nxjoseph@FreeBSD.org>\n"
 "Language-Team: Turkish\n"
@@ -738,21 +738,30 @@ msgstr ""
 msgid "Sanity test results:"
 msgstr "Sağlamlık Testi (Sanity Test) Sonuçları"
 
-#: classes/searches.php:38
+#: classes/searches.php:43
 msgid "Search ports"
 msgstr "Port Ara"
 
-#: classes/searches.php:39
+#: classes/searches.php:44
 msgid "go"
 msgstr "git"
 
-#: classes/searches.php:41
+#: classes/searches.php:46
 msgid "Advanced Searching options"
 msgstr "Gelişmiş Arama seçenekleri"
 
-#: classes/searches.php:41 www/vuxml.php:310
+#: classes/searches.php:46 www/vuxml.php:310
 msgid "more..."
 msgstr "daha fazla..."
+
+#: classes/searches.php:47 include/freshports.php:2654
+#: include/freshports.php:2676 www/categories.php:15
+msgid "Categories"
+msgstr "Kategoriler"
+
+#: classes/searches.php:47 include/freshports.php:2654
+msgid "List of all Port categories"
+msgstr "Bütün Port kategorilerinin listesi"
 
 #: classes/vuxml.php:86
 msgid "Discovery"
@@ -1321,7 +1330,7 @@ msgid "Number of commits found: %d"
 msgstr "Bulunan commit sayısı: %d"
 
 #: include/freshports.php:2070 rewrite/missing-non-port.php:168
-#: www/sanity_test_failures.php:189 www/search.php:1419 www/search.php:1436
+#: www/sanity_test_failures.php:189 www/search.php:1425 www/search.php:1442
 #, php-format
 msgid "(showing only %d on this page)"
 msgstr "(bu sayfada %d kadarı gösteriliyor)"
@@ -1540,15 +1549,6 @@ msgstr "FreshPorts  Anasayfası"
 #: include/freshports.php:2653
 msgid "Home"
 msgstr "Anasayfa"
-
-#: include/freshports.php:2654 include/freshports.php:2676
-#: www/categories.php:15
-msgid "Categories"
-msgstr "Kategoriler"
-
-#: include/freshports.php:2654
-msgid "List of all Port categories"
-msgstr "Bütün Port kategorilerinin listesi"
 
 #: include/freshports.php:2655
 msgid "All deleted ports"
@@ -3423,7 +3423,7 @@ msgstr "Bu tarihe ait hiçbir commit bulunamadı"
 msgid "Latest commits"
 msgstr "En yeni commitler"
 
-#: www/date.php:211 www/date.php:237 www/search.php:1417
+#: www/date.php:211 www/date.php:237 www/search.php:1423
 #, php-format
 msgid "Number of commits: %d"
 msgstr "Commit sayısı: %d"
@@ -5757,7 +5757,7 @@ msgstr ""
 "Bu, toplamda %1$s sayfa ediyor. Son sayımıma göre, bu da %3$s üzerindeki web "
 "sayfalarının yaklaşık %2$s%%'sine denk geliyor"
 
-#: www/how-big-is-it.php:372 www/search.php:1347
+#: www/how-big-is-it.php:372 www/search.php:1353
 msgid "Notes"
 msgstr "Notlar"
 
@@ -6943,7 +6943,7 @@ msgstr ""
 "Lütfen arama kaydının açılamadığını postmaster@freshports.org'e mesaj atarak "
 "bildirin. Bu, arama sonuçlarını etkilemez."
 
-#: www/search.php:1168 www/search.php:1393
+#: www/search.php:1168 www/search.php:1399
 msgid "No results found"
 msgstr "Hiçbir sonuç bulunmadı"
 
@@ -7075,7 +7075,11 @@ msgstr "Minimal çıktı"
 msgid "<b>Branch</b>:"
 msgstr "<b>Dal</b>:"
 
-#: www/search.php:1349
+#: www/search.php:1355
+msgid "Options which do not apply to the chosen field are greyed out."
+msgstr ""
+
+#: www/search.php:1356
 msgid ""
 "Case sensitivity is ignored for \"sounds like\" and output is ordered by the "
 "soundex."
@@ -7083,21 +7087,17 @@ msgstr ""
 "Harfe duyarlılık \"şuna benzeyen\" filtresi için geçerli değildir ve çıktısı "
 "fonetik algoritma ile sıralanır."
 
-#: www/search.php:1350
+#: www/search.php:1357
 msgid "When searching on 'Message ID', the type of match is ignored."
 msgstr ""
 "'Message ID' üzerinden arama yapıldığında, eşleşme türü dikkate alınmaz."
 
-#: www/search.php:1351
-msgid "When searching on 'Commit Message' only 'containing' is used."
-msgstr ""
-"'Commit Mesajı' üzerinde arama yaparken yalnızca 'içeren' ifadesi kullanılır."
-
-#: www/search.php:1352
+#: www/search.php:1358
+#, fuzzy
 msgid ""
 "When searching by 'Under a pathname', your path must start with something "
 "like /ports/, /doc/, or /src/. All commits under that point will be "
-"returned. The selected match type is ignored and defaults to 'Starts with'."
+"returned, unless you choose 'equal to'."
 msgstr ""
 "'Bir yol adı altında' (Under a pathname) seçeneğiyle arama yaparken, "
 "belirttiğiniz yol /ports/, /doc/ veya /src/ gibi bir ifadeyle başlamalıdır. "
@@ -7105,30 +7105,31 @@ msgstr ""
 "eşleşme türü dikkate alınmaz ve varsayılan olarak 'ile başlar' (Starts with) "
 "şeklinde kabul edilir."
 
-#: www/search.php:1353
+#: www/search.php:1359
+#, fuzzy
 msgid ""
 "Searching for 'sounds like' is only valid for Author Email, Author Name, "
-"Committer Email, Committer Name, Maintainer, Package Name, and Port Name - "
-"but I'm not sure it is indexed properly. Ask Dan about that."
+"Committer Email, Committer Name, Maintainer, and Port Name - but I'm not "
+"sure it is indexed properly. Ask Dan about that."
 msgstr ""
 "'Benzer sesli' (sounds like) araması yalnızca Yazar e-postası, Yazar Adı, "
 "Gönderen (Committer) e-postası, Gönderen Adı, Sorumlu (Maintainer), Paket "
 "Adı ve Port Adı alanları için geçerlidir; ancak bunların düzgün bir şekilde "
 "indekslenip indekslenmediğinden emin değilim. Bu konuyu Dan'a sorun."
 
-#: www/search.php:1361
+#: www/search.php:1367
 msgid "Special searches:"
 msgstr "Özel aramalar:"
 
-#: www/search.php:1372
+#: www/search.php:1378
 msgid "Ports I Maintain"
 msgstr "Sorumlu Olduğum Portlar"
 
-#: www/search.php:1397
+#: www/search.php:1403
 msgid "See the suggestions at the top of this page."
 msgstr "Sayfanın başındaki önerilere göz atınız."
 
-#: www/search.php:1434
+#: www/search.php:1440
 #, php-format
 msgid "Number of ports: %d"
 msgstr "Portların sayısı: %d"
@@ -7817,6 +7818,11 @@ msgid ""
 msgstr ""
 "Eğer bu e-postayı almıyorsanız, tekrar giriş yapmayı deneyin ve o zaman "
 "bildirimi yeniden göndermek için bir şansınız olacaktır."
+
+#~ msgid "When searching on 'Commit Message' only 'containing' is used."
+#~ msgstr ""
+#~ "'Commit Mesajı' üzerinde arama yaparken yalnızca 'içeren' ifadesi "
+#~ "kullanılır."
 
 #~ msgid "This page is manually generated and was last updated at:"
 #~ msgstr "Bu sayfa manuel olarak oluşturulmuştur ve son güncelleme tarihi:"

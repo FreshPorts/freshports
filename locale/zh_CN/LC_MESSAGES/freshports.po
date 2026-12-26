@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: freshports\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-26 13:24+0000\n"
+"POT-Creation-Date: 2026-12-26 15:35+0000\n"
 "PO-Revision-Date: 2026-11-19 22:47+0800\n"
 "Last-Translator: ykla <yklaxds@gmail.com>\n"
 "Language-Team: ykla <yklaxds@gmail.com>\n"
@@ -704,21 +704,30 @@ msgstr ""
 msgid "Sanity test results:"
 msgstr "健全性测试结果"
 
-#: classes/searches.php:38
+#: classes/searches.php:43
 msgid "Search ports"
 msgstr "搜索 Port"
 
-#: classes/searches.php:39
+#: classes/searches.php:44
 msgid "go"
 msgstr "搜索"
 
-#: classes/searches.php:41
+#: classes/searches.php:46
 msgid "Advanced Searching options"
 msgstr "高级搜索选项"
 
-#: classes/searches.php:41 www/vuxml.php:310
+#: classes/searches.php:46 www/vuxml.php:310
 msgid "more..."
 msgstr "更多……"
+
+#: classes/searches.php:47 include/freshports.php:2654
+#: include/freshports.php:2676 www/categories.php:15
+msgid "Categories"
+msgstr "分类"
+
+#: classes/searches.php:47 include/freshports.php:2654
+msgid "List of all Port categories"
+msgstr "所有 Port 分类列表"
 
 #: classes/vuxml.php:86
 msgid "Discovery"
@@ -1253,7 +1262,7 @@ msgid "Number of commits found: %d"
 msgstr "找到的提交数：%d"
 
 #: include/freshports.php:2070 rewrite/missing-non-port.php:168
-#: www/sanity_test_failures.php:189 www/search.php:1419 www/search.php:1436
+#: www/sanity_test_failures.php:189 www/search.php:1425 www/search.php:1442
 #, php-format
 msgid "(showing only %d on this page)"
 msgstr "（本页仅显示 %d 条）"
@@ -1472,15 +1481,6 @@ msgstr "FreshPorts 主页"
 #: include/freshports.php:2653
 msgid "Home"
 msgstr "主页"
-
-#: include/freshports.php:2654 include/freshports.php:2676
-#: www/categories.php:15
-msgid "Categories"
-msgstr "分类"
-
-#: include/freshports.php:2654
-msgid "List of all Port categories"
-msgstr "所有 Port 分类列表"
 
 #: include/freshports.php:2655
 msgid "All deleted ports"
@@ -3220,7 +3220,7 @@ msgstr "该日期没有找到提交"
 msgid "Latest commits"
 msgstr "最新提交"
 
-#: www/date.php:211 www/date.php:237 www/search.php:1417
+#: www/date.php:211 www/date.php:237 www/search.php:1423
 #, php-format
 msgid "Number of commits: %d"
 msgstr "提交数：%d"
@@ -5320,7 +5320,7 @@ msgid ""
 msgstr ""
 "这样算下来总共有 %1$s 个页面。据我上次统计，约占 %3$s 全部网页的 %2$s%%"
 
-#: www/how-big-is-it.php:372 www/search.php:1347
+#: www/how-big-is-it.php:372 www/search.php:1353
 msgid "Notes"
 msgstr "备注"
 
@@ -6424,7 +6424,7 @@ msgid ""
 msgstr ""
 "请告知 postmaster@freshports.org：搜索日志无法打开。这不会影响搜索结果。"
 
-#: www/search.php:1168 www/search.php:1393
+#: www/search.php:1168 www/search.php:1399
 msgid "No results found"
 msgstr "未找到结果"
 
@@ -6554,53 +6554,55 @@ msgstr "精简输出"
 msgid "<b>Branch</b>:"
 msgstr "<b>分支</b>："
 
-#: www/search.php:1349
+#: www/search.php:1355
+msgid "Options which do not apply to the chosen field are greyed out."
+msgstr ""
+
+#: www/search.php:1356
 msgid ""
 "Case sensitivity is ignored for \"sounds like\" and output is ordered by the "
 "soundex."
 msgstr "“发音相似”（sounds like）搜索不区分大小写，结果按 soundex 排序。"
 
-#: www/search.php:1350
+#: www/search.php:1357
 msgid "When searching on 'Message ID', the type of match is ignored."
 msgstr "按“消息 ID”（Message ID）搜索时，匹配类型会被忽略。"
 
-#: www/search.php:1351
-msgid "When searching on 'Commit Message' only 'containing' is used."
-msgstr "按“提交消息”（Commit Message）搜索时，仅使用“包含”这一匹配方式。"
-
-#: www/search.php:1352
+#: www/search.php:1358
+#, fuzzy
 msgid ""
 "When searching by 'Under a pathname', your path must start with something "
 "like /ports/, /doc/, or /src/. All commits under that point will be "
-"returned. The selected match type is ignored and defaults to 'Starts with'."
+"returned, unless you choose 'equal to'."
 msgstr ""
 "按“在指定路径下”（Under a pathname）搜索时，路径必须以 /ports/、/doc/ 或 /"
 "src/ 之类的前缀开头，该位置之下的所有提交都会被返回。此时所选的匹配类型将被忽"
 "略，默认按“以…开头”（Starts with）处理。"
 
-#: www/search.php:1353
+#: www/search.php:1359
+#, fuzzy
 msgid ""
 "Searching for 'sounds like' is only valid for Author Email, Author Name, "
-"Committer Email, Committer Name, Maintainer, Package Name, and Port Name - "
-"but I'm not sure it is indexed properly. Ask Dan about that."
+"Committer Email, Committer Name, Maintainer, and Port Name - but I'm not "
+"sure it is indexed properly. Ask Dan about that."
 msgstr ""
 "“发音相似”（sounds like）搜索仅适用于作者邮箱、作者姓名、提交者邮箱、提交者姓"
 "名、维护者、软件包名称和 Port 名称——不过我不确定相关索引是否正常，有问题请去"
 "问 Dan。"
 
-#: www/search.php:1361
+#: www/search.php:1367
 msgid "Special searches:"
 msgstr "特殊搜索："
 
-#: www/search.php:1372
+#: www/search.php:1378
 msgid "Ports I Maintain"
 msgstr "我维护的 Port"
 
-#: www/search.php:1397
+#: www/search.php:1403
 msgid "See the suggestions at the top of this page."
 msgstr "请参阅本页上方的建议。"
 
-#: www/search.php:1434
+#: www/search.php:1440
 #, php-format
 msgid "Number of ports: %d"
 msgstr "Port 数量：%d"
@@ -7238,6 +7240,9 @@ msgid ""
 "If you do not receive that email, please attempt to login and you will have "
 "an opportunity to resend the notification."
 msgstr "如果您未收到那封邮件，请尝试登录，届时您可以重新发送通知。"
+
+#~ msgid "When searching on 'Commit Message' only 'containing' is used."
+#~ msgstr "按“提交消息”（Commit Message）搜索时，仅使用“包含”这一匹配方式。"
 
 #~ msgid "This page is manually generated and was last updated at:"
 #~ msgstr "本页面为手动生成，最后更新于："

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-26 13:24+0000\n"
+"POT-Creation-Date: 2026-12-26 15:35+0000\n"
 "PO-Revision-Date: 2026-10-24 00:37+0300\n"
 "Last-Translator: Vladlen Popolitov <vladlen@freebsd.org>\n"
 "Language-Team: Russian <vladlen@FreeBSD.org>\n"
@@ -737,21 +737,30 @@ msgstr "Показать новый ключ"
 msgid "Sanity test results:"
 msgstr "Результаты проверки целостности"
 
-#: classes/searches.php:38
+#: classes/searches.php:43
 msgid "Search ports"
 msgstr "Поиск портов"
 
-#: classes/searches.php:39
+#: classes/searches.php:44
 msgid "go"
 msgstr "перейти"
 
-#: classes/searches.php:41
+#: classes/searches.php:46
 msgid "Advanced Searching options"
 msgstr "Расширенные параметры поиска"
 
-#: classes/searches.php:41 www/vuxml.php:310
+#: classes/searches.php:46 www/vuxml.php:310
 msgid "more..."
 msgstr "подробнее..."
+
+#: classes/searches.php:47 include/freshports.php:2654
+#: include/freshports.php:2676 www/categories.php:15
+msgid "Categories"
+msgstr "Категории"
+
+#: classes/searches.php:47 include/freshports.php:2654
+msgid "List of all Port categories"
+msgstr "Список всех категорий портов"
 
 #: classes/vuxml.php:86
 msgid "Discovery"
@@ -1318,7 +1327,7 @@ msgid "Number of commits found: %d"
 msgstr "Найдено коммитов: %d"
 
 #: include/freshports.php:2070 rewrite/missing-non-port.php:168
-#: www/sanity_test_failures.php:189 www/search.php:1419 www/search.php:1436
+#: www/sanity_test_failures.php:189 www/search.php:1425 www/search.php:1442
 #, php-format
 msgid "(showing only %d on this page)"
 msgstr "(на этой странице показано только %d)"
@@ -1537,15 +1546,6 @@ msgstr "Домашняя страница FreshPorts"
 #: include/freshports.php:2653
 msgid "Home"
 msgstr "Главная"
-
-#: include/freshports.php:2654 include/freshports.php:2676
-#: www/categories.php:15
-msgid "Categories"
-msgstr "Категории"
-
-#: include/freshports.php:2654
-msgid "List of all Port categories"
-msgstr "Список всех категорий портов"
 
 #: include/freshports.php:2655
 msgid "All deleted ports"
@@ -3421,7 +3421,7 @@ msgstr "За эту дату коммитов не найдено"
 msgid "Latest commits"
 msgstr "Последние коммиты"
 
-#: www/date.php:211 www/date.php:237 www/search.php:1417
+#: www/date.php:211 www/date.php:237 www/search.php:1423
 #, php-format
 msgid "Number of commits: %d"
 msgstr "Количество коммитов: %d"
@@ -5729,7 +5729,7 @@ msgstr ""
 "Итого получается %1$s страниц. По моему последнему подсчёту, это примерно "
 "%2$s%% веб-страниц на %3$s"
 
-#: www/how-big-is-it.php:372 www/search.php:1347
+#: www/how-big-is-it.php:372 www/search.php:1353
 msgid "Notes"
 msgstr "Примечания"
 
@@ -6939,7 +6939,7 @@ msgstr ""
 "Пожалуйста, сообщите на postmaster@freshports.org, что журнал поиска не "
 "удалось открыть. Это не влияет на результаты поиска."
 
-#: www/search.php:1168 www/search.php:1393
+#: www/search.php:1168 www/search.php:1399
 msgid "No results found"
 msgstr "Результатов не найдено"
 
@@ -7071,7 +7071,11 @@ msgstr "Минимальный вывод"
 msgid "<b>Branch</b>:"
 msgstr "<b>Ветка</b>:"
 
-#: www/search.php:1349
+#: www/search.php:1355
+msgid "Options which do not apply to the chosen field are greyed out."
+msgstr ""
+
+#: www/search.php:1356
 msgid ""
 "Case sensitivity is ignored for \"sounds like\" and output is ordered by the "
 "soundex."
@@ -7079,48 +7083,46 @@ msgstr ""
 "Учёт регистра игнорируется для «звучит как», а вывод упорядочивается по "
 "soundex."
 
-#: www/search.php:1350
+#: www/search.php:1357
 msgid "When searching on 'Message ID', the type of match is ignored."
 msgstr "При поиске по «Идентификатору сообщения» тип совпадения игнорируется."
 
-#: www/search.php:1351
-msgid "When searching on 'Commit Message' only 'containing' is used."
-msgstr "При поиске по «Сообщению коммита» используется только «содержит»."
-
-#: www/search.php:1352
+#: www/search.php:1358
+#, fuzzy
 msgid ""
 "When searching by 'Under a pathname', your path must start with something "
 "like /ports/, /doc/, or /src/. All commits under that point will be "
-"returned. The selected match type is ignored and defaults to 'Starts with'."
+"returned, unless you choose 'equal to'."
 msgstr ""
 "При поиске по «По пути» ваш путь должен начинаться с чего-то вроде /ports/, /"
 "doc/ или /src/. Будут возвращены все коммиты под этой точкой. Выбранный тип "
 "совпадения игнорируется и по умолчанию используется «Начинается с»."
 
-#: www/search.php:1353
+#: www/search.php:1359
+#, fuzzy
 msgid ""
 "Searching for 'sounds like' is only valid for Author Email, Author Name, "
-"Committer Email, Committer Name, Maintainer, Package Name, and Port Name - "
-"but I'm not sure it is indexed properly. Ask Dan about that."
+"Committer Email, Committer Name, Maintainer, and Port Name - but I'm not "
+"sure it is indexed properly. Ask Dan about that."
 msgstr ""
 "Поиск по «звучит как» действителен только для электронной почты автора, "
 "имени автора, электронной почты коммиттера, имени коммиттера, "
 "сопровождающего, имени пакета и имени порта — но я не уверен, что он "
 "правильно проиндексирован. Спросите об этом Дэна."
 
-#: www/search.php:1361
+#: www/search.php:1367
 msgid "Special searches:"
 msgstr "Специальные поиски:"
 
-#: www/search.php:1372
+#: www/search.php:1378
 msgid "Ports I Maintain"
 msgstr "Порты, которые я сопровождаю"
 
-#: www/search.php:1397
+#: www/search.php:1403
 msgid "See the suggestions at the top of this page."
 msgstr "См. предложения в верхней части этой страницы."
 
-#: www/search.php:1434
+#: www/search.php:1440
 #, php-format
 msgid "Number of ports: %d"
 msgstr "Количество портов: %d"
@@ -7832,6 +7834,9 @@ msgid ""
 msgstr ""
 "Если вы не получите это письмо, пожалуйста, попробуйте войти, и у вас будет "
 "возможность повторно отправить уведомление."
+
+#~ msgid "When searching on 'Commit Message' only 'containing' is used."
+#~ msgstr "При поиске по «Сообщению коммита» используется только «содержит»."
 
 #~ msgid "This page is manually generated and was last updated at:"
 #~ msgstr "Эта страница создаётся вручную и была последний раз обновлена:"

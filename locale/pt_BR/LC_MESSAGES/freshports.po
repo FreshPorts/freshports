@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-26 13:24+0000\n"
+"POT-Creation-Date: 2026-12-26 15:35+0000\n"
 "PO-Revision-Date: 2026-10-04 21:34-0700\n"
 "Last-Translator: Gustavo Nobrega <gustavofn@gmail.com>\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -727,21 +727,30 @@ msgstr ""
 msgid "Sanity test results:"
 msgstr "Resultados do teste de sanidade"
 
-#: classes/searches.php:38
+#: classes/searches.php:43
 msgid "Search ports"
 msgstr "Buscar ports"
 
-#: classes/searches.php:39
+#: classes/searches.php:44
 msgid "go"
 msgstr "ir"
 
-#: classes/searches.php:41
+#: classes/searches.php:46
 msgid "Advanced Searching options"
 msgstr "Opções de busca avançada"
 
-#: classes/searches.php:41 www/vuxml.php:310
+#: classes/searches.php:46 www/vuxml.php:310
 msgid "more..."
 msgstr "mais..."
+
+#: classes/searches.php:47 include/freshports.php:2654
+#: include/freshports.php:2676 www/categories.php:15
+msgid "Categories"
+msgstr "Categorias"
+
+#: classes/searches.php:47 include/freshports.php:2654
+msgid "List of all Port categories"
+msgstr "Lista de todas as categorias de ports"
 
 #: classes/vuxml.php:86
 msgid "Discovery"
@@ -1294,7 +1303,7 @@ msgid "Number of commits found: %d"
 msgstr "Número de commits encontrados: %d"
 
 #: include/freshports.php:2070 rewrite/missing-non-port.php:168
-#: www/sanity_test_failures.php:189 www/search.php:1419 www/search.php:1436
+#: www/sanity_test_failures.php:189 www/search.php:1425 www/search.php:1442
 #, php-format
 msgid "(showing only %d on this page)"
 msgstr "(mostrando apenas %d nesta página)"
@@ -1513,15 +1522,6 @@ msgstr "Página inicial do FreshPorts"
 #: include/freshports.php:2653
 msgid "Home"
 msgstr "Início"
-
-#: include/freshports.php:2654 include/freshports.php:2676
-#: www/categories.php:15
-msgid "Categories"
-msgstr "Categorias"
-
-#: include/freshports.php:2654
-msgid "List of all Port categories"
-msgstr "Lista de todas as categorias de ports"
 
 #: include/freshports.php:2655
 msgid "All deleted ports"
@@ -3353,7 +3353,7 @@ msgstr "Nenhum commit encontrado para essa data"
 msgid "Latest commits"
 msgstr "Últimos commits"
 
-#: www/date.php:211 www/date.php:237 www/search.php:1417
+#: www/date.php:211 www/date.php:237 www/search.php:1423
 #, php-format
 msgid "Number of commits: %d"
 msgstr "Número de commits: %d"
@@ -5654,7 +5654,7 @@ msgstr ""
 "Isso dá um total geral de %1$s páginas. Na minha última contagem, isso é "
 "cerca de %2$s%% das páginas web em %3$s"
 
-#: www/how-big-is-it.php:372 www/search.php:1347
+#: www/how-big-is-it.php:372 www/search.php:1353
 msgid "Notes"
 msgstr "Notas"
 
@@ -6841,7 +6841,7 @@ msgstr ""
 "Por favor, avise postmaster@freshports.org que o log de busca não pôde ser "
 "aberto.  Isso não afeta os resultados da busca."
 
-#: www/search.php:1168 www/search.php:1393
+#: www/search.php:1168 www/search.php:1399
 msgid "No results found"
 msgstr "Nenhum resultado encontrado"
 
@@ -6973,7 +6973,11 @@ msgstr "Saída mínima"
 msgid "<b>Branch</b>:"
 msgstr "<b>Branch</b>:"
 
-#: www/search.php:1349
+#: www/search.php:1355
+msgid "Options which do not apply to the chosen field are greyed out."
+msgstr ""
+
+#: www/search.php:1356
 msgid ""
 "Case sensitivity is ignored for \"sounds like\" and output is ordered by the "
 "soundex."
@@ -6981,50 +6985,48 @@ msgstr ""
 "A diferenciação entre maiúsculas e minúsculas é ignorada para \"soa como\" e "
 "a saída é ordenada pelo soundex."
 
-#: www/search.php:1350
+#: www/search.php:1357
 msgid "When searching on 'Message ID', the type of match is ignored."
 msgstr "Ao buscar por 'ID da mensagem', o tipo de correspondência é ignorado."
 
-#: www/search.php:1351
-msgid "When searching on 'Commit Message' only 'containing' is used."
-msgstr "Ao buscar por 'Mensagem de commit' somente 'contendo' é usado."
-
-#: www/search.php:1352
+#: www/search.php:1358
+#, fuzzy
 msgid ""
 "When searching by 'Under a pathname', your path must start with something "
 "like /ports/, /doc/, or /src/. All commits under that point will be "
-"returned. The selected match type is ignored and defaults to 'Starts with'."
+"returned, unless you choose 'equal to'."
 msgstr ""
 "Ao buscar por 'Sob um caminho', seu caminho deve começar com algo como /"
 "ports/, /doc/ ou /src/. Todos os commits abaixo desse ponto serão "
 "retornados. O tipo de correspondência selecionado é ignorado e o padrão "
 "passa a ser 'começando com'."
 
-#: www/search.php:1353
+#: www/search.php:1359
+#, fuzzy
 msgid ""
 "Searching for 'sounds like' is only valid for Author Email, Author Name, "
-"Committer Email, Committer Name, Maintainer, Package Name, and Port Name - "
-"but I'm not sure it is indexed properly. Ask Dan about that."
+"Committer Email, Committer Name, Maintainer, and Port Name - but I'm not "
+"sure it is indexed properly. Ask Dan about that."
 msgstr ""
 "A busca por 'soa como' só é válida para E-mail do autor, Nome do autor, E-"
 "mail do committer, Nome do committer, Mantenedor, Nome do Pacote e Nome do "
 "Port - mas não tenho certeza se está indexado corretamente. Pergunte ao Dan "
 "sobre isso."
 
-#: www/search.php:1361
+#: www/search.php:1367
 msgid "Special searches:"
 msgstr "Buscas especiais:"
 
-#: www/search.php:1372
+#: www/search.php:1378
 msgid "Ports I Maintain"
 msgstr "Ports que eu mantenho"
 
-#: www/search.php:1397
+#: www/search.php:1403
 #, fuzzy
 msgid "See the suggestions at the top of this page."
 msgstr "John Beige fez o logotipo que você vê no topo da página."
 
-#: www/search.php:1434
+#: www/search.php:1440
 #, php-format
 msgid "Number of ports: %d"
 msgstr "Número de ports: %d"
@@ -7706,6 +7708,9 @@ msgid ""
 msgstr ""
 "Se você não receber esse e-mail, tente entrar e você terá a oportunidade de "
 "reenviar a notificação."
+
+#~ msgid "When searching on 'Commit Message' only 'containing' is used."
+#~ msgstr "Ao buscar por 'Mensagem de commit' somente 'contendo' é usado."
 
 #~ msgid "This page is manually generated and was last updated at:"
 #~ msgstr ""

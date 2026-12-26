@@ -1969,6 +1969,13 @@ class port_display {
 			if ($port->depends_build || $port->depends_run || $port->depends_lib || $port->fetch_depends || $port->patch_depends || $port->extract_depends || $port->test_depends || $port->build_run_depends) {
 				$HTML .= '<dt class="h2" id="dependencies">' . _('Dependencies') . freshports_AnchorLink('dependencies') . '</dt>';
 				$HTML .= '<dt class="notice">' . _('NOTE: FreshPorts displays only information on required and default dependencies.  Optional dependencies are not covered.') . '</dt>';
+
+				# everything it needs, and everything those need - #109
+				if (!$port->IsDeleted() && ($port->depends_build || $port->depends_run || $port->depends_lib || $port->fetch_depends || $port->patch_depends || $port->extract_depends || $port->build_run_depends)) {
+					$HTML .= '<dt><a href="/dependencies.php?port=' . urlencode($port->category . '/' . $port->port) . '" rel="nofollow">' .
+					         ($this->Branch == BRANCH_HEAD ? _('All dependencies, including the dependencies of these ports')
+					                                       : _('All dependencies on head, including the dependencies of these ports')) . '</a></dt>';
+				}
 			}
 
 			# The ports framework appends BUILD_RUN_DEPENDS to both BUILD_DEPENDS

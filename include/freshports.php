@@ -563,6 +563,7 @@ function freshports_IndexFollow($URI) {
 	$NOINDEX['/ports-ignore.php']      = 1;
 	$NOINDEX['/ports-new.php']         = 1;
 	$NOINDEX['/search.php']            = 1;
+	$NOINDEX['/dependencies.php']      = 1;
 
 
 	$NOFOLLOW["/date.php"]             = 1;

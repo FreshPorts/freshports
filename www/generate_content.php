@@ -159,6 +159,30 @@ ORDER BY count(*) DESC
 		}
 		echo json_encode(array($data));
 		break;
+	case ('commitDelay()'):
+		# Minutes from commit to FreshPorts, for each full day of the past year:
+		# the median, and the time within which 90% of commits arrived.
+		# Not the average: one old commit loaded again would dominate its day.
+		# commit_date is when the commit was made, not when it was pushed.
+		$result = pg_query($db, "  SELECT extract(epoch FROM date_trunc('day', commit_date)) * 1000 AS date,
+         round((percentile_cont(0.5) WITHIN GROUP (ORDER BY extract(epoch FROM date_added - commit_date)) / 60)::numeric, 1) AS median,
+         round((percentile_cont(0.9) WITHIN GROUP (ORDER BY extract(epoch FROM date_added - commit_date)) / 60)::numeric, 1) AS most
+    FROM commit_log
+   WHERE commit_date >= date_trunc('day', now()) - interval '1 year'
+     AND commit_date <  date_trunc('day', now())
+GROUP BY date_trunc('day', commit_date)
+ORDER BY 1") or die("Query error. (7)");
+		$median = array();
+		$most   = array();
+		while ($row = pg_fetch_row($result)) {
+			$median[] = array(intval($row[0]), floatval($row[1]));
+			$most[]   = array(intval($row[0]), floatval($row[2]));
+		}
+		echo json_encode(array(
+			array("label" => "90% of commits", "data" => $most),
+			array("label" => "half of commits", "data" => $median),
+		));
+		break;
 	default:
 		echo "ERROR! BAD DS!";
 }

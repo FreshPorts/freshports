@@ -53,13 +53,14 @@
 <?php
 	$id = $_REQUEST["id"] ?? '';
 	$id = intval($id);
-	# Graphs 31 and 32 are drawn only by graphs2.php, in the browser
+	# Graphs 31 to 33 are drawn only by graphs2.php, in the browser
 	# (their rows have json = true and graphs2.php uses their label).
 	# graph.php cannot draw them as a PNG, so leave them out of this
 	# list; graph.php refuses them too.
 	#   31 Port Count
 	#   32 Commits Over Time By Committer
-	$hidden_graphs = '31, 32';
+	#   33 Time From Commit To FreshPorts
+	$hidden_graphs = '31, 32, 33';
 	$sql = "select id, title, is_clickable from graphs where id not in ($hidden_graphs) order by title";
 	$title = htmlentities(_('graph goes here!'));
 	$result = pg_query($db, $sql);

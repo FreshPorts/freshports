@@ -140,6 +140,34 @@
 				return options;
 			}
 		},
+		"commitDelay()": {
+			title: 'Time From Commit To FreshPorts',
+			subtitle: '(For each day of the past year. Includes any wait between making a commit and pushing it.)',
+			// this build of flot has no legend
+			list: '<p><span style="color: #e69f00">&#9632;</span> 90% of commits<br>arrived within</p>' +
+				'<p><span style="color: #0072b2">&#9632;</span> half of commits<br>arrived within</p>',
+			opts: {
+				// blue and orange, for colour-blind readers
+				colors: ["#e69f00", "#0072b2"],
+				series: {
+					lines: { show: true }
+				},
+				xaxis: { mode: "time", timeformat: "%Y-%m", timeBase: "milliseconds" },
+				yaxis: {
+					// logarithmic: a day when FreshPorts was down is a thousand
+					// times slower than usual, and would flatten the other days
+					// "exact": the default rounds the bottom down to 0, which
+					// leaves much of a logarithmic graph empty
+					autoScale: "exact",
+					showMinorTicks: false,
+					transform: function (v) { return Math.log(Math.max(v, 0.1)); },
+					inverseTransform: Math.exp,
+					// in minutes
+					ticks: [[1, "1 minute"], [2, "2 minutes"], [5, "5 minutes"], [10, "10 minutes"], [30, "30 minutes"],
+						[60, "1 hour"], [360, "6 hours"], [1440, "1 day"], [10080, "1 week"]]
+				}
+			}
+		},
 		"commitsOverTime()": {
 			title: 'Commits Over Time',
 			subtitle: '(Click and drag around in the graph)',

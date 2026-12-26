@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: freshports\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
-"POT-Creation-Date: 2026-12-26 18:10+0000\n"
+"POT-Creation-Date: 2026-12-26 18:43+0000\n"
 "PO-Revision-Date: 2026-11-19 22:47+0800\n"
 "Last-Translator: ykla <yklaxds@gmail.com>\n"
 "Language-Team: ykla <yklaxds@gmail.com>\n"
@@ -15,7 +15,7 @@ msgstr ""
 "X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: .\n"
 
-#: classes/display_commit.php:247 classes/port-display.php:1269
+#: classes/display_commit.php:247 classes/port-display.php:1312
 #: include/freshports.php:2208
 msgid "Author:"
 msgstr "作者："
@@ -67,68 +67,103 @@ msgstr "提交历史"
 msgid "select a page size"
 msgstr "选择每页条数"
 
-#: classes/port-display.php:166
+#: classes/port-display.php:168
 #, php-format
 msgid "For %s"
 msgstr "适用于 %s"
 
-#: classes/port-display.php:166
+#: classes/port-display.php:168
 msgid "or"
 msgstr "或"
 
-#: classes/port-display.php:184
+#: classes/port-display.php:186
 #, php-format
 msgid "If upgrading from &gt; %1$s and &lt; %2$s:"
 msgstr "如果从 &gt; %1$s 且 &lt; %2$s 的版本升级："
 
-#: classes/port-display.php:187
+#: classes/port-display.php:189
 #, php-format
 msgid "If upgrading from &gt; %s:"
 msgstr "如果从 &gt; %s 的版本升级："
 
-#: classes/port-display.php:190
+#: classes/port-display.php:192
 #, php-format
 msgid "If upgrading from &lt; %s:"
 msgstr "如果从 &lt; %s 的版本升级："
 
-#: classes/port-display.php:193
+#: classes/port-display.php:195
 msgid "If upgrading"
 msgstr "如果升级"
 
-#: classes/port-display.php:201
+#: classes/port-display.php:203
 msgid "If removing:"
 msgstr "如果移除："
 
-#: classes/port-display.php:367
+#: classes/port-display.php:369
 msgid "SVNWeb - no subversion history for this port"
 msgstr "SVNWeb——此 Port 没有 Subversion 历史"
 
-#: classes/port-display.php:931
+#: classes/port-display.php:678
+#, fuzzy
+msgid "New versions:"
+msgstr "SVN 修订版："
+
+#: classes/port-display.php:679
+msgid "Commits which changed PORTVERSION. Click for details."
+msgstr ""
+
+#: classes/port-display.php:681
+#, fuzzy
+msgid "Revisions:"
+msgstr "修订版"
+
+#: classes/port-display.php:682
+msgid ""
+"Commits which changed only PORTREVISION or PORTEPOCH. Click for details."
+msgstr ""
+
+#: classes/port-display.php:694
+msgid "none in the past two years"
+msgstr ""
+
+#: classes/port-display.php:696
+#, php-format
+msgid "%d in the past two years"
+msgid_plural "%d in the past two years"
+msgstr[0] ""
+
+#: classes/port-display.php:700
+#, php-format
+msgid "about one every %d day"
+msgid_plural "about one every %d days"
+msgstr[0] ""
+
+#: classes/port-display.php:974
 msgid "last time FreshPorts imported a new release of this repo"
 msgstr "FreshPorts 上次导入此仓库新版本的时间"
 
-#: classes/port-display.php:932 include/system-status-page.php:69
+#: classes/port-display.php:975 include/system-status-page.php:69
 msgid "last checked by FreshPorts"
 msgstr "FreshPorts 上次检查时间"
 
-#: classes/port-display.php:935
+#: classes/port-display.php:978
 msgid "repo not found - no repo build date"
 msgstr "未找到仓库——无仓库构建日期"
 
-#: classes/port-display.php:937 include/system-status-page.php:67
+#: classes/port-display.php:980 include/system-status-page.php:67
 #: include/system-status-page.php:111
 msgid "repo build date"
 msgstr "仓库构建日期"
 
-#: classes/port-display.php:941 www/report-subscriptions.php:234
+#: classes/port-display.php:984 www/report-subscriptions.php:234
 msgid "nil"
 msgstr "无"
 
-#: classes/port-display.php:947 www/passkey-setup.php:235
+#: classes/port-display.php:990 www/passkey-setup.php:235
 msgid "never"
 msgstr "从未"
 
-#: classes/port-display.php:1057
+#: classes/port-display.php:1100
 msgid ""
 "The package version for this port includes the version of FreeBSD it is "
 "built for, so packages for other releases are named differently."
@@ -136,26 +171,26 @@ msgstr ""
 "此 Port 的软件包版本包含其构建所针对的 FreeBSD 版本，因此为其他 FreeBSD 版本"
 "构建的软件包命名有所不同。"
 
-#: classes/port-display.php:1058
+#: classes/port-display.php:1101
 #, php-format
 msgid "(package %s)"
 msgstr "（软件包 %s）"
 
-#: classes/port-display.php:1075
+#: classes/port-display.php:1118
 msgid "The category for this port"
 msgstr "此 Port 所属分类"
 
-#: classes/port-display.php:1122
+#: classes/port-display.php:1165
 msgid "Package not present on quarterly."
 msgstr "季度分支上没有该软件包。"
 
-#: classes/port-display.php:1124
+#: classes/port-display.php:1167
 msgid ""
 "This port was created during this quarter. It will be in the next quarterly "
 "branch but not the current one."
 msgstr "此 Port 创建于本季度。它将出现在下季度分支中，而非当前分支。"
 
-#: classes/port-display.php:1126
+#: classes/port-display.php:1169
 msgid ""
 "This is expected early in the quarter (because the new package repo has not "
 "been built yet.). Otherwise, this missing version is most likely a "
@@ -164,159 +199,159 @@ msgstr ""
 "这种情况在季度初属正常（因为新的软件包仓库尚未构建）。否则，缺失此版本很可能"
 "是 FreshPorts 的错误。"
 
-#: classes/port-display.php:1130
+#: classes/port-display.php:1173
 msgid "Version of this port present on the latest quarterly branch."
 msgstr "此 Port 在最新季度分支上的版本。"
 
-#: classes/port-display.php:1131
+#: classes/port-display.php:1174
 msgid "NOTE: Slave port - quarterly revision is most likely wrong."
 msgstr "注意：从属 Port——季度修订版很可能有误。"
 
-#: classes/port-display.php:1155
+#: classes/port-display.php:1198
 #, php-format
 msgid "A newer version was found upstream by portscout, first on %s."
 msgstr "portscout 在上游发现了更新的版本，首次出现于 %s。"
 
-#: classes/port-display.php:1158
+#: classes/port-display.php:1201
 msgid "A newer version was found upstream by portscout."
 msgstr "portscout 在上游发现了更新的版本。"
 
-#: classes/port-display.php:1161
+#: classes/port-display.php:1204
 #, php-format
 msgid "upstream: %s"
 msgstr "上游：%s"
 
-#: classes/port-display.php:1193
+#: classes/port-display.php:1236
 #, php-format
 msgid "This port expired on: %s"
 msgstr "此 Port 已于以下日期到期：%s"
 
-#: classes/port-display.php:1221
+#: classes/port-display.php:1264
 msgid "There is no maintainer for this port."
 msgstr "此 Port 没有维护者。"
 
-#: classes/port-display.php:1223
+#: classes/port-display.php:1266
 msgid "email the FreeBSD Ports mailing list"
 msgstr "向 FreeBSD Ports 邮件列表发送邮件"
 
-#: classes/port-display.php:1225
+#: classes/port-display.php:1268
 #, php-format
 msgid ""
 "Any concerns regarding this port should be directed to the FreeBSD Ports "
 "mailing list via %s"
 msgstr "有关此 Port 的任何疑问，请通过 %s 发送至 FreeBSD Ports 邮件列表"
 
-#: classes/port-display.php:1229
+#: classes/port-display.php:1272
 msgid "Maintainer:"
 msgstr "维护者："
 
-#: classes/port-display.php:1230
+#: classes/port-display.php:1273
 msgid "email the maintainer"
 msgstr "向维护者发送邮件"
 
-#: classes/port-display.php:1243
+#: classes/port-display.php:1286
 msgid "last change committed by"
 msgstr "最后更改由"
 
-#: classes/port-display.php:1274
+#: classes/port-display.php:1317
 #, php-format
 msgid "on %s"
 msgstr "于 %s 提交"
 
-#: classes/port-display.php:1292
+#: classes/port-display.php:1335
 msgid "no changes recorded in FreshPorts"
 msgstr "FreshPorts 中没有记录任何更改"
 
-#: classes/port-display.php:1300
+#: classes/port-display.php:1343
 msgid "Port Added:"
 msgstr "Port 添加时间："
 
-#: classes/port-display.php:1304 classes/port-display.php:1316
+#: classes/port-display.php:1347 classes/port-display.php:1359
 msgid "unknown"
 msgstr "未知"
 
-#: classes/port-display.php:1312
+#: classes/port-display.php:1355
 msgid "Last Update:"
 msgstr "最后更新："
 
-#: classes/port-display.php:1333
+#: classes/port-display.php:1381
 msgid "Commit Hash:"
 msgstr "提交哈希："
 
-#: classes/port-display.php:1336
+#: classes/port-display.php:1384
 msgid "SVN Revision:"
 msgstr "SVN 修订版："
 
-#: classes/port-display.php:1343
+#: classes/port-display.php:1391
 msgid "UNKNOWN"
 msgstr "未知"
 
-#: classes/port-display.php:1369
+#: classes/port-display.php:1417
 msgid "Also Listed In:"
 msgstr "同时收录于："
 
-#: classes/port-display.php:1387
+#: classes/port-display.php:1435
 msgid "License:"
 msgstr "许可证："
 
-#: classes/port-display.php:1391
+#: classes/port-display.php:1439
 msgid "not specified in port"
 msgstr "Port 中未指定"
 
-#: classes/port-display.php:1404 classes/port-display.php:1418
+#: classes/port-display.php:1452 classes/port-display.php:1466
 msgid "Homepage for this port"
 msgstr "此 Port 的主页"
 
-#: classes/port-display.php:1408
+#: classes/port-display.php:1456
 msgid "Description:"
 msgstr "描述："
 
-#: classes/port-display.php:1445
+#: classes/port-display.php:1493
 msgid "Package"
 msgstr "软件包"
 
-#: classes/port-display.php:1472
+#: classes/port-display.php:1520
 msgid "Service Scripts"
 msgstr "服务脚本"
 
-#: classes/port-display.php:1473
+#: classes/port-display.php:1521
 msgid "no SUBR information found for this port"
 msgstr "未找到此 Port 的 SUBR 信息"
 
-#: classes/port-display.php:1483
+#: classes/port-display.php:1531
 msgid "Dependency lines"
 msgstr "依赖行"
 
-#: classes/port-display.php:1487 classes/port-display.php:1498
+#: classes/port-display.php:1535 classes/port-display.php:1546
 #, php-format
 msgid "For %s depends:"
 msgstr "%s 依赖："
 
-#: classes/port-display.php:1517
+#: classes/port-display.php:1565
 msgid "Conflicts:"
 msgstr "冲突："
 
-#: classes/port-display.php:1554
+#: classes/port-display.php:1602
 msgid "No installation instructions:"
 msgstr "没有安装说明："
 
-#: classes/port-display.php:1554
+#: classes/port-display.php:1602
 msgid "This port has been deleted."
 msgstr "此 Port 已删除。"
 
-#: classes/port-display.php:1556
+#: classes/port-display.php:1604
 msgid ""
 "To install <a href=\"/faq.php#port\" title=\"what is a port?\">the port</a>:"
 msgstr "安装<a href=\"/faq.php#port\" title=\"what is a port?\">该 Port</a>："
 
-#: classes/port-display.php:1563
+#: classes/port-display.php:1611
 #, php-format
 msgid ""
 "Building this port needs the FreeBSD kernel source in %1$s, or in the "
 "directory %2$s names."
 msgstr ""
 
-#: classes/port-display.php:1566
+#: classes/port-display.php:1614
 msgid ""
 "No <a href=\"/faq.php#package\" title=\"what is a package?\">package</a> is "
 "available:"
@@ -324,7 +359,7 @@ msgstr ""
 "没有可用的<a href=\"/faq.php#package\" title=\"what is a package?\">软件包</"
 "a>："
 
-#: classes/port-display.php:1569
+#: classes/port-display.php:1617
 msgid ""
 "We doubt a <b><a href=\"/faq.php#package\" title=\"what is a package?"
 "\">package</a></b> is available for this port because we see it marked as:"
@@ -332,31 +367,31 @@ msgstr ""
 "我们怀疑此 Port 没有可用的<b><a href=\"/faq.php#package\" title=\"what is a "
 "package?\">软件包</a></b>，因为我们看到它被标记为："
 
-#: classes/port-display.php:1572 include/freshports.php:729
+#: classes/port-display.php:1620 include/freshports.php:729
 msgid "Forbidden"
 msgstr "已禁止"
 
-#: classes/port-display.php:1573 include/freshports.php:740
+#: classes/port-display.php:1621 include/freshports.php:740
 msgid "Broken"
 msgstr "已损坏"
 
-#: classes/port-display.php:1574 include/freshports.php:817
+#: classes/port-display.php:1622 include/freshports.php:817
 msgid "Ignore"
 msgstr "已忽略"
 
-#: classes/port-display.php:1575 include/freshports.php:784
+#: classes/port-display.php:1623 include/freshports.php:784
 msgid "Restricted"
 msgstr "受限"
 
-#: classes/port-display.php:1576
+#: classes/port-display.php:1624
 msgid "Package not available"
 msgstr "软件包不可用"
 
-#: classes/port-display.php:1579
+#: classes/port-display.php:1627
 msgid "Packages are normally not provided for ports that are marked as above."
 msgstr "对于被标记为上述状态的 Port，通常不提供软件包。"
 
-#: classes/port-display.php:1581
+#: classes/port-display.php:1629
 msgid ""
 "To add the <a href=\"/faq.php#package\" title=\"what is a package?"
 "\">package</a>, run one of these commands:"
@@ -364,7 +399,7 @@ msgstr ""
 "要添加<a href=\"/faq.php#package\" title=\"what is a package?\">软件包</a>，"
 "请运行以下命令之一："
 
-#: classes/port-display.php:1584
+#: classes/port-display.php:1632
 msgid ""
 "NOTE: If this package has multiple flavors (see below), then use one of them "
 "instead of the name specified above."
@@ -372,7 +407,7 @@ msgstr ""
 "注意：如果此软件包有多个 flavor（见下文），请使用其中之一，而非上面指定的名"
 "称。"
 
-#: classes/port-display.php:1587
+#: classes/port-display.php:1635
 #, php-format
 msgid ""
 "NOTE: This is a Python port. Instead of %s listed in the above command, you "
@@ -381,257 +416,257 @@ msgstr ""
 "注意：这是 Python Port。您可以从<a href=\"#packages\">软件包</a>部分列出的名"
 "称中任选一个，代替上述命令中的 %s。"
 
-#: classes/port-display.php:1597
+#: classes/port-display.php:1645
 #, php-format
 msgid "there is no package for this port: %s"
 msgstr "此 Port 没有对应的软件包：%s"
 
-#: classes/port-display.php:1630 classes/port-display.php:2034
-#: classes/port-display.php:2345 classes/port-display.php:2379
+#: classes/port-display.php:1678 classes/port-display.php:2082
+#: classes/port-display.php:2393 classes/port-display.php:2427
 #: include/freshports.php:1907
 #, php-format
 msgid "Expand this list (%d items)"
 msgstr "展开此列表（%d 项）"
 
-#: classes/port-display.php:1634 classes/port-display.php:1637
-#: classes/port-display.php:2036 classes/port-display.php:2044
-#: classes/port-display.php:2137 classes/port-display.php:2204
-#: classes/port-display.php:2219 classes/port-display.php:2352
-#: classes/port-display.php:2382 classes/port-display.php:2392
+#: classes/port-display.php:1682 classes/port-display.php:1685
+#: classes/port-display.php:2084 classes/port-display.php:2092
+#: classes/port-display.php:2185 classes/port-display.php:2252
+#: classes/port-display.php:2267 classes/port-display.php:2400
+#: classes/port-display.php:2430 classes/port-display.php:2440
 #: include/freshports.php:1917
 msgid "Collapse this list."
 msgstr "收起此列表。"
 
-#: classes/port-display.php:1641
+#: classes/port-display.php:1689
 msgid "There is no distinfo for this port."
 msgstr "此 Port 没有 distinfo。"
 
-#: classes/port-display.php:1698 classes/port-display.php:1829
+#: classes/port-display.php:1746 classes/port-display.php:1877
 msgid "(timestamps in pop-ups are UTC):"
 msgstr "（弹窗中的时间戳为 UTC）："
 
-#: classes/port-display.php:1698 classes/port-display.php:1829
+#: classes/port-display.php:1746 classes/port-display.php:1877
 msgid "Packages"
 msgstr "软件包"
 
-#: classes/port-display.php:1757
+#: classes/port-display.php:1805
 #, php-format
 msgid "FreeBSD %s is -CURRENT, the development branch"
 msgstr ""
 
-#: classes/port-display.php:1758
+#: classes/port-display.php:1806
 msgid "CURRENT"
 msgstr ""
 
-#: classes/port-display.php:1764
+#: classes/port-display.php:1812
 #, php-format
 msgid "FreeBSD %s is no longer supported (end of life)"
 msgstr ""
 
-#: classes/port-display.php:1765
+#: classes/port-display.php:1813
 msgid "EOL"
 msgstr ""
 
 #. TRANSLATORS: a short label after a package version, meaning its repo is no longer rebuilt
-#: classes/port-display.php:1799
+#: classes/port-display.php:1847
 msgid "stale"
 msgstr ""
 
-#: classes/port-display.php:1802
+#: classes/port-display.php:1850
 #, fuzzy, php-format
 msgid "This repo has not been rebuilt for %d days."
 msgstr "此 Port 已删除。"
 
-#: classes/port-display.php:1875
+#: classes/port-display.php:1923
 msgid "No package information for this port in our database"
 msgstr "我们的数据库中没有此 Port 的软件包信息"
 
-#: classes/port-display.php:1876
+#: classes/port-display.php:1924
 msgid "Sometimes this happens. Not all ports have packages."
 msgstr "有时会出现这种情况。并非所有 Port 都有软件包。"
 
-#: classes/port-display.php:1878
+#: classes/port-display.php:1926
 msgid "This is doubly so for new ports, like this one."
 msgstr "像这样的新 Port 更是如此。"
 
-#: classes/port-display.php:1880
+#: classes/port-display.php:1928
 #, php-format
 msgid "Perhaps there is a build error. Check the fallout link: %s"
 msgstr "可能出现了构建错误。请查看 fallout 链接：%s"
 
-#: classes/port-display.php:1899
+#: classes/port-display.php:1947
 msgid "Master port"
 msgstr "主 Port"
 
-#: classes/port-display.php:1910
+#: classes/port-display.php:1958
 msgid "Slave ports:"
 msgstr "从属 Port："
 
-#: classes/port-display.php:1922
+#: classes/port-display.php:1970
 msgid "Dependencies"
 msgstr "依赖"
 
-#: classes/port-display.php:1923
+#: classes/port-display.php:1971
 msgid ""
 "NOTE: FreshPorts displays only information on required and default "
 "dependencies.  Optional dependencies are not covered."
 msgstr "注意：FreshPorts 仅显示必需依赖与默认依赖的信息，可选依赖不在其列。"
 
-#: classes/port-display.php:1934
+#: classes/port-display.php:1982
 msgid "Build dependencies:"
 msgstr "构建依赖："
 
-#: classes/port-display.php:1940
+#: classes/port-display.php:1988
 msgid "Test dependencies:"
 msgstr "测试依赖："
 
-#: classes/port-display.php:1946
+#: classes/port-display.php:1994
 msgid "Runtime dependencies:"
 msgstr "运行时依赖："
 
-#: classes/port-display.php:1952
+#: classes/port-display.php:2000
 msgid "Library dependencies:"
 msgstr "库依赖："
 
-#: classes/port-display.php:1958
+#: classes/port-display.php:2006
 msgid "Fetch dependencies:"
 msgstr "获取依赖："
 
-#: classes/port-display.php:1964
+#: classes/port-display.php:2012
 msgid "Patch dependencies:"
 msgstr "补丁依赖："
 
-#: classes/port-display.php:1970
+#: classes/port-display.php:2018
 msgid "Extract dependencies:"
 msgstr "提取依赖："
 
-#: classes/port-display.php:1976
+#: classes/port-display.php:2024
 msgid "Build and run dependencies:"
 msgstr "构建与运行依赖："
 
-#: classes/port-display.php:1982
+#: classes/port-display.php:2030
 msgid "This port has no dependencies."
 msgstr "此 Port 没有任何依赖。"
 
-#: classes/port-display.php:1993
+#: classes/port-display.php:2041
 msgid "Configuration Options"
 msgstr "配置选项"
 
-#: classes/port-display.php:1997
+#: classes/port-display.php:2045
 msgid "No options to configure"
 msgstr "没有可配置的选项"
 
-#: classes/port-display.php:2001
+#: classes/port-display.php:2049
 msgid "Options name"
 msgstr "选项名称"
 
-#: classes/port-display.php:2005
+#: classes/port-display.php:2053
 msgid "N/A"
 msgstr "不适用"
 
-#: classes/port-display.php:2022
+#: classes/port-display.php:2070
 msgid "FreshPorts was unable to extract/find any pkg message"
 msgstr "FreshPorts 未能提取或找到任何 pkg 消息"
 
-#: classes/port-display.php:2027
+#: classes/port-display.php:2075
 msgid "Master Sites:"
 msgstr "主站点："
 
-#: classes/port-display.php:2047
+#: classes/port-display.php:2095
 msgid "There is no master site for this port."
 msgstr "此 Port 没有主站点。"
 
-#: classes/port-display.php:2113
+#: classes/port-display.php:2161
 msgid "Only with non-default options:"
 msgstr ""
 
-#: classes/port-display.php:2119
+#: classes/port-display.php:2167
 #, fuzzy, php-format
 msgid "Expand this list of %d port"
 msgid_plural "Expand this list of %d ports"
 msgstr[0] "展开这 %d 个已删除 Port 的列表"
 
-#: classes/port-display.php:2129
+#: classes/port-display.php:2177
 #, php-format
 msgid "%s off"
 msgstr ""
 
-#: classes/port-display.php:2129
+#: classes/port-display.php:2177
 #, php-format
 msgid "%s on"
 msgstr ""
 
-#: classes/port-display.php:2155
+#: classes/port-display.php:2203
 msgid "Build"
 msgstr "构建"
 
-#: classes/port-display.php:2155
+#: classes/port-display.php:2203
 msgid "Build and run"
 msgstr "构建与运行"
 
-#: classes/port-display.php:2155
+#: classes/port-display.php:2203
 msgid "Extract"
 msgstr "提取"
 
-#: classes/port-display.php:2155
+#: classes/port-display.php:2203
 msgid "Fetch"
 msgstr "获取"
 
-#: classes/port-display.php:2156
+#: classes/port-display.php:2204
 msgid "Libraries"
 msgstr "库"
 
-#: classes/port-display.php:2156
+#: classes/port-display.php:2204
 msgid "Patch"
 msgstr "补丁"
 
-#: classes/port-display.php:2156
+#: classes/port-display.php:2204
 msgid "Run"
 msgstr "运行"
 
-#: classes/port-display.php:2156
+#: classes/port-display.php:2204
 msgid "Test"
 msgstr "测试"
 
-#: classes/port-display.php:2167
+#: classes/port-display.php:2215
 #, php-format
 msgid "for %s"
 msgstr "用于 %s"
 
-#: classes/port-display.php:2202
+#: classes/port-display.php:2250
 #, php-format
 msgid ""
 "Expand this list (%1$d items / %2$d hidden - sorry, this count includes any "
 "deleted ports)"
 msgstr "展开此列表（%1$d 项 / %2$d 项已隐藏——抱歉，该计数包含已删除的 Port）"
 
-#: classes/port-display.php:2238
+#: classes/port-display.php:2286
 msgid "Deleted ports which required this port:"
 msgstr "曾依赖此 Port 的已删除 Port："
 
-#: classes/port-display.php:2240
+#: classes/port-display.php:2288
 #, php-format
 msgid "Expand this list of %d deleted port"
 msgid_plural "Expand this list of %d deleted ports"
 msgstr[0] "展开这 %d 个已删除 Port 的列表"
 
-#: classes/port-display.php:2251
+#: classes/port-display.php:2299
 msgid "Collapse this list of deleted ports."
 msgstr "收起已删除 Port 列表。"
 
-#: classes/port-display.php:2267
+#: classes/port-display.php:2315
 msgid "There are no ports dependent upon this port"
 msgstr "没有依赖此 Port 的 Port"
 
-#: classes/port-display.php:2269
+#: classes/port-display.php:2317
 msgid "This port is required by:"
 msgstr "依赖此 Port 的 Port："
 
-#: classes/port-display.php:2273
+#: classes/port-display.php:2321
 msgid "NOTE: dependencies for deleted ports are notoriously suspect"
 msgstr "注意：已删除 Port 的依赖信息出了名地不可靠"
 
-#: classes/port-display.php:2277
+#: classes/port-display.php:2325
 msgid ""
 "deleted ports are only shown under the <em>This port is required by</em> "
 "section.  It was harder to do for the <em>Required</em> section.  Perhaps "
@@ -641,47 +676,47 @@ msgstr ""
 "部分，实现起来更难。或许以后会做……"
 
 #. TRANSLATORS: %1$s is the name of a branch, such as 2026Q4.  %2$s is a link, with the text: head
-#: classes/port-display.php:2301
+#: classes/port-display.php:2349
 #, php-format
 msgid ""
 "On branch %1$s, only ports with a commit on that branch can be listed here.  "
 "For the full list, see this port on %2$s."
 msgstr ""
 
-#: classes/port-display.php:2307
+#: classes/port-display.php:2355
 msgid "Manual pages:"
 msgstr "手册页："
 
-#: classes/port-display.php:2365
+#: classes/port-display.php:2413
 msgid "FreshPorts has no man page information for this port."
 msgstr "FreshPorts 没有此 Port 的手册页信息。"
 
-#: classes/port-display.php:2377 classes/port-display.php:2400
+#: classes/port-display.php:2425 classes/port-display.php:2448
 #, php-format
 msgid "as obtained via: %s"
 msgstr "获取方式：%s"
 
-#: classes/port-display.php:2401
+#: classes/port-display.php:2449
 msgid "There is no configure plist information for this port."
 msgstr "此 Port 没有 configure plist 信息。"
 
-#: classes/port-display.php:2413
+#: classes/port-display.php:2461
 msgid "Package flavors"
 msgstr "软件包 flavor"
 
-#: classes/port-display.php:2413
+#: classes/port-display.php:2461
 msgid "flavor"
 msgstr "flavor"
 
-#: classes/port-display.php:2413 www/vuxml.php:249
+#: classes/port-display.php:2461 www/vuxml.php:249
 msgid "package"
 msgstr "软件包"
 
-#: classes/port-display.php:2425
+#: classes/port-display.php:2473
 msgid "Flavors:"
 msgstr "Flavors："
 
-#: classes/port-display.php:2425
+#: classes/port-display.php:2473
 msgid "there is no flavor information for this port."
 msgstr "此 Port 没有 flavor 信息。"
 
@@ -4651,19 +4686,80 @@ msgstr ""
 "当刷新从属 Port。这次刷新会更新页面顶部的 PORTVERSION。它反映的是：既然主 "
 "Port 已经升级，此时安装从属 Port 会得到的修订版。"
 
-#: www/faq.php:687
+#: www/faq.php:688
+msgid "What do New versions and Revisions count on a port page?"
+msgstr ""
+
+#: www/faq.php:693
+msgid "They tell you how often the port changes. For example:"
+msgstr ""
+
+#: www/faq.php:701
+#, php-format
+msgid ""
+"New versions: commits to the port which changed %s. This is usually a new "
+"release of the software. For example, going from 1.99.1 to 1.100.1."
+msgstr ""
+
+#: www/faq.php:702
+#, php-format
+msgid ""
+"Revisions: commits to the port which changed %1$s or %2$s, but not the "
+"version. The software is the same release, but the package needs to be "
+"rebuilt. For example, going from 1.99.1 to 1.99.1_1."
+msgstr ""
+
+#: www/faq.php:706
+msgid "A commit is never counted in both. These are not counted at all:"
+msgstr ""
+
+#: www/faq.php:709
+msgid ""
+"Commits which change neither, such as fixing a typo or changing the "
+"maintainer."
+msgstr ""
+
+#: www/faq.php:710
+#, php-format
+msgid ""
+"Rebuilds of the package because a dependency changed, when nobody committed "
+"to the port itself. When a committer increases %s because of a dependency, "
+"that is counted as a revision."
+msgstr ""
+
+#: www/faq.php:711
+#, php-format
+msgid ""
+"For a <a href=\"%s\">slave port</a>, changes made only to its master port."
+msgstr ""
+
+#: www/faq.php:715
+msgid ""
+"The number of days is an average. Changes often come in bursts, so do not "
+"expect them to be evenly spaced. For a port added in the past two years, the "
+"average starts from the day it was added."
+msgstr ""
+
+#: www/faq.php:718
+msgid ""
+"The lines do not appear for deleted ports or on quarterly branches. For a "
+"port added in the past two years, a line appears only once there is "
+"something to count."
+msgstr ""
+
+#: www/faq.php:721
 msgid "What HTML anchors exist?"
 msgstr "有哪些 HTML 锚点？"
 
-#: www/faq.php:691
+#: www/faq.php:725
 msgid "Anchors in port pages include:"
 msgstr "Port 页面中的锚点包括："
 
-#: www/faq.php:731
+#: www/faq.php:765
 msgid "Anchors make it easier to link to sections within pages."
 msgstr "锚点让链接到页面内的各个小节变得更方便。"
 
-#: www/faq.php:734
+#: www/faq.php:768
 #, php-format
 msgid ""
 "For example, this link – note the %s at its tail – takes you to the commit "
@@ -4671,7 +4767,7 @@ msgid ""
 msgstr ""
 "例如，这个链接——注意其末尾的 %s——会带您前往 security/acme.sh 的提交历史："
 
-#: www/faq.php:740
+#: www/faq.php:774
 #, php-format
 msgid ""
 "Each of these sections has a %s link beside its heading. Click it, or copy "
@@ -4679,19 +4775,19 @@ msgid ""
 msgstr ""
 "每个小节的标题旁都有一个 %s 链接。点击或复制它，即可得到指向该小节的链接。"
 
-#: www/faq.php:743
+#: www/faq.php:777
 msgid "Enjoy. We can add more anchors upon request."
 msgstr "祝您用得开心。如有需要，我们可以应要求添加更多锚点。"
 
-#: www/faq.php:747
+#: www/faq.php:781
 msgid "Can I get alerts for new packages?"
 msgstr "我能收到新软件包的提醒吗？"
 
-#: www/faq.php:751
+#: www/faq.php:785
 msgid "Yes, yes, you can."
 msgstr "能，当然能。"
 
-#: www/faq.php:753
+#: www/faq.php:787
 msgid ""
 "Not only can FreshPorts email you when one of your watched ports is updated, "
 "it can also email you when the package is ready to install."
@@ -4699,7 +4795,7 @@ msgstr ""
 "FreshPorts 不仅能在您关注的某个 Port 更新时给您发邮件，还能在相应软件包可以安"
 "装时再给您发一封。"
 
-#: www/faq.php:755
+#: www/faq.php:789
 #, fuzzy
 msgid ""
 "FreshPorts polls the available FreeBSD repo builds on an hourly basis. It "
@@ -4715,11 +4811,11 @@ msgstr ""
 "您可能会在某些页面上看到 CURRENT/quarterly 的字样——比起随时追踪哪个分支是 "
 "CURRENT，这样列出更省事。"
 
-#: www/faq.php:757
+#: www/faq.php:791
 msgid "To get new package notifications, follow these steps:"
 msgstr "要接收新软件包通知，请按以下步骤操作："
 
-#: www/faq.php:760
+#: www/faq.php:794
 msgid ""
 "Click on <a href=\"/report-subscriptions.php\">Report Subscriptions</a>, "
 "under <i>Watch Lists</i> in the right hand column"
@@ -4727,15 +4823,15 @@ msgstr ""
 "点击 <a href=\"/report-subscriptions.php\">报告订阅</a>，就在右侧栏 <i>关注列"
 "表</i> 的下方"
 
-#: www/faq.php:761
+#: www/faq.php:795
 msgid "Check the <i>New Package Notification</i> box"
 msgstr "勾选 <i>新软件包通知</i> 复选框"
 
-#: www/faq.php:762
+#: www/faq.php:796
 msgid "click on Update"
 msgstr "点击“更新”"
 
-#: www/faq.php:763
+#: www/faq.php:797
 msgid ""
 "Again under <i>Watch Lists</i>, this time, click on <a href=\"/report-"
 "package-notifications.php\">ABI Package Subscriptions</a> to select the ABI "
@@ -4744,48 +4840,48 @@ msgstr ""
 "同样在 <i>关注列表</i> 下，这一次点击 <a href=\"/report-package-"
 "notifications.php\">ABI 软件包订阅</a>，选择您希望接收通知的 ABI"
 
-#: www/faq.php:764
+#: www/faq.php:798
 msgid ""
 "On this page, select one or more items from each of the first three boxes:"
 msgstr "在此页面上，从前三个框中各选择一项或多项："
 
-#: www/faq.php:766
+#: www/faq.php:800
 msgid "watch lists (first box)"
 msgstr "关注列表（第一个框）"
 
-#: www/faq.php:767
+#: www/faq.php:801
 msgid "ABI (second box)"
 msgstr "ABI（第二个框）"
 
-#: www/faq.php:768
+#: www/faq.php:802
 msgid "one or both of quarterly and latest (third box)"
 msgstr "quarterly 与 latest 中的一个或两者（第三个框）"
 
-#: www/faq.php:770
+#: www/faq.php:804
 msgid "and click on <i>Add</i>"
 msgstr "然后点击 <i>添加</i>"
 
-#: www/faq.php:774
+#: www/faq.php:808
 msgid "When the next updates arrive, you'll get an email."
 msgstr "下一批更新到来时，您就会收到电子邮件。"
 
-#: www/faq.php:778
+#: www/faq.php:812
 msgid "Why is a particular ABI not listed at FreshPorts?"
 msgstr "为什么 FreshPorts 上没有列出某个特定的 ABI？"
 
-#: www/faq.php:782
+#: www/faq.php:816
 #, php-format
 msgid "FreshPorts covers the ABIs published at %s."
 msgstr "FreshPorts 覆盖 %s 上发布的所有 ABI。"
 
-#: www/faq.php:784
+#: www/faq.php:818
 msgid ""
 "In general, the FreeBSD Project does not build quarterly branches for "
 "whatever branch is CURRENT."
 msgstr ""
 "一般而言，无论哪个分支是 CURRENT，FreeBSD 项目都不会为其构建 quarterly 分支。"
 
-#: www/faq.php:786
+#: www/faq.php:820
 msgid ""
 "Some ABIs on that page are marked <i>(only pkgbase is updated)</i>. Only the "
 "base system is built for them, not the ports tree, so there are no packages "
@@ -4794,45 +4890,45 @@ msgstr ""
 "该页面上有些 ABI 标注为 <i>（仅更新 pkgbase）</i>。这些 ABI 只构建基本系统，"
 "不构建 ports 树，因此 FreshPorts 没有可显示的包。这些 ABI 会被跳过。"
 
-#: www/faq.php:788
+#: www/faq.php:822
 #, php-format
 msgid ""
 "At the time of writing (%s), the code to extract those ABIs and the current "
 "ABI list was:"
 msgstr "撰写本文时（%s），用于提取这些 ABI 的代码以及当时的 ABI 列表如下："
 
-#: www/faq.php:816
+#: www/faq.php:850
 msgid "Why does Find Bugs say an account is required?"
 msgstr ""
 
-#: www/faq.php:820
+#: www/faq.php:854
 #, php-format
 msgid ""
 "The Find Bugs icon %1$s on a port page links to a search in the <a "
 "href=\"%2$s\">FreeBSD Bugzilla</a>. FreshPorts does not run Bugzilla."
 msgstr ""
 
-#: www/faq.php:822
+#: www/faq.php:856
 #, php-format
 msgid ""
 "At the time of writing (%1$s), Bugzilla allows that search only for people "
 "who are logged in. Anyone else gets this response from Bugzilla:"
 msgstr ""
 
-#: www/faq.php:826
+#: www/faq.php:860
 msgid ""
 "That is a Bugzilla account, not a FreshPorts account. You do not need a "
 "FreshPorts account to use any of the links on a port page."
 msgstr ""
 
-#: www/faq.php:828
+#: www/faq.php:862
 #, php-format
 msgid ""
 "To see the results, log in to <a href=\"%s\">Bugzilla</a> (it has a link for "
 "creating an account), then click the Find Bugs icon again."
 msgstr ""
 
-#: www/faq.php:830
+#: www/faq.php:864
 #, php-format
 msgid ""
 "The New Bug icon %s also takes you to Bugzilla. Reporting a bug has always "
@@ -5013,11 +5109,11 @@ msgid ""
 "etc."
 msgstr "注意：许多图表都可以点击，会带您前往相应的分类、Port 等页面。"
 
-#: www/graphs.php:64
+#: www/graphs.php:65
 msgid "graph goes here!"
 msgstr "图表就放这里！"
 
-#: www/graphs.php:81 www/graphs2.php:68
+#: www/graphs.php:82 www/graphs2.php:68
 msgid ""
 "Oh. This is rather embarrassing.  I have no idea how this could have "
 "happened. I do hope you will understand.  Please don't tell anyone.  But I "
@@ -5027,13 +5123,13 @@ msgstr ""
 "哦，这可真让人尴尬。我也不知道怎么会变成这样，真心希望您能理解，请千万别告诉"
 "别人。不过我没有任何数据可以给您看——您看，根本没人费心去填充 graphs 数据表。"
 
-#: www/graphs.php:84
+#: www/graphs.php:85
 msgid ""
 "There was unfortunately an error while fetching the list of graphs from the "
 "database."
 msgstr "不巧的是，从数据库获取图表列表时出了错。"
 
-#: www/graphs.php:105
+#: www/graphs.php:106
 msgid ""
 "Oh. This is rather embarrassing.  I have no idea how this could have "
 "happened. I do hope you will understand.  Please don't tell anyone.  But I "
@@ -7277,6 +7373,14 @@ msgid ""
 "If you do not receive that email, please attempt to login and you will have "
 "an opportunity to resend the notification."
 msgstr "如果您未收到那封邮件，请尝试登录，届时您可以重新发送通知。"
+
+#, fuzzy
+#~ msgid "Updates:"
+#~ msgstr "更新"
+
+#, fuzzy
+#~ msgid "These are not counted:"
+#~ msgstr "以下是您的新闻源"
 
 #~ msgid "When searching on 'Commit Message' only 'containing' is used."
 #~ msgstr "按“提交消息”（Commit Message）搜索时，仅使用“包含”这一匹配方式。"

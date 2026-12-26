@@ -12,6 +12,8 @@
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/getvalues.php');
 	require_once($_SERVER['DOCUMENT_ROOT'] . '/../include/bot-gate.php');
 
+	require_once('Pager/Pager.php');
+
 	# if users must be logged in, and they aren't...  The bot gate, when configured, replaces this - re #732
 	if (LOGIN_TO_VIEW_COMMIT && !freshports_bot_gate_enabled() && !$User->id) {
 	        # one message, twice invoked.
@@ -240,7 +242,19 @@
 
 					$HTML = '';
 
-					$sql = 'select freshports_commit_count_elements($1) as count';
+					# Count what freshports_commit() lists: the elements in the ports tree, or,
+					# when the commit touches no port, every file.  This used to count only the
+					# first, so all src commits had 0 items.
+					$sql = 'SELECT CASE WHEN EXISTS (SELECT 1
+					                                   FROM commit_log       CL
+					                                   JOIN commit_log_ports CLP ON CLP.commit_log_id = CL.id
+					                                  WHERE CL.message_id = $1)
+					                    THEN freshports_commit_count_elements($1)
+					                    ELSE (SELECT count(*)
+					                            FROM commit_log          CL
+					                            JOIN commit_log_elements CLE ON CLE.commit_log_id = CL.id
+					                           WHERE CL.message_id = $1)
+					               END AS count';
 					if ($Debug) echo "\n<pre>sql=$sql</pre>\n";
 
 					$result = pg_query_params($database, $sql, array($message_id));
@@ -286,8 +300,51 @@
 							$DisplayCommit->SetWatchListTokens(true);
 							$RetVal = $DisplayCommit->CreateHTML();
 
-							$HTML .= $DisplayCommit->HTML;
-							$HTML .= '<tr><td><p>' . sprintf(_('Number of items [ports &amp; non-ports] in this commit: %d'), $NumFilesTouched) . '</p></td></tr>';
+							$NumItemsHTML = '<tr><td><p>' . sprintf(_('Number of items [ports &amp; non-ports] in this commit: %d'), $NumFilesTouched);
+
+							# more items than fit on one page: say so, and link to the other pages,
+							# both above and below the list
+							if ($NumFilesTouched > $PageSize) {
+								# keep what was asked for, such as the files of just one port
+								$PageArgs = array('message_id' => $message_id);
+								foreach (array('category', 'port', 'files') as $arg) {
+									if (IsSet($url_args[$arg]) && is_string($url_args[$arg])) {
+										$PageArgs[$arg] = $url_args[$arg];
+									}
+								}
+								if ($PageSize != DEFAULT_PAGE_SIZE) {
+									$PageArgs['page_size'] = $PageSize;
+								}
+
+								# use @ to suppress: Non-static method Pager::factory() should not be called statically
+								$Pager = @Pager::factory(array(
+									'mode'                  => 'Sliding',
+									'perPage'               => $PageSize,
+									'delta'                 => 5,
+									'totalItems'            => $NumFilesTouched,
+									'urlVar'                => 'page',
+									'currentPage'           => $PageNo,
+									'spacesBeforeSeparator' => 1,
+									'spacesAfterSeparator'  => 1,
+									'append'                => false,
+									'path'                  => '',
+									'fileName'              => 'commit.php?' . http_build_query($PageArgs) . '&page=%d',
+									'altFirst'              => _('First Page'),
+									'firstPageText'         => _('First Page'),
+									'altLast'               => _('Last Page'),
+									'lastPageText'          => _('Last Page'),
+								));
+								$links = $Pager->GetLinks();
+
+								$NumItemsHTML .= ' ' . sprintf(_('(showing only %d on this page)'), $numrows) . '</p>';
+								$NumItemsHTML .= '<p class="pagination">' . $links['all'] . '</p></td></tr>';
+
+								$HTML .= $NumItemsHTML;
+							} else {
+								$NumItemsHTML .= '</p></td></tr>';
+							}
+
+							$HTML .= $DisplayCommit->HTML . $NumItemsHTML;
 						} else {
 							$HTML .=  '<tr><td><P>' . _('Sorry, nothing found in the database....') . '</P>' . "\n";
 							$HTML .=  '</td></tr>';

@@ -32,6 +32,11 @@ class Searches {
 	}
 
 	# the search box in the page header, shown on every page and every device
+	#
+	# It is followed by a link to the list of categories, for those who would
+	# rather browse than search.  The sidebar has that link too, but well down
+	# the page, and on a narrow screen the sidebar is hidden behind the Menu
+	# button.  See https://github.com/FreshPorts/freshports/issues/686
 	function GetFormHeader($autofocus = false) {
 return '
 	<form action="' . $this->SearchPage . '" class="header-search" role="search">
@@ -39,6 +44,7 @@ return '
 	<input type="submit" value="' . _('go') . '">' .
 	$this->_DefaultHiddenFields() . '
 	<a href="' . $this->SearchPage . '" title="' . _('Advanced Searching options') . '">' . _('more...') . '</a>
+	<a href="/categories.php" title="' . _('List of all Port categories') . '">' . _('Categories') . '</a>
 	</form>
 ';
 	}

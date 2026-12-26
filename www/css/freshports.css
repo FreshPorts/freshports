@@ -1323,6 +1323,7 @@ table.packages {
      so these never go below 16px even when the root font size is smaller */
   .header-search input[type="search"] {
     flex: 1;
+    min-width: 8em;
     padding: 0.4em;
     font-size: max(16px, 1rem);
   }
@@ -1337,9 +1338,15 @@ table.packages {
   }
 
   /* let the header shrink to the screen, so large text does not push it off
-     the side; the search box gets narrower instead */
+     the side; the search box gets narrower instead, down to 8em */
   .header-tools, .header-search {
     min-width: 0;
+  }
+
+  /* with large text, or a language with longer words, the links after the
+     search box move to the next line, so there is still room to type */
+  .header-search {
+    flex-wrap: wrap;
   }
 
   /* the pickers wrap onto lines of their own, so line them up on the left */

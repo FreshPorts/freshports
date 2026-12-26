@@ -8,6 +8,7 @@
 require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/commit_log_ports.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/master_slave.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/port_dependencies.php');
+require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/port_impact.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/port_configure_plist.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/package_flavors.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/packages.php');
@@ -2321,7 +2322,7 @@ class port_display {
 		if ( $HTML === '' ) {
 			$HTML .= '<dt class="h3" id="requiredby">' . _('There are no ports dependent upon this port') . freshports_AnchorLink('requiredby') . '</dt>' . $this->BranchDependenciesNote( $port );
 		} else {
-			$HTML = '<dt class="h3" id="requiredby">' . _('This port is required by:') . freshports_AnchorLink('requiredby') . '</dt>' . $this->BranchDependenciesNote( $port ) . $HTML;
+			$HTML = '<dt class="h3" id="requiredby">' . _('This port is required by:') . freshports_AnchorLink('requiredby') . '</dt>' . $this->BranchDependenciesNote( $port ) . $this->ImpactNote( $port ) . $HTML;
 			if ($deletedPortFound) {
 				# add some stuff to the front of what we have
 				if ( $port->IsDeleted() ) {
@@ -2334,6 +2335,28 @@ class port_display {
 		}
 
 		return $HTML;
+	}
+
+	#
+	# The lists under "This port is required by" have only the ports which need
+	# it directly.  Give the number at every level too (#581).
+	#
+	# port_impact is updated daily, and has no ports on branches.  This page is
+	# cached, so the numbers are those from when it was built.
+	#
+	function ImpactNote( $port ) {
+		if ( $port->IsDeleted() ) return '';
+
+		$PortImpact = new PortImpact( $this->db );
+		$Impact     = $PortImpact->Fetch( $port->id );
+		if ( !$Impact || !$Impact['direct'] ) return '';
+
+		return '<dt class="notice">' .
+		       # TRANSLATORS: %1$s and %2$s are numbers of ports.  %3$s is a link, with the text: port impact
+		       sprintf( _('Ports which need this one, directly or through other ports: %1$s to run, %2$s to build.  See %3$s.'),
+		                number_format( (int) $Impact['to_run'] ), number_format( (int) $Impact['to_build'] ),
+		                '<a href="/port-impact.php">' . _('port impact') . '</a>' ) .
+		       "</dt>\n";
 	}
 
 	#

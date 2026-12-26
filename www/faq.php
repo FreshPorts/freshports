@@ -683,6 +683,40 @@ $
 <p>
 <?php echo _('This situation usually occurs with MASTER/SLAVE ports. The Master port is updated with a new REVISION. No commit is done against the Slave port. FreshPorts knows to refresh the Slave port when its Master port is updated. This refresh updates the PORTVERSION at the top of the page. This update reflects the REVISION you would get if you were to install the Slave port now that the Master has been upgraded.'); ?>
 	</td></tr>
+
+<tr id="updates">
+<?php echo freshports_PageBannerText(_('What do New versions and Revisions count on a port page?')); ?>
+</tr>
+
+   <tr><td class="textcontent">
+   <p>
+   <?php echo _('They tell you how often the port changes. For example:'); ?>
+
+<blockquote><code class="code">
+New versions: 22 in the past two years, about one every 33 days<br>
+Revisions: 9 in the past two years, about one every 81 days
+</code></blockquote>
+
+<ul>
+<li><?php echo sprintf(_('New versions: commits to the port which changed %s. This is usually a new release of the software. For example, going from 1.99.1 to 1.100.1.'), '<code>PORTVERSION</code>'); ?></li>
+<li><?php echo sprintf(_('Revisions: commits to the port which changed %1$s or %2$s, but not the version. The software is the same release, but the package needs to be rebuilt. For example, going from 1.99.1 to 1.99.1_1.'), '<code>PORTREVISION</code>', '<code>PORTEPOCH</code>'); ?></li>
+</ul>
+
+<p>
+<?php echo _('A commit is never counted in both. These are not counted at all:'); ?>
+
+<ul>
+<li><?php echo _('Commits which change neither, such as fixing a typo or changing the maintainer.'); ?></li>
+<li><?php echo sprintf(_('Rebuilds of the package because a dependency changed, when nobody committed to the port itself. When a committer increases %s because of a dependency, that is counted as a revision.'), '<code>PORTREVISION</code>'); ?></li>
+<li><?php echo sprintf(_('For a <a href="%s">slave port</a>, changes made only to its master port.'), '#master-slave'); ?></li>
+</ul>
+
+<p>
+<?php echo _('The number of days is an average. Changes often come in bursts, so do not expect them to be evenly spaced. For a port added in the past two years, the average starts from the day it was added.'); ?>
+
+<p>
+<?php echo _('The lines do not appear for deleted ports or on quarterly branches. For a port added in the past two years, a line appears only once there is something to count.'); ?>
+	</td></tr>
 <tr id="anchors">
 <?php echo freshports_PageBannerText(_('What HTML anchors exist?')); ?>
 </tr>

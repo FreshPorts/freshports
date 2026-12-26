@@ -81,29 +81,35 @@ class Commit_Log_Ports {
 	function UpdateFrequency($port_id) {
 
 		# How often is this port updated?  Returns an array:
-		#   updates - commits in the past two years which changed its version,
-		#             revision, or epoch; adding the port is not an update
-		#   days    - how long that period is: less than two years when the
-		#             port was added since
+		#   versions  - commits in the past two years which changed its version;
+		#               adding the port does not count
+		#   revisions - those which changed only its revision or epoch
+		#   days      - how long that period is: less than two years when the
+		#               port was added since
 		# or null if the query fails.
 
 		$sql = "-- " . __FILE__ . '::' . __FUNCTION__ . "
-   WITH versions AS (
+   WITH history AS (
       SELECT CL.commit_date,
-             (CLP.port_version, CLP.port_revision, CLP.port_epoch)::text AS version,
-             lag((CLP.port_version, CLP.port_revision, CLP.port_epoch)::text)
-               OVER (ORDER BY CL.commit_date, CL.id) AS previous
+             CLP.port_version,
+             lag(CLP.port_version) OVER w AS previous_version,
+             (CLP.port_revision, CLP.port_epoch)::text AS revision,
+             lag((CLP.port_revision, CLP.port_epoch)::text) OVER w AS previous_revision
         FROM commit_log_ports CLP
         JOIN commit_log       CL ON CL.id = CLP.commit_log_id
        WHERE CLP.port_id = $1
          AND CLP.port_version IS NOT NULL
+      WINDOW w AS (ORDER BY CL.commit_date, CL.id)
+   ), changes AS (
+      SELECT count(*) FILTER (WHERE port_version <> previous_version) AS versions,
+             count(*) FILTER (WHERE port_version = previous_version AND revision <> previous_revision) AS revisions
+        FROM history
+       WHERE commit_date > now() - interval '2 years'
    )
-   SELECT (SELECT count(*)
-             FROM versions
-            WHERE commit_date > now() - interval '2 years'
-              AND version <> previous) AS updates,
+   SELECT changes.versions,
+          changes.revisions,
           extract(epoch FROM now() - greatest(P.date_added, now() - interval '2 years')) / 86400 AS days
-     FROM ports P
+     FROM ports P, changes
     WHERE P.id = $1";
 
 		$result = pg_query_params($this->dbh, $sql, array($port_id));

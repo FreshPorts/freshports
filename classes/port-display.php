@@ -61,7 +61,7 @@ class port_display {
 	var $ShowPortCreationDate;
 	var $ShowShortDescription;
 	var $ShowUpstream;          # a newer version found upstream by portscout, see #626
-	var $ShowUpdateFrequency;   # how often this port is updated, see #275; runs a query
+	var $ShowUpdateFrequency;   # how often it gets a new version or revision, see #275; runs a query
 	var $ShowUses;
 	var $ShowWatchListCount;
 	var $ShowWatchListStatus;
@@ -666,7 +666,8 @@ class port_display {
 	}
 
 	function UpdateFrequency() {
-		# the line which says how often this port is updated
+		# the lines which say how often this port gets a new version, and how
+		# often only its revision changes
 
 		$CommitLogPorts = new Commit_Log_Ports($this->db);
 		$frequency      = $CommitLogPorts->UpdateFrequency($this->port->id);
@@ -674,26 +675,33 @@ class port_display {
 			return '';
 		}
 
-		$updates = intval($frequency['updates']);
-		if ($updates == 0) {
+		return $this->UpdateFrequencyLine(_('New versions:'),
+				_('Commits which changed PORTVERSION. Click for details.'),
+				intval($frequency['versions']), $frequency['days']) .
+			$this->UpdateFrequencyLine(_('Revisions:'),
+				_('Commits which changed only PORTREVISION or PORTEPOCH. Click for details.'),
+				intval($frequency['revisions']), $frequency['days']);
+	}
+
+	function UpdateFrequencyLine($label, $title, $count, $days) {
+		# $count: how many there were in the past $days days, two years at most
+
+		if ($count == 0) {
 			# "none in the past two years" would be odd for a port added last week
-			if ($frequency['days'] < 730) {
+			if ($days < 730) {
 				return '';
 			}
 			$text = _('none in the past two years');
 		} else {
-			$text = sprintf(ngettext('%d in the past two years', '%d in the past two years', $updates), $updates);
+			$text = sprintf(ngettext('%d in the past two years', '%d in the past two years', $count), $count);
 
-			# an average of fewer than four says little
-			if ($updates >= 4) {
-				$days  = max(1, intval(round($frequency['days'] / $updates)));
-				$text .= ', ' . sprintf(ngettext('about one every %d day', 'about one every %d days', $days), $days);
+			if ($count >= 2) {
+				$every = max(1, intval(round($days / $count)));
+				$text .= ', ' . sprintf(ngettext('about one every %d day', 'about one every %d days', $every), $every);
 			}
 		}
 
-		return '<dt><b>' . _('Updates:') . '</b> <span title="' .
-			_('Changes to the version, revision, or epoch of this port. Rebuilds caused by its dependencies are not counted.') .
-			'">' . $text . "</span></dt>\n";
+		return '<dt><b><a href="/faq.php#updates" title="' . $title . '">' . $label . '</a></b> ' . $text . "</dt>\n";
 	}
 
 	function SetDetailsFull() {

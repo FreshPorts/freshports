@@ -11,6 +11,7 @@
    * are logins enabled
    * are we in maintenance mode
    * when each package repo was imported
+   * how often each package repo is built, and how much a build changes
    * how many users last logged in on each recent day
 */
 
@@ -46,6 +47,14 @@ class SystemStatus {
     # one row for each ABI and package set
     $result = pg_query_params($this->dbh, 'SELECT * FROM GetPackageStatus()', array());
 
+    return $result ? pg_fetch_all($result) : array();
+  }
+
+  function PackageBuildStats() {
+    # one row for each ABI and package set built in the past year
+    $result = @pg_query_params($this->dbh, 'SELECT * FROM GetPackageBuildStats()', array());
+
+    # false when the database does not have the function yet: leave the table off the page
     return $result ? pg_fetch_all($result) : array();
   }
 

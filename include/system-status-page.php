@@ -114,6 +114,39 @@ tbody tr:nth-child(even) { background: var(--stripe); }
 		return $HTML;
 	}
 
+	function freshports_SystemStatusPackageBuilds($stats) {
+		# how often each package repo is built, and how much a typical build changes
+
+		$columns = array(
+			'builds'       => _('builds'),
+			'days_between' => _('average days between builds'),
+			'added'        => _('packages added'),
+			'updated'      => _('packages updated'),
+			'removed'      => _('packages removed'),
+		);
+
+		$HTML = '<section id="package-builds"><h2>' . _('Package builds in the past year') . "</h2>\n" . '<div class="scroll"><table><thead><tr>' .
+			'<th scope="col">ABI</th><th scope="col">' . _('package set') . '</th>';
+		foreach ($columns as $title) {
+			$HTML .= '<th scope="col" class="number">' . $title . '</th>';
+		}
+		$HTML .= "</tr></thead>\n<tbody>\n";
+
+		foreach ($stats as $stat) {
+			$HTML .= '<tr><td>' . htmlspecialchars($stat['abi_name']) . '</td><td>' . htmlspecialchars($stat['package_set']) . '</td>';
+			foreach (array_keys($columns) as $column) {
+				# days_between is null when there was only one build
+				$HTML .= '<td class="number">' . htmlspecialchars($stat[$column] ?? '-') . '</td>';
+			}
+			$HTML .= "</tr>\n";
+		}
+
+		$HTML .= "</tbody></table></div>\n";
+		$HTML .= '<p class="note">' . _('Packages added, updated, and removed are for a typical build: half of the builds changed more, and half changed fewer.') . "</p></section>\n";
+
+		return $HTML;
+	}
+
 	function freshports_SystemStatusLoginCounts($counts) {
 		$HTML = '<section><h2>' . _('Last login count') . "</h2>\n" . '<table class="narrow"><thead><tr>' .
 			'<th scope="col">' . _('Days') . '</th><th scope="col" class="number">' . _('Users') . "</th></tr></thead>\n<tbody>\n";
@@ -189,6 +222,11 @@ tbody tr:nth-child(even) { background: var(--stripe); }
 		$imports = $status->PackageImports();
 		if ($imports) {
 			echo freshports_SystemStatusPackageImports($imports, $query_parts['sort'] ?? '', $query_parts['order'] ?? '');
+		}
+
+		$stats = $status->PackageBuildStats();
+		if ($stats) {
+			echo freshports_SystemStatusPackageBuilds($stats);
 		}
 
 		$counts = $status->LoginCounts(10);

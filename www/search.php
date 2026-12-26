@@ -384,6 +384,13 @@
 		$logfile = CACHE_DIRECTORY . '/searchlog.txt';
 
 		# Adjust method if required
+		if ($output_format == OUTPUT_FORMAT_DEPENDS && $stype == SEARCH_FIELD_NAME) {
+			# The query is a list of ports, each looked up by its exact name, so the
+			# match type is not used.  Without this, 'sounds like' would sort by how
+			# close each match is, which is never worked out for this format.
+			$method = 'match';
+		}
+
 		if ($method == 'soundex') {
 			switch ($stype) {
 				case SEARCH_FIELD_AUTHOR_NAME:
@@ -807,7 +814,7 @@
 
 			$Ports->Debug = $Debug;
 
-			$NumFound = $Ports->GetQueryCount();
+			$NumFound = $Ports->GetQueryCount($Branch);
 			if ($Debug) {
 				echo 'number of ports = ' . $NumFound . "<br>\n";
 				echo 'page size = ' . $PageSize . "<br>\n";

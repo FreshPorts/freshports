@@ -48,14 +48,24 @@ class PortsByPkgPlist extends Port {
 		}
 	}
 
-	function GetQueryCount() {
+	function GetQueryCount($Branch = BRANCH_HEAD) {
 		$count = 0;
 		
-		$sql = $this::WITH_CLAUSE . 'select count(*) as count from short_list, ports_active P, element_pathname EP WHERE P.id = short_list.port_id
-   AND P.element_id = EP.element_id and EP.pathname like \'/ports/head/%\'';
+		# The conditions are those of FetchPorts(), so the total agrees with what is shown.
+		$sql = $this::WITH_CLAUSE . 'select count(*) as count from short_list, ports P, element E, element_pathname EP WHERE P.id = short_list.port_id
+   AND P.element_id = EP.element_id and EP.pathname like \'/ports/head/%\' and P.element_id = E.id
+   AND EXISTS (SELECT 1
+                 FROM commit_log_branches CLB
+                 JOIN system_branch       SB ON SB.id = CLB.branch_id
+                WHERE CLB.commit_log_id = P.last_commit_id
+                  AND SB.branch_name    = $2)';
+		if ($this->PortStatus == PORT_STATUS_ACTIVE) {
+			# restrict this to active ports only
+			$sql .= " AND E.status = 'A'" ;
+		}
 		if ($this->getDebug()) echo "<br>sql is <br>$sql<br>";
 		if ($this->getDebug()) "query is '" . htmlentities($this->Query) . "'";
-		$result = pg_query_params($this->dbh, $sql, array($this->Query));
+		$result = pg_query_params($this->dbh, $sql, array($this->Query, $Branch));
 		if ($result) {
 			$myrow = pg_fetch_array($result);
 			$count = $myrow['count'];

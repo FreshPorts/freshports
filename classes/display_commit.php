@@ -183,6 +183,22 @@ GROUP BY WLE.element_id';
 		$this->ShowEntireCommit = $ShowEntireCommit;
 	}
 
+	#
+	# When the port was added, in seconds since 1970, or 0 if not known.
+	#
+	# Most queries supply date_added that way, but some supply a date as text:
+	# freshports_commit(), used by commit.php, for one.  PHP compares such text
+	# with a number as if both were text, so every port on commit.php was marked
+	# as new.
+	#
+	function _DateAddedAsTime($DateAdded) {
+		if (is_numeric($DateAdded)) {
+			return (int)$DateAdded;
+		}
+
+		return (int)strtotime($DateAdded ?? '');
+	}
+
 	function _DisplayDateBanner($mycommit) {
 		$HTML = '';
 
@@ -315,7 +331,7 @@ GROUP BY WLE.element_id';
 			if ($mycommit->needs_refresh) {
 				$HTML .= " " . freshports_Refresh_Icon_Link() . "\n";
 			}
-			if ($mycommit->branch == BRANCH_HEAD && $mycommit->date_added > Time() - 3600 * 24 * $this->DaysMarkedAsNew) {
+			if ($mycommit->branch == BRANCH_HEAD && $this->_DateAddedAsTime($mycommit->date_added) > Time() - 3600 * 24 * $this->DaysMarkedAsNew) {
 				$MarkedAsNew = "Y";
 				$HTML .= freshports_New_Icon() . "\n";
 			}

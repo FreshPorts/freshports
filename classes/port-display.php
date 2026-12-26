@@ -5,6 +5,7 @@
 	# Copyright (c) 2005-2026 Dan Langille
 	#
 
+require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/commit_log_ports.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/master_slave.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/port_dependencies.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/../classes/port_configure_plist.php');
@@ -60,6 +61,7 @@ class port_display {
 	var $ShowPortCreationDate;
 	var $ShowShortDescription;
 	var $ShowUpstream;          # a newer version found upstream by portscout, see #626
+	var $ShowUpdateFrequency;   # how often this port is updated, see #275; runs a query
 	var $ShowUses;
 	var $ShowWatchListCount;
 	var $ShowWatchListStatus;
@@ -656,10 +658,42 @@ class port_display {
 		$this->ShowPortCreationDate    = false;
 		$this->ShowShortDescription    = false;
 		$this->ShowUpstream            = false;
+		$this->ShowUpdateFrequency     = false;
 		$this->ShowUses                = false;
 		$this->ShowWatchListCount      = false;
 		$this->ShowWatchListStatus     = false;
 		$this->UseFullPathNames        = false;
+	}
+
+	function UpdateFrequency() {
+		# the line which says how often this port is updated
+
+		$CommitLogPorts = new Commit_Log_Ports($this->db);
+		$frequency      = $CommitLogPorts->UpdateFrequency($this->port->id);
+		if (!$frequency) {
+			return '';
+		}
+
+		$updates = intval($frequency['updates']);
+		if ($updates == 0) {
+			# "none in the past two years" would be odd for a port added last week
+			if ($frequency['days'] < 730) {
+				return '';
+			}
+			$text = _('none in the past two years');
+		} else {
+			$text = sprintf(ngettext('%d in the past two years', '%d in the past two years', $updates), $updates);
+
+			# an average of fewer than four says little
+			if ($updates >= 4) {
+				$days  = max(1, intval(round($frequency['days'] / $updates)));
+				$text .= ', ' . sprintf(ngettext('about one every %d day', 'about one every %d days', $days), $days);
+			}
+		}
+
+		return '<dt><b>' . _('Updates:') . '</b> <span title="' .
+			_('Changes to the version, revision, or epoch of this port. Rebuilds caused by its dependencies are not counted.') .
+			'">' . $text . "</span></dt>\n";
 	}
 
 	function SetDetailsFull() {
@@ -690,6 +724,7 @@ class port_display {
 		$this->ShowManPageLinks        = true;
 		$this->ShowPackageLink         = true;
 		$this->ShowShortDescription    = true;
+		$this->ShowUpdateFrequency     = true;
 		$this->ShowUpstream            = true;
 		$this->ShowWatchListStatus     = true;
 		$this->ShowWatchListCount      = true;
@@ -1316,6 +1351,11 @@ class port_display {
 				$HTML .= _('unknown');
 			}
 			$HTML .= "</dt>\n";
+
+			# not on a quarterly branch, which gets only some of the updates
+			if (($this->ShowUpdateFrequency || $this->ShowEverything) && $this->Branch == BRANCH_HEAD && !$port->IsDeleted()) {
+				$HTML .= $this->UpdateFrequency();
+			}
 
 			if (!empty($port->message_id)) {
 				#

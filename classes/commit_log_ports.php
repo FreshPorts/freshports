@@ -78,6 +78,43 @@ class Commit_Log_Ports {
 		return $numrows;
 	}
 
+	function UpdateFrequency($port_id) {
+
+		# How often is this port updated?  Returns an array:
+		#   updates - commits in the past two years which changed its version,
+		#             revision, or epoch; adding the port is not an update
+		#   days    - how long that period is: less than two years when the
+		#             port was added since
+		# or null if the query fails.
+
+		$sql = "-- " . __FILE__ . '::' . __FUNCTION__ . "
+   WITH versions AS (
+      SELECT CL.commit_date,
+             (CLP.port_version, CLP.port_revision, CLP.port_epoch)::text AS version,
+             lag((CLP.port_version, CLP.port_revision, CLP.port_epoch)::text)
+               OVER (ORDER BY CL.commit_date, CL.id) AS previous
+        FROM commit_log_ports CLP
+        JOIN commit_log       CL ON CL.id = CLP.commit_log_id
+       WHERE CLP.port_id = $1
+         AND CLP.port_version IS NOT NULL
+   )
+   SELECT (SELECT count(*)
+             FROM versions
+            WHERE commit_date > now() - interval '2 years'
+              AND version <> previous) AS updates,
+          extract(epoch FROM now() - greatest(P.date_added, now() - interval '2 years')) / 86400 AS days
+     FROM ports P
+    WHERE P.id = $1";
+
+		$result = pg_query_params($this->dbh, $sql, array($port_id));
+		if (!$result) {
+			syslog(LOG_ERR, pg_last_error($this->dbh) . " $sql");
+			return null;
+		}
+
+		return pg_fetch_assoc($result) ?: null;
+	}
+
 	function LimitSet($Limit) {
 		$this->Limit = $Limit;
 	}

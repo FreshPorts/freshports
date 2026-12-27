@@ -125,6 +125,158 @@ ORDER BY category, port, option_name";
 		return $Found;
 	}
 
+	function FetchArchDifferences( $PortID ) {
+		#
+		# The dependencies of $PortID which differ from amd64 on another
+		# architecture (#752).
+		#
+		# Returns an array, indexed by dependency type, then by category/port,
+		# then by arch: true if only that arch has the dependency, false if
+		# amd64 has it and that arch does not.
+		#
+		$Found = array();
+
+		$sql = "-- " . __FILE__ . '::' . __FUNCTION__ . "
+  SELECT PDA.dependency_type,
+         PDA.arch,
+         PDA.present,
+         categories.name AS category,
+         element.name    AS port
+    FROM port_dependencies_arch PDA
+         JOIN ports      ON ports.id      = PDA.port_id_dependent_upon
+         JOIN categories ON categories.id = ports.category_id
+         JOIN element    ON element.id    = ports.element_id
+   WHERE PDA.port_id = $1
+ORDER BY category, port, arch";
+
+		foreach ($this->_FetchArch($sql, $PortID) as $myrow) {
+			$Found[$myrow['dependency_type']][$myrow['category'] . '/' . $myrow['port']][$myrow['arch']] = $myrow['present'] == 't';
+		}
+
+		return $Found;
+	}
+
+	function FetchArchRequiredBy( $PortID ) {
+		#
+		# As FetchArchDifferences(), but the ports which depend upon $PortID.
+		# Deleted ports are left out.
+		#
+		# Returns two arrays, each indexed by dependency type, then by
+		# category/port.  Each port has category, port, and arches.
+		#
+		# only: the ports which require $PortID on those arches, and not on
+		#       amd64.  A port which port_dependencies has by now is left out.
+		# not:  the ports which require it on amd64, and not on those arches.
+		#
+		$Found = array( 'only' => array(), 'not' => array() );
+
+		$sql = "-- " . __FILE__ . '::' . __FUNCTION__ . "
+  SELECT PDA.dependency_type,
+         PDA.arch,
+         PDA.present,
+         categories.name AS category,
+         element.name    AS port
+    FROM port_dependencies_arch PDA
+         JOIN ports      ON ports.id      = PDA.port_id
+         JOIN categories ON categories.id = ports.category_id
+         JOIN element    ON element.id    = ports.element_id
+   WHERE PDA.port_id_dependent_upon = $1
+     AND element.status             = 'A'
+     AND NOT (PDA.present AND EXISTS (SELECT 1
+                                        FROM port_dependencies PD
+                                       WHERE PD.port_id                = PDA.port_id
+                                         AND PD.port_id_dependent_upon = PDA.port_id_dependent_upon
+                                         AND PD.dependency_type        = PDA.dependency_type))
+ORDER BY category, port, arch";
+
+		foreach ($this->_FetchArch($sql, $PortID) as $myrow) {
+			$Which  = $myrow['present'] == 't' ? 'only' : 'not';
+			$origin = $myrow['category'] . '/' . $myrow['port'];
+			$Found[$Which][$myrow['dependency_type']][$origin]['category'] = $myrow['category'];
+			$Found[$Which][$myrow['dependency_type']][$origin]['port']     = $myrow['port'];
+			$Found[$Which][$myrow['dependency_type']][$origin]['arches'][] = $myrow['arch'];
+		}
+
+		return $Found;
+	}
+
+	function _FetchArch( $sql, $PortID ) {
+		#
+		# If the query fails, that is logged, and the page goes without this,
+		# as in FetchOptions().
+		#
+		$result = @pg_query_params($this->dbh, $sql, array($PortID));
+		if (!$result) {
+			syslog(LOG_ERR, __FILE__ . '::' . __FUNCTION__ . ' failed: ' . pg_last_error($this->dbh));
+			return array();
+		}
+
+		return pg_fetch_all($result);
+	}
+
+	static function ArchNotes( $Shown, $All, $Differences ) {
+		#
+		# Work out what to say about other architectures in the lists of
+		# dependencies on the page for a port.
+		#
+		# $Shown:       the category/port of each dependency in each list, as
+		#               shown for amd64, indexed by dependency type
+		# $All:         the same, before BUILD_RUN_DEPENDS (A) was taken out of
+		#               the build (B) and run (R) lists
+		# $Differences: from FetchArchDifferences()
+		#
+		# Returns two arrays, indexed by dependency type, then by
+		# category/port.  Each value is a list of arches.
+		#
+		# not:  what is shown, but that arch does not have
+		# only: what is not shown in that list, but would be on that arch
+		#
+		# Rows alone are not enough.  When amd64 needs a port to build and run,
+		# and an arch needs it only to build, the only rows are "not run" and
+		# "not build and run".  It is missing from the build list for amd64,
+		# where it was taken out, and that arch needs it there.
+		#
+		$Notes  = array( 'not' => array(), 'only' => array() );
+		$Arches = array();
+		foreach ($Differences as $Ports) {
+			foreach ($Ports as $PortArches) {
+				$Arches += $PortArches;
+			}
+		}
+		ksort($Arches);
+
+		foreach (array_keys($Arches) as $arch) {
+			# everything that arch has
+			$Has = array();
+			foreach (array_keys($All + $Differences) as $type) {
+				$Has[$type] = array_fill_keys($All[$type] ?? array(), true);
+				foreach ($Differences[$type] ?? array() as $origin => $PortArches) {
+					if (isset($PortArches[$arch])) {
+						$Has[$type][$origin] = $PortArches[$arch];
+					}
+				}
+				$Has[$type] = array_filter($Has[$type]);
+			}
+
+			foreach ($Has as $type => $Origins) {
+				$ShownHere = array_fill_keys($Shown[$type] ?? array(), true);
+
+				foreach (array_keys(array_diff_key($ShownHere, $Origins)) as $origin) {
+					$Notes['not'][$type][$origin][] = $arch;
+				}
+
+				if ($type == 'B' || $type == 'R') {
+					$Origins = array_diff_key($Origins, $Has['A'] ?? array());
+				}
+				foreach (array_keys(array_diff_key($Origins, $ShownHere)) as $origin) {
+					$Notes['only'][$type][$origin][] = $arch;
+				}
+			}
+		}
+
+		return $Notes;
+	}
+
 	function FetchRecursive( $PortID ) {
 		#
 		# Everything $PortID depends upon: its own dependencies, their

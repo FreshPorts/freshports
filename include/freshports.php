@@ -1543,6 +1543,14 @@ function freshports_ONToYN($Value) {
 
 
 #
+# What follows a dependency which amd64 has and these architectures do not.
+#
+function freshports_not_on_arches($Arches) {
+	# TRANSLATORS: %s is one or more architectures, such as: aarch64, i386
+	return ' (' . sprintf(_('not on %s'), htmlentities(implode(', ', $Arches))) . ')';
+}
+
+#
 # Return the entries of $DependsList which do not appear in $Remove,
 # keeping their order.  Both are whitespace-separated depends lists.
 # Used to take BUILD_RUN_DEPENDS out of BUILD_DEPENDS and RUN_DEPENDS,
@@ -1556,7 +1564,28 @@ function freshports_depends_subtract($DependsList, $Remove) {
 }
 
 
-function freshports_depends_links($dbh, $DependsList, $BranchName = BRANCH_HEAD) {
+#
+# The category/port each entry of $DependsList is for, without any flavor.
+# e.g. 'py312-yaml>0:devel/py-yaml@py312 gmake:devel/gmake' gives devel/py-yaml
+# and devel/gmake
+#
+function freshports_depends_origins($DependsList) {
+	$origins = array();
+	foreach (preg_split('!\s+!', trim($DependsList ?? ''), -1, PREG_SPLIT_NO_EMPTY) as $depend) {
+		# it can be a full path: /usr/ports/devel/gmake
+		if (preg_match('!^[^:]*:(?:/[^:@]*/)?([^/:@]+/[^/:@]+)!', $depend, $matches)) {
+			$origins[] = $matches[1];
+		}
+	}
+
+	return $origins;
+}
+
+#
+# $NotOn is for the dependencies which other architectures do not have: the
+# arches, indexed by category/port.  See PortDependencies::ArchNotes().
+#
+function freshports_depends_links($dbh, $DependsList, $BranchName = BRANCH_HEAD, $NotOn = array()) {
 	$Debug = 0;
 
 	if ($Debug) {
@@ -1620,7 +1649,13 @@ function freshports_depends_links($dbh, $DependsList, $BranchName = BRANCH_HEAD)
 		}
 		$CategoryPortArray = explode('/', $CategoryPort);
 
-		$HTML .= '<li>' . freshports_link_text_to_port_single(basename($DependsArray[0]), $CategoryPortArray[0], $CategoryPortArray[1], $BranchName) . '</li>';
+		$HTML .= '<li>' . freshports_link_text_to_port_single(basename($DependsArray[0]), $CategoryPortArray[0], $CategoryPortArray[1], $BranchName);
+
+		$origin = freshports_depends_origins($depend)[0] ?? '';
+		if (isset($NotOn[$origin])) {
+			$HTML .= freshports_not_on_arches($NotOn[$origin]);
+		}
+		$HTML .= '</li>';
 	}
 
 	return $HTML;

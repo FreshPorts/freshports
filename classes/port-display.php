@@ -1967,7 +1967,9 @@ class port_display {
 
 		if ($this->ShowDepends || $this->ShowEverything) {
 #			$HTML .= "</dl>\n<hr><dl>\n";
-			if ($port->depends_build || $port->depends_run || $port->depends_lib || $port->fetch_depends || $port->patch_depends || $port->extract_depends || $port->test_depends || $port->build_run_depends) {
+			$Dependencies = $this->DependencySections( $port );
+
+			if ($Dependencies !== '') {
 				$HTML .= '<dt class="h2" id="dependencies">' . _('Dependencies') . freshports_AnchorLink('dependencies') . '</dt>';
 				$HTML .= '<dt class="notice">' . _('NOTE: FreshPorts displays only information on required and default dependencies.  Optional dependencies are not covered.') . '</dt>';
 
@@ -1977,68 +1979,13 @@ class port_display {
 					         ($this->Branch == BRANCH_HEAD ? _('All dependencies, including the dependencies of these ports')
 					                                       : _('All dependencies on head, including the dependencies of these ports')) . '</a></dt>';
 				}
-			}
 
-			# The ports framework appends BUILD_RUN_DEPENDS to both BUILD_DEPENDS
-			# and RUN_DEPENDS.  Take it back out, so the build and run sections
-			# show only what is build-only or run-only, and the shared entries
-			# appear once, under build and run dependencies.
-			$depends_build = freshports_depends_subtract($port->depends_build, $port->build_run_depends);
-			$depends_run   = freshports_depends_subtract($port->depends_run,   $port->build_run_depends);
-
-			if ($depends_build) {
-				$HTML .= '<dt class="required" id="requiredbuild">' . _('Build dependencies:') . freshports_AnchorLink('requiredbuild') . '</dt><dd>' . "\n" . '<ol class="required" id="requiredtobuild">';
-				$HTML .= freshports_depends_links($this->db, $depends_build, $this->Branch);
-				$HTML .= "\n</ol></dd>\n";
-			}
-
-			if ($port->test_depends) {
-				$HTML .= '<dt class="required" id="requiredtest">' . _('Test dependencies:') . freshports_AnchorLink('requiredtest') . '</dt><dd>' . "\n" . '<ol class="required" id="requiredtotest">';
-				$HTML .= freshports_depends_links($this->db, $port->test_depends, $this->Branch);
-				$HTML .= "\n</ol></dd>\n";
-			}
-
-			if ($depends_run) {
-				$HTML .= '<dt class="required" id="requiredrun">' . _('Runtime dependencies:') . freshports_AnchorLink('requiredrun') . '</dt><dd>' . "\n" . '<ol class="required" id="requiredtorun">';
-				$HTML .= freshports_depends_links($this->db, $depends_run, $this->Branch);
-				$HTML .= "\n</ol></dd>\n";
-			}
-
-			if ($port->depends_lib) {
-				$HTML .= '<dt class="required" id="requiredlib">' . _('Library dependencies:') . freshports_AnchorLink('requiredlib') . '</dt><dd>' . "\n" . '<ol class="required" id="requiredlibraries">';
-				$HTML .= freshports_depends_links($this->db, $port->depends_lib, $this->Branch);
-				$HTML .= "\n</ol></dd>\n";
-			}
-
-			if ($port->fetch_depends) {
-				$HTML .= '<dt class="required" id="requiredfetch">' . _('Fetch dependencies:') . freshports_AnchorLink('requiredfetch') . '</dt><dd>' . "\n" . '<ol class="required" id="requiredfetches">';
-				$HTML .= freshports_depends_links($this->db, $port->fetch_depends, $this->Branch);
-				$HTML .= "\n</ol></dd>\n";
-			}
-
-			if ($port->patch_depends) {
-				$HTML .= '<dt class="required" id="requiredpatch">' . _('Patch dependencies:') . freshports_AnchorLink('requiredpatch') . '</dt><dd>' . "\n" . '<ol class="required" id="requiredpatches">';
-				$HTML .= freshports_depends_links($this->db, $port->patch_depends, $this->Branch);
-				$HTML .= "\n</ol></dd>\n";
-			}
-
-			if ($port->extract_depends) {
-				$HTML .= '<dt class="required" id="requiredextract">' . _('Extract dependencies:') . freshports_AnchorLink('requiredextract') . '</dt><dd>' . "\n" . '<ol class="required" id="requiredextracts">';
-				$HTML .= freshports_depends_links($this->db, $port->extract_depends, $this->Branch);
-				$HTML .= "\n</ol></dd>\n";
-			}
-
-			if ($port->build_run_depends) {
-				$HTML .= '<dt class="required" id="requiredbuildrun">' . _('Build and run dependencies:') . '</dt><dd>' . "\n" . '<ol class="required" id="requiredtobuildandrun">';
-				$HTML .= freshports_depends_links($this->db, $port->build_run_depends, $this->Branch);
-				$HTML .= "\n</ol></dd>\n";
-			}
-
-			if (!($port->depends_build || $port->depends_run || $port->depends_lib || $port->fetch_depends || $port->patch_depends || $port->extract_depends || $port->test_depends || $port->build_run_depends)) {
+				$HTML .= $Dependencies;
+			} else {
 				$HTML .= '<dt class="h3" id="dependencies">' . _('This port has no dependencies.') . freshports_AnchorLink('dependencies') . '</dt>';
 			}
 
-			# XXX when adding new depends above, be sure to update the array in ShowDependencies()
+			# XXX when adding new depends above, be sure to update the arrays in DependencySections() and ShowDependencies()
 
 			$HTML .= $this->ShowDependencies( $port );
 		}
@@ -2155,18 +2102,106 @@ class port_display {
 	}
 
 	#
+	# What this port depends upon: a list for each type of dependency it has.
+	# They are those for amd64.  A dependency which another architecture does
+	# not have says so, and those which only another one has are at the end of
+	# the list (#752).
+	#
+	function DependencySections( $port ) {
+		# The ports framework appends BUILD_RUN_DEPENDS to both BUILD_DEPENDS
+		# and RUN_DEPENDS.  Take it back out, so the build and run sections
+		# show only what is build-only or run-only, and the shared entries
+		# appear once, under build and run dependencies.
+		#
+		# type => title, id of the title, id of the list, dependencies
+		$Lists = array(
+			'B' => array( _('Build dependencies:'),         'requiredbuild',    'requiredtobuild',       freshports_depends_subtract($port->depends_build, $port->build_run_depends) ),
+			'T' => array( _('Test dependencies:'),          'requiredtest',     'requiredtotest',        $port->test_depends ),
+			'R' => array( _('Runtime dependencies:'),       'requiredrun',      'requiredtorun',         freshports_depends_subtract($port->depends_run,   $port->build_run_depends) ),
+			'L' => array( _('Library dependencies:'),       'requiredlib',      'requiredlibraries',     $port->depends_lib ),
+			'F' => array( _('Fetch dependencies:'),         'requiredfetch',    'requiredfetches',       $port->fetch_depends ),
+			'P' => array( _('Patch dependencies:'),         'requiredpatch',    'requiredpatches',       $port->patch_depends ),
+			'E' => array( _('Extract dependencies:'),       'requiredextract',  'requiredextracts',      $port->extract_depends ),
+			'A' => array( _('Build and run dependencies:'), 'requiredbuildrun', 'requiredtobuildandrun', $port->build_run_depends ),
+		);
+
+		$PortDependencies = new PortDependencies( $this->db );
+		$Notes = array( 'not' => array(), 'only' => array() );
+		# most ports have no differences
+		$Differences = $PortDependencies->FetchArchDifferences( $port->id );
+		if ( $Differences ) {
+			$Shown = array();
+			foreach ( $Lists as $type => $List ) {
+				$Shown[$type] = freshports_depends_origins( $List[3] );
+			}
+			$All      = $Shown;
+			$All['B'] = freshports_depends_origins( $port->depends_build );
+			$All['R'] = freshports_depends_origins( $port->depends_run );
+
+			$Notes = PortDependencies::ArchNotes( $Shown, $All, $Differences );
+		}
+
+		$HTML = '';
+		foreach ( $Lists as $type => list( $title, $id, $listid, $depends ) ) {
+			$Only = $Notes['only'][$type] ?? array();
+			if ( !$depends && !$Only ) continue;
+
+			$HTML .= '<dt class="required" id="' . $id . '">' . $title . freshports_AnchorLink($id) . '</dt><dd>' . "\n" . '<ol class="required" id="' . $listid . '">';
+			$HTML .= freshports_depends_links($this->db, $depends ?? '', $this->Branch, $Notes['not'][$type] ?? array());
+			foreach ( $Only as $origin => $Arches ) {
+				list( $category, $name ) = explode( '/', $origin );
+				# TRANSLATORS: %s is one or more architectures, such as: aarch64, i386
+				$HTML .= '<li>' . freshports_link_to_port_single( $category, $name, $this->Branch ) . ' (' . sprintf( _('only on %s'), htmlentities( implode( ', ', $Arches ) ) ) . ')</li>';
+			}
+			$HTML .= "\n</ol></dd>\n";
+		}
+
+		return $HTML;
+	}
+
+	#
 	# The ports which require this port, for one type of dependency, only when
 	# one of their options is changed from the default (#15).  $Ports comes
 	# from PortDependencies::FetchOptions().  $title is the name of the type,
 	# as used in HTML ids.
 	#
 	function ShowOptionDependencies( $Ports, $title ) {
+		foreach ( $Ports as $origin => $Port ) {
+			$options = array();
+			foreach ( $Port['options'] as $name => $enabled ) {
+				# this is the option to change: LDAP is to be enabled, DOCS disabled
+				$options[] = sprintf( $enabled ? _('%s on') : _('%s off'), htmlentities( $name ) );
+			}
+			$Ports[$origin]['when'] = implode( ', ', $options );
+		}
+
+		return $this->ShowConditionalDependencies( $Ports, 'RequiredBy' . $title . 'Options', _('Only with non-default options:') );
+	}
+
+	#
+	# The same, for the ports which require this port only on an architecture
+	# other than amd64 (#752).  $Ports is one type from the 'only' part of
+	# PortDependencies::FetchArchRequiredBy().
+	#
+	function ShowArchDependencies( $Ports, $title ) {
+		foreach ( $Ports as $origin => $Port ) {
+			$Ports[$origin]['when'] = htmlentities( implode( ', ', $Port['arches'] ) );
+		}
+
+		return $this->ShowConditionalDependencies( $Ports, 'RequiredBy' . $title . 'Arches', _('Only on some architectures, not including amd64:') );
+	}
+
+	#
+	# A list of ports which require this port only sometimes.  Each of $Ports
+	# has category, port, and when: HTML, shown after the port.  $id is the HTML
+	# id for the list, and $heading goes above it.
+	#
+	function ShowConditionalDependencies( $Ports, $id, $heading ) {
 		$count = count( $Ports );
 		if ( $count == 0 ) return '';
 
-		$id    = 'RequiredBy' . $title . 'Options';
 		$HTML  = '<dd id="' . $id . '" class="depends">' . "\n";
-		$HTML .= '<p>' . _('Only with non-default options:') . '</p>' . "\n";
+		$HTML .= '<p>' . $heading . '</p>' . "\n";
 
 		# a long list starts out hidden
 		$hide = $count > DEPENDS_SUMMARY;
@@ -2179,14 +2214,8 @@ class port_display {
 		}
 
 		foreach ( $Ports as $Port ) {
-			$options = array();
-			foreach ( $Port['options'] as $name => $enabled ) {
-				# this is the option to change: LDAP is to be enabled, DOCS disabled
-				$options[] = sprintf( $enabled ? _('%s on') : _('%s off'), htmlentities( $name ) );
-			}
-
 			$HTML .= '<li>' . freshports_link_to_port_single( $Port['category'], $Port['port'], $this->Branch ) .
-			         ' (' . implode( ', ', $options ) . ")</li>\n";
+			         ' (' . $Port['when'] . ")</li>\n";
 		}
 
 		if ( $hide ) {
@@ -2201,7 +2230,8 @@ class port_display {
 
 		$PortDependencies = new PortDependencies( $this->db );
 		$OptionDependencies = $PortDependencies->FetchOptions( $port->id );
-		# a port required only by way of options never sets this in the loop
+		$ArchDependencies   = $PortDependencies->FetchArchRequiredBy( $port->id );
+		# a port required only by way of options or arches never sets this in the loop
 		$deletedPortFound = false;
 		$Types = array( 'A' => 'BuildAndRun', 'B' => 'Build', 'E' => 'Extract', 'F' => 'Fetch', 'L' => 'Libraries', 'P' => 'Patch', 'R' => 'Run', 'T' => 'Test' );
 
@@ -2215,8 +2245,9 @@ class port_display {
 			$label = isset( $Labels[$title] ) ? $Labels[$title] : $title;
 			$div  = ''; # we use this empty bit when the first port in the list is a deleted port.  It tells us to open the list via <dl>
 			$NumRows = $PortDependencies->FetchInitialise( $port->id, $type );
-			$OptionsHTML = $this->ShowOptionDependencies( $OptionDependencies[$type] ?? array(), $title );
-			if ( $NumRows > 0 || $OptionsHTML !== '' ) {
+			$ConditionalHTML = $this->ShowArchDependencies( $ArchDependencies['only'][$type] ?? array(), $title ) .
+			                   $this->ShowOptionDependencies( $OptionDependencies[$type] ?? array(), $title );
+			if ( $NumRows > 0 || $ConditionalHTML !== '' ) {
 				# everything "required for" XXX goes under this section.
 				# Each one of Build, Extract, etc, gets this.
 				# the id is on this <dt>, not on the list below, because that list is not output when its first port is deleted
@@ -2265,6 +2296,10 @@ class port_display {
 						}
 
 						$div .= '<li' . $SetTheListNumber . '>'. freshports_link_to_port_single( $PortDependencies->category, $PortDependencies->port, $this->Branch);
+						$NotOn = $ArchDependencies['not'][$type][$PortDependencies->category . '/' . $PortDependencies->port] ?? null;
+						if ( $NotOn ) {
+							$div .= freshports_not_on_arches( $NotOn['arches'] );
+						}
 						$div .= "</li>\n";
 
 						$SetTheListNumber = '';
@@ -2312,8 +2347,8 @@ class port_display {
 				$HTML .= $div;
 			}
 
-			if ( $NumRows > 0 || $OptionsHTML !== '' ) {
-				$HTML .= $OptionsHTML;
+			if ( $NumRows > 0 || $ConditionalHTML !== '' ) {
+				$HTML .= $ConditionalHTML;
 
 				$HTML .= '</dl></dd>'; # required class, with text 'for Build' (for example)
 			}

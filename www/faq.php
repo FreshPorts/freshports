@@ -61,7 +61,7 @@
 
 	<tr><td class="textcontent">
 	<p>
-	<?php echo _('You should be familiar with the <a href="https://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/ports.html">Ports</a> section of <a href="https://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/index.html">The FreeBSD Handbook</a>. Pay careful attention to the difference between a port and a package.'); ?>
+	<?php echo _('You should be familiar with the <a href="https://docs.freebsd.org/en/books/handbook/ports/">Ports</a> section of <a href="https://docs.freebsd.org/en/books/handbook/">The FreeBSD Handbook</a>. Pay careful attention to the difference between a port and a package.'); ?>
 
 	<h2><?php echo _('Definitions for the hopelessly lazy'); ?></h2>
 
@@ -144,7 +144,7 @@
 </tr>
 
 	<tr><td class="textcontent">
-	<?php echo _('A port is a simple easy way to install an application. A port is a collection of files. These files contain the location of the source file, any patches which must be applied, instructions for building the application, and the installation procedure. Removing an installed port is also easy. For full details on how to use ports, please refer to the official port documents in the <a href="https://www.FreeBSD.org/handbook/">FreeBSD Handbook</a>.'); ?>
+	<?php echo _('A port is a simple easy way to install an application. A port is a collection of files. These files contain the location of the source file, any patches which must be applied, instructions for building the application, and the installation procedure. Removing an installed port is also easy. For full details on how to use ports, please refer to the official port documents in the <a href="https://docs.freebsd.org/en/books/handbook/">FreeBSD Handbook</a>.'); ?>
 	</td></tr>
 <tr id="ports-origin">
 <?php echo freshports_PageBannerText(_('Where do ports come from?')); ?>
@@ -156,7 +156,7 @@
 <?php echo freshports_PageBannerText(_('Who do I talk to about a port?')); ?>
 </tr>
 
-	<tr><td class="textcontent"><?php echo sprintf(_('The official mailing list is %s. More information about all FreeBSD mailing lists can be obtained from <a href="https://www.FreeBSD.org/handbook/eresources.html#eresources-mail">FreeBSD Mailing Lists</a>.'), 'freebsd-ports&#64;freebsd.org'); ?>
+	<tr><td class="textcontent"><?php echo sprintf(_('The official mailing list is %s. More information about all FreeBSD mailing lists can be obtained from <a href="https://docs.freebsd.org/en/books/handbook/eresources/#eresources-mail">FreeBSD Mailing Lists</a>.'), 'freebsd-ports&#64;freebsd.org'); ?>
 	</td></tr>
 <tr id="port-get">
 <?php echo freshports_PageBannerText(_('How do I get these ports?')); ?>
@@ -351,7 +351,7 @@ make: fatal errors encountered -- cannot continue
 
 	<tr><td class="textcontent">
 	<P>
-	<?php echo sprintf(_('Many things changed between FP1 and FP2. The most major change was in the underlying database schema. Not only did we move from <a href="https://www.mysql.org/">mySQL</a> to <a href="https://www.postgresql.org/">PostgreSQL</a>, we made major changes to the tables and the way in which the ports are stored in the database. As a result of these changes, many internal IDs and values are no longer valid. Therefore, URLs such as %s no longer work.'), '<code class="code">/port-description.php3?port=1234</code>'); ?>
+	<?php echo sprintf(_('Many things changed between FP1 and FP2. The most major change was in the underlying database schema. Not only did we move from <a href="https://www.mysql.com/">mySQL</a> to <a href="https://www.postgresql.org/">PostgreSQL</a>, we made major changes to the tables and the way in which the ports are stored in the database. As a result of these changes, many internal IDs and values are no longer valid. Therefore, URLs such as %s no longer work.'), '<code class="code">/port-description.php3?port=1234</code>'); ?>
 	</P>
 	<P>
 	<?php echo _('If it is any consolation, the new URLs are transparent and permanent. They are of the form &lt;category&gt;/&lt;port&gt;.'); ?>
@@ -585,7 +585,7 @@ pkg install XFree86-clients
 <tr><td>NOT_FOR_ARCHS</td><td><?php echo sprintf(_('output from %s'), '`make -V NOT_FOR_ARCHS`'); ?></td></tr>
 </table>
 
-	<?php echo sprintf(_('For all of the above origins, you can obtain the value using %s. For example:'), '<a href="https://www.freebsd.org/cgi/man.cgi?query=make&amp;apropos=0&amp;sektion=0&amp;manpath=FreeBSD+5.3-RELEASE+and+Ports&amp;format=html"><code class="code">make</code></a>'); ?>
+	<?php echo sprintf(_('For all of the above origins, you can obtain the value using %s. For example:'), '<a href="https://man.freebsd.org/cgi/man.cgi?query=make&amp;sektion=1"><code class="code">make</code></a>'); ?>
 
 <blockquote><code class="code">
 $ cd /usr/ports/sysutils/bacula/<br>

@@ -2656,6 +2656,7 @@ $HTML .= '<br>
 	' . freshports_SideBarHTML($_SERVER["PHP_SELF"], "/ports-deleted.php",        _("Deleted ports"),        _("All deleted ports")                   ) . '
 	' . freshports_SideBarHTML($_SERVER["PHP_SELF"], "/port-impact.php",          _("Port impact"),          _("The ports which the most other ports need")) . '
 	' . freshports_SideBarHTML($_SERVER["PHP_SELF"], "/sanity_test_failures.php", _("Sanity Test Failures"), _("Things that didn't go quite right...")) . '
+	' . freshports_SideBarHTML($_SERVER["PHP_SELF"], "/--/status/",               _("Status"),               _("System status")                       ) . '
 	' . freshports_SideBarHTML($_SERVER["PHP_SELF"], "/backend/newsfeeds.php",    _("Newsfeeds"),            _("Newsfeeds for just about everything") ) . '
 	
 	</td>

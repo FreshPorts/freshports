@@ -1318,7 +1318,7 @@ if (file_exists(CATEGORIES_CACHE_LIST)) {
   <?php echo _('<b>Output format</b>:'); ?><br>
   <label><input type="radio" name="format" value="<?php echo OUTPUT_FORMAT_HTML       . '"'; if ($output_format == OUTPUT_FORMAT_HTML)       echo ' checked'; ?>> HTML</label><br>
   <label><input type="radio" name="format" value="<?php echo OUTPUT_FORMAT_PLAIN_TEXT . '"'; if ($output_format == OUTPUT_FORMAT_PLAIN_TEXT) echo ' checked'; ?>> <?php echo _('Plain Text'); ?></label><br>
-  <label><input type="radio" name="format" value="<?php echo OUTPUT_FORMAT_DEPENDS    . '"'; if ($output_format == OUTPUT_FORMAT_DEPENDS)    echo ' checked'; ?>> <?php echo _('Depends (only works with <b>Port Name</b>)'); ?></label><br>
+  <label><input type="radio" name="format" value="<?php echo OUTPUT_FORMAT_DEPENDS    . '"'; if ($output_format == OUTPUT_FORMAT_DEPENDS)    echo ' checked'; ?>> <?php echo _('Depends (only works with <b>Port Name</b>, entered as <b>category/port</b>)'); ?></label><br>
 </td>
 <td>
 <INPUT TYPE=checkbox VALUE=1   NAME=effort> <?php echo _('Maximum Effort'); ?>

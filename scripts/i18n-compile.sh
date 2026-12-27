@@ -36,8 +36,9 @@ do
     #   most entries end in .zh_CN.html, date.php entries end in .zh_CN,
     #   and CacheNews cleans its names, so those end in -zh-cn-html
     cleaned=$(echo "$locale" | tr 'A-Z_' 'a-z-')
-    find "$cache" -type f \( -name "*.$locale.html" -o -name "*.$locale" -o -name "*-$cleaned-html" \) -print -delete | \
-      sed -e "s/^/$locale: removed cached /"
+    # there can be many thousands of these, so report how many, not each name
+    removed=$(find "$cache" -type f \( -name "*.$locale.html" -o -name "*.$locale" -o -name "*-$cleaned-html" \) -print -delete | wc -l)
+    echo "$locale: removed $((removed)) cached pages"
   else
     echo "$locale: no cache directory at $cache, so no cached pages were removed"
   fi

@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: FreshPorts\n"
 "Report-Msgid-Bugs-To: https://github.com/FreshPorts/freshports/issues\n"
 "POT-Creation-Date: 2026-12-27 15:35+0000\n"
-"PO-Revision-Date: 2026-12-22 01:21+0100\n"
+"PO-Revision-Date: 2026-12-27 17:01+0100\n"
 "Last-Translator: Max <maxnix.bsd@gmail.com>\n"
 "Language-Team: Italian <tp@lists.linux.it>\n"
 "Language: it\n"
@@ -109,41 +109,41 @@ msgid "SVNWeb - no subversion history for this port"
 msgstr "SVNWeb - nessuna cronologia di subversion per questo port"
 
 #: classes/port-display.php:679
-#, fuzzy
 msgid "New versions:"
-msgstr "Revisione SVN:"
+msgstr "Nuove versioni:"
 
 #: classes/port-display.php:680
 msgid "Commits which changed PORTVERSION. Click for details."
-msgstr ""
+msgstr "Commit che hanno modificato PORTVERSION. Clicca qui per i dettagli."
 
 #: classes/port-display.php:682
-#, fuzzy
 msgid "Revisions:"
-msgstr "Revisione"
+msgstr "Revisioni:"
 
 #: classes/port-display.php:683
 msgid ""
 "Commits which changed only PORTREVISION or PORTEPOCH. Click for details."
 msgstr ""
+"Commit che hanno modificato solo PORTREVISION oppure PORTEPOCH. Clicca qui "
+"per i dettagli."
 
 #: classes/port-display.php:695
 msgid "none in the past two years"
-msgstr ""
+msgstr "nessuno negli ultimi due anni"
 
 #: classes/port-display.php:697
 #, php-format
 msgid "%d in the past two years"
 msgid_plural "%d in the past two years"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d negli ultimi due anni"
+msgstr[1] "%d negli ultimi due anni"
 
 #: classes/port-display.php:701
 #, php-format
 msgid "about one every %d day"
 msgid_plural "about one every %d days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "circa uno ogni %d giorno"
+msgstr[1] "circa uno ogni %d giorni"
 
 #: classes/port-display.php:975
 msgid "last time FreshPorts imported a new release of this repo"
@@ -541,11 +541,11 @@ msgstr ""
 
 #: classes/port-display.php:1979
 msgid "All dependencies, including the dependencies of these ports"
-msgstr ""
+msgstr "Tutte le dipendenze, incluse le dipendenze di questi port"
 
 #: classes/port-display.php:1980
 msgid "All dependencies on head, including the dependencies of these ports"
-msgstr ""
+msgstr "Tutte le dipendenze in head, incluse le dipendenze di questi port"
 
 #: classes/port-display.php:1985
 msgid "This port has no dependencies."
@@ -732,11 +732,12 @@ msgid ""
 "Ports which need this one, directly or through other ports: %1$s to run, "
 "%2$s to build.  See %3$s."
 msgstr ""
+"Port che necessitano di questo qua, direttamente o tramite altri port: %1$s "
+"per l'esecuzione, %2$s per la compilazione. Consulta %3$s."
 
 #: classes/port-display.php:2393
-#, fuzzy
 msgid "port impact"
-msgstr "conteggio dei port:"
+msgstr "impatto del port"
 
 #. TRANSLATORS: %1$s is the name of a branch, such as 2026Q4.  %2$s is a link, with the text: head
 #: classes/port-display.php:2414
@@ -745,6 +746,8 @@ msgid ""
 "On branch %1$s, only ports with a commit on that branch can be listed here.  "
 "For the full list, see this port on %2$s."
 msgstr ""
+"Nel ramo %1$s solamente i port con un commit su quel ramo possono essere "
+"elencati qui. Per l'elenco completo visualizza questo port in %2$s."
 
 #: classes/port-display.php:2420
 msgid "Manual pages:"
@@ -1062,7 +1065,7 @@ msgstr "Ordine discendente"
 #: include/freshports.php:674 www/package.php:53 www/search.php:1158
 #: www/search.php:1310
 msgid "Search"
-msgstr "Ricerca"
+msgstr "Cerca"
 
 #: include/freshports.php:679
 msgid "Find issues related to this port"
@@ -1643,13 +1646,12 @@ msgid "Deleted ports"
 msgstr "Ports eliminati"
 
 #: include/freshports.php:2692 www/port-impact.php:48
-#, fuzzy
 msgid "Port impact"
-msgstr "Nome del port"
+msgstr "Impatto del port"
 
 #: include/freshports.php:2692
 msgid "The ports which the most other ports need"
-msgstr ""
+msgstr "I port di cui la maggior parte di altri port necessita"
 
 #: include/freshports.php:2693 www/sanity_test_failures.php:37
 #: www/sanity_test_failures.php:85
@@ -2105,38 +2107,36 @@ msgid "when this information was imported into FreshPorts"
 msgstr "quando questa informazione è stata acquisita da FreshPorts"
 
 #: include/system-status-page.php:121
-#, fuzzy
 msgid "builds"
-msgstr "Compilazione"
+msgstr "compilazioni"
 
 #: include/system-status-page.php:122
 msgid "average days between builds"
-msgstr ""
+msgstr "media dei giorni trascorsi tra le compilazioni"
 
 #: include/system-status-page.php:123
-#, fuzzy
 msgid "packages added"
-msgstr "gruppo dei pacchetti"
+msgstr "pacchetti aggiunti"
 
 #: include/system-status-page.php:124
-#, fuzzy
 msgid "packages updated"
-msgstr "Ultimo aggiornamento"
+msgstr "pacchetti aggiornati"
 
 #: include/system-status-page.php:125
-#, fuzzy
 msgid "packages removed"
-msgstr "gruppo dei pacchetti"
+msgstr "pacchetti rimossi"
 
 #: include/system-status-page.php:128
 msgid "Package builds in the past year"
-msgstr ""
+msgstr "Compilazioni dei pacchetti nello scorso anno"
 
 #: include/system-status-page.php:145
 msgid ""
 "Packages added, updated, and removed are for a typical build: half of the "
 "builds changed more, and half changed fewer."
 msgstr ""
+"I pacchetti aggiunti, aggiornati e rimossi riguardano una compilazione "
+"ordinaria: una metà delle compilazioni ha subìto più modifiche, l'altra meno."
 
 #: include/system-status-page.php:151
 msgid "Last login count"
@@ -3625,80 +3625,82 @@ msgstr "Non c'è modo di annullare tutto questo"
 
 #: www/dependencies.php:43
 msgid "None."
-msgstr ""
+msgstr "Nessuna."
 
 #: www/dependencies.php:50
 msgid "direct"
-msgstr ""
+msgstr "diretto"
 
 #. TRANSLATORS: %s is a link to a port, which needs the port this follows
 #: www/dependencies.php:53
 #, php-format
 msgid "via %s"
-msgstr ""
+msgstr "via %s"
 
 #: www/dependencies.php:84
-#, fuzzy
 msgid "Port not found"
-msgstr "Port non trovati."
+msgstr "Port non trovato"
 
 #. TRANSLATORS: %s is a port, such as dns/dnsmasq
 #: www/dependencies.php:87
-#, fuzzy, php-format
+#, php-format
 msgid "All dependencies of %s"
-msgstr "Dipendenze della compilazione:"
+msgstr "Tutte le dipendenze di %s"
 
 #: www/dependencies.php:116
-#, fuzzy
 msgid "There is no such port."
-msgstr "Quello non è un port."
+msgstr "Non c'è un port con quel nome."
 
 #: www/dependencies.php:120
 #, php-format
 msgid ""
 "These lists include the dependencies of %s, their dependencies, and so on."
 msgstr ""
+"Questi elenchi includono le dipendenze di %s, le loro dipendenze e così via."
 
 #: www/dependencies.php:122
 msgid ""
 "A port marked \"direct\" is a dependency of this port. For any other, one of "
 "the ports which need it is shown; there may be more."
 msgstr ""
+"Un port contrassegnato come \"diretto\" è una dipendenza di questo port. Per "
+"tutti gli altri, viene mostrato uno dei port che ne dipendono; potrebbero "
+"essercene altri."
 
 #: www/dependencies.php:123
-#, fuzzy
 msgid ""
 "Only required and default dependencies are included. Test dependencies are "
 "not."
 msgstr ""
-"NOTA: FreshPorts mostra solo informazioni sulle dipendenze richieste e di "
-"default. Le dipendenze opzionali non sono comprese."
+"Solo le dipendenze richieste e di default sono incluse, le dipendenze dei "
+"test no."
 
 #: www/dependencies.php:124
-#, fuzzy
 msgid "This is for head, not for a quarterly branch."
-msgstr "Versione di questo port presente nell'ultimo ramo trimestrale."
+msgstr "Questo vale per il ramo head, non per uno trimestrale."
 
 #: www/dependencies.php:127
-#, fuzzy, php-format
+#, php-format
 msgid "Installed with the package (%d)"
-msgstr "Seleziona il set dei pacchetti"
+msgstr "Installate con il pacchetto (%d)"
 
 #: www/dependencies.php:128
-#, fuzzy
 msgid "The runtime and library dependencies."
-msgstr "Questo port non ha dipendenze."
+msgstr "Dipendenze delle librerie e di esecuzione."
 
 #: www/dependencies.php:131
 #, php-format
 msgid "Needed to build everything from source (%d)"
-msgstr ""
+msgstr "Necessarie per compilare tutto dai sorgenti (%d)"
 
 #: www/dependencies.php:132
 msgid ""
 "The ports above, and everything needed to fetch, extract, patch, and build "
 "this port and all of these ports, without using any packages."
 msgstr ""
+"I port elencati sopra e tutto ciò che serve per scaricare, estrarre, "
+"applicare le patch e compilare questo port e tutti i port elencati, senza "
+"usare pacchetti."
 
 #: www/faq.php:14
 #, php-format
@@ -5191,10 +5193,11 @@ msgstr ""
 #: www/faq.php:688
 msgid "What do New versions and Revisions count on a port page?"
 msgstr ""
+"Che cosa indicano le voci Nuove versioni e Revisioni nella pagina di un port?"
 
 #: www/faq.php:693
 msgid "They tell you how often the port changes. For example:"
-msgstr ""
+msgstr "Indicano quanto spesso il port subisce modifiche. Per esempio:"
 
 #: www/faq.php:701
 #, php-format
@@ -5202,6 +5205,9 @@ msgid ""
 "New versions: commits to the port which changed %s. This is usually a new "
 "release of the software. For example, going from 1.99.1 to 1.100.1."
 msgstr ""
+"Nuove versioni: i commit al port che hanno modificato %s. Di solito si "
+"tratta di una nuova versione del software, per esempio il passaggio dalla "
+"1.99.1 alla 1.100.1."
 
 #: www/faq.php:702
 #, php-format
@@ -5210,16 +5216,23 @@ msgid ""
 "version. The software is the same release, but the package needs to be "
 "rebuilt. For example, going from 1.99.1 to 1.99.1_1."
 msgstr ""
+"Revisioni: i commit al port che hanno modificato %1$s oppure %2$s, ma non la "
+"versione. Il rilascio del software è lo stesso, ma il pacchetto necessita di "
+"essere ricompilato. Per esempio il passaggio dalla 1.99.1 alla 1.99.1_1."
 
 #: www/faq.php:706
 msgid "A commit is never counted in both. These are not counted at all:"
 msgstr ""
+"Un commit non viene mai conteggiato in entrambe. Questi invece non vengono "
+"conteggiati affatto:"
 
 #: www/faq.php:709
 msgid ""
 "Commits which change neither, such as fixing a typo or changing the "
 "maintainer."
 msgstr ""
+"Commit che non modificano nessuna delle due, per esempio la correzione di un "
+"errore di scrittura o il cambio del maintainer."
 
 #: www/faq.php:710
 #, php-format
@@ -5228,12 +5241,17 @@ msgid ""
 "to the port itself. When a committer increases %s because of a dependency, "
 "that is counted as a revision."
 msgstr ""
+"Ricompilazioni del pacchetto dovute ad un cambio di dipendenze, senza che "
+"nessuno abbia effettuato commit sul port stesso. Quando un committer "
+"incrementa %s per via di una dipendenza, conta come una revisione."
 
 #: www/faq.php:711
 #, php-format
 msgid ""
 "For a <a href=\"%s\">slave port</a>, changes made only to its master port."
 msgstr ""
+"Per un <a href=\"%s\">port slave</a>, solo le modifiche effettuate al port "
+"master."
 
 #: www/faq.php:715
 msgid ""
@@ -5241,6 +5259,10 @@ msgid ""
 "expect them to be evenly spaced. For a port added in the past two years, the "
 "average starts from the day it was added."
 msgstr ""
+"Il numero di giorni è una media. Spesso le modifiche arrivano a ondate, "
+"quindi non aspettarti che siano distribuite uniformemente nel tempo. Per un "
+"port aggiunto negli ultimi due anni, la media si calcola a partire dal "
+"giorno in cui è stato aggiunto."
 
 #: www/faq.php:718
 msgid ""
@@ -5248,6 +5270,9 @@ msgid ""
 "port added in the past two years, a line appears only once there is "
 "something to count."
 msgstr ""
+"Le voci non vengono visualizzate per i port eliminati né nei rami "
+"trimestrali. Per un port aggiunto negli ultimi due anni, la voce compare "
+"solo quando c'è qualcosa da conteggiare."
 
 #: www/faq.php:721
 msgid "What HTML anchors exist?"
@@ -6805,36 +6830,36 @@ msgstr ""
 
 #: www/port-impact.php:42
 msgid "Direct"
-msgstr ""
+msgstr "Diretto"
 
 #: www/port-impact.php:43
 msgid "To run"
-msgstr ""
+msgstr "Per l'esecuzione"
 
 #: www/port-impact.php:44
-#, fuzzy
 msgid "To build"
-msgstr "Compilazione"
+msgstr "Per la compilazione"
 
 #: www/port-impact.php:45
-#, fuzzy
 msgid "Watch lists"
 msgstr "Liste di monitoraggio"
 
 #: www/port-impact.php:50
 msgid "The FreeBSD ports which the most other ports need"
-msgstr ""
+msgstr "I port di FreeBSD da cui dipende il maggior numero di altri port"
 
 #: www/port-impact.php:72
 msgid ""
 "How far a change to a port can reach: the number of other ports which need "
 "it, and the number of watch lists it is on."
 msgstr ""
+"Quanto può propagarsi una modifica a un port: il numero di altri port che ne "
+"dipendono e il numero di liste di monitoraggio in cui compare."
 
 #: www/port-impact.php:74
 #, php-format
 msgid "%s: ports which have it as a dependency of their own."
-msgstr ""
+msgstr "%s: port che lo hanno come propria dipendenza."
 
 #: www/port-impact.php:75
 #, php-format
@@ -6842,6 +6867,8 @@ msgid ""
 "%s: ports whose package needs it installed, whether directly or through "
 "other ports."
 msgstr ""
+"%s: port il cui pacchetto necessita che sia installato, sia direttamente che "
+"tramite altri port."
 
 #: www/port-impact.php:76
 #, php-format
@@ -6850,37 +6877,40 @@ msgid ""
 "directly or through other ports. This includes the ports which need it to "
 "run."
 msgstr ""
+"%s: port che ne necessitano quando viene compilato tutto dai sorgenti, sia "
+"direttamente che tramite altri port; inclusi i port che ne hanno bisogno per "
+"essere eseguiti."
 
 #: www/port-impact.php:77
 #, php-format
 msgid "%s: some ports matter to many people, although few ports need them."
 msgstr ""
+"%s: alcuni port sono importanti per molte persone, sebbene pochi port ne "
+"necessitino."
 
 #: www/port-impact.php:79
-#, fuzzy
 msgid ""
 "Only required and default dependencies are included. Test dependencies are "
 "not. This is for head, not for a quarterly branch, and is updated daily."
 msgstr ""
-"NOTA: FreshPorts mostra solo informazioni sulle dipendenze richieste e di "
-"default. Le dipendenze opzionali non sono comprese."
+"Solo le informazioni sulle dipendenze richieste e di default sono incluse, "
+"non le dipendenze dei test. Questo vale per il ramo head, non per uno "
+"trimestrale, ed è aggiornato quotidianamente."
 
 #: www/port-impact.php:82
-#, fuzzy
 msgid "There are no numbers yet."
-msgstr "Questi sono i tuoi feed di notizie"
+msgstr "I numeri non sono ancora presenti."
 
 #: www/port-impact.php:84
 #, php-format
 msgid "The top %1$s port is shown. %2$s has every port."
 msgid_plural "The top %1$s ports are shown. %2$s has every port."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Vengono mostrati i principali %1$s port. %2$s li contiene tutti."
+msgstr[1] "Vengono mostrati i principali %1$s port. %2$s li contiene tutti."
 
 #: www/port-impact.php:86
-#, fuzzy
 msgid "The plain text version"
-msgstr "I dieci port più recenti"
+msgstr "La versione in testo semplice"
 
 #: www/port-impact.php:90 www/search.php:1299
 msgid "Port"
@@ -7366,7 +7396,7 @@ msgstr "Makefile (solo per i port)"
 
 #: www/search.php:1246
 msgid "Under a pathname"
-msgstr "Percorso"
+msgstr "Nel percorso"
 
 #: www/search.php:1251
 msgid "equal to"
@@ -7452,7 +7482,7 @@ msgstr "<b>Ramo</b>:"
 
 #: www/search.php:1362
 msgid "Options which do not apply to the chosen field are greyed out."
-msgstr ""
+msgstr "Le opzioni non applicabili al campo selezionato sono disattivate."
 
 #: www/search.php:1363
 msgid ""
@@ -7469,19 +7499,16 @@ msgstr ""
 "ignorato."
 
 #: www/search.php:1365
-#, fuzzy
 msgid ""
 "When searching by 'Under a pathname', your path must start with something "
 "like /ports/, /doc/, or /src/. All commits under that point will be "
 "returned, unless you choose 'equal to'."
 msgstr ""
-"Quando si cerca con \"Percorso\", il percorso deve iniziare con qualcosa "
+"Quando si cerca con \"Nel percorso\", il percorso deve iniziare con qualcosa "
 "come /ports/, /doc/ o /src/. Verranno restituiti tutti i commit inclusi in "
-"quel percorso. Il tipo di corrispondenza selezionato viene ignorato e "
-"l'impostazione predefinita è \"Inizia con\"."
+"quel percorso, salvo che non sia utilizzato \"uguale a\"."
 
 #: www/search.php:1366
-#, fuzzy
 msgid ""
 "Searching for 'sounds like' is only valid for Author Email, Author Name, "
 "Committer Email, Committer Name, Maintainer, and Port Name - but I'm not "

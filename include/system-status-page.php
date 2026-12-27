@@ -93,7 +93,7 @@ tbody tr:nth-child(even) { background: var(--stripe); }
 			# the sorted column's link reverses the direction
 			$sorted = $column === $sort;
 			$HTML .= '<th scope="col"' . ($sorted ? ' aria-sort="' . ($descending ? 'descending' : 'ascending') . '"' : '') . '>' .
-				'<a href="?sort=' . $column . '&amp;order=' . ($sorted && !$descending ? 'desc' : 'asc') . '#package-imports">' . $title . '</a>' .
+				'<a href="?sort=' . $column . '&amp;order=' . ($sorted && !$descending ? 'desc' : 'asc') . '#package-imports" rel="nofollow">' . $title . '</a>' .
 				($sorted ? ' <span aria-hidden="true">' . ($descending ? '&#9660;' : '&#9650;') . '</span>' : '') . '</th>';
 		}
 		$HTML .= "</tr></thead>\n<tbody>\n";
@@ -173,6 +173,7 @@ tbody tr:nth-child(even) { background: var(--stripe); }
 		echo "<!DOCTYPE html>\n" . '<html lang="' . freshports_i18n_html_lang() . '">' . "\n<head>\n";
 		echo '<title>FreshPorts -- ' . _('Status') . "</title>\n";
 		echo '<meta name="viewport" content="width=device-width, initial-scale=1">' . "\n";
+		echo '<meta name="robots" content="noindex">' . "\n";
 		echo '<meta http-equiv="refresh" content="180"> <!-- Refresh every 3 minutes -->' . "\n";
 		echo freshports_SystemStatusCSS();
 		echo "</head>\n<body>\n<main>\n";

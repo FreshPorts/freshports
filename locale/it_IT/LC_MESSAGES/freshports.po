@@ -613,9 +613,9 @@ msgstr "Dipendenze di compilazione e esecuzione:"
 
 #. TRANSLATORS: %s is one or more architectures, such as: aarch64, i386
 #: classes/port-display.php:2154
-#, fuzzy, php-format
+#, php-format
 msgid "only on %s"
-msgstr "il %s"
+msgstr "solo su %s"
 
 #: classes/port-display.php:2173
 #, php-format
@@ -633,7 +633,7 @@ msgstr "Solo con le opzioni non predefinite:"
 
 #: classes/port-display.php:2191
 msgid "Only on some architectures, not including amd64:"
-msgstr ""
+msgstr "Solo su alcune architetture (esclusa amd64):"
 
 #: classes/port-display.php:2210
 #, php-format
@@ -1304,9 +1304,9 @@ msgstr "Apri il menu"
 
 #. TRANSLATORS: %s is one or more architectures, such as: aarch64, i386
 #: include/freshports.php:1550
-#, fuzzy, php-format
+#, php-format
 msgid "not on %s"
-msgstr "il %s"
+msgstr "non su %s"
 
 #: include/freshports.php:1669
 #, php-format
@@ -5005,9 +5005,9 @@ msgid ""
 msgstr ""
 "Come molte funzionalità di FreshPorts, anche questa idea è venuta da qualcun "
 "altro. Florent Thoumie ha suggerito di estendere il sistema dei port per "
-"includere raccomandazioni da parte dei mantainer e dei committer. Una "
+"includere raccomandazioni da parte dei maintainer e dei committer. Una "
 "funzionalità del genere permetterebbe, per esempio, a un committer o a un "
-"mantainer di suggerire che, se installi Firefox, installi anche "
+"maintainer di suggerire che, se installi Firefox, installi anche "
 "linuxflashplugin."
 
 #: www/faq.php:608
@@ -7466,7 +7466,7 @@ msgstr "Testo semplice"
 #, fuzzy
 msgid ""
 "Depends (only works with <b>Port Name</b>, entered as <b>category/port</b>)"
-msgstr "Dipende da (vale solo per <b>Nome del port</b>)"
+msgstr "Dipende da (vale solo per <b>Nome del port</b>, scritto nella forma <b>category/port</b>)"
 
 #: www/search.php:1324
 msgid "Maximum Effort"

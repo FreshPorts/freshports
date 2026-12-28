@@ -7463,7 +7463,6 @@ msgid "Plain Text"
 msgstr "Testo semplice"
 
 #: www/search.php:1321
-#, fuzzy
 msgid ""
 "Depends (only works with <b>Port Name</b>, entered as <b>category/port</b>)"
 msgstr "Dipende da (vale solo per <b>Nome del port</b>, scritto nella forma <b>category/port</b>)"
